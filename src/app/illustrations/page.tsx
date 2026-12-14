@@ -8,7 +8,8 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Иллюстрации — Мари",
-  description: "Иллюстрации Мари: скетчбук с набросками, персонажами и иллюстрациями разных лет и кейсы по иллюстрации для брендов.",
+  description:
+    "Иллюстрации Мари: скетчбук с набросками, персонажами и иллюстрациями разных лет и кейсы по иллюстрации для брендов.",
   path: "/illustrations",
 });
 
@@ -27,7 +28,9 @@ export default function Page() {
           <Sketchbook />
         </section>
         <section className="panel case-panel" aria-labelledby="illustration-cases-heading">
-          <h2 className="case-section-title" id="illustration-cases-heading">Иллюстрации для&nbsp;брендов</h2>
+          <h2 className="case-section-title" id="illustration-cases-heading">
+            Иллюстрации для&nbsp;брендов
+          </h2>
           <CaseGrid category="illustrations" />
         </section>
       </main>

@@ -65,7 +65,16 @@ type Rand = ReturnType<typeof seeded>;
 // dogEar: a corner folded over ("top" / "bottom") — cut straight, the flap is drawn separately.
 const tornOutline = (
   rand: Rand,
-  { rough = 0.4, wave = 0, steps: stepCount, corner = null, cornerSize = 1, bite = false, biteDepth = 1, dogEar = null }: TornOptions = {},
+  {
+    rough = 0.4,
+    wave = 0,
+    steps: stepCount,
+    corner = null,
+    cornerSize = 1,
+    bite = false,
+    biteDepth = 1,
+    dogEar = null,
+  }: TornOptions = {},
 ): Outline => {
   const points: Point[] = [];
   const steps = stepCount ?? (rough > 1 ? 16 : 9);
@@ -73,7 +82,8 @@ const tornOutline = (
   // Two slow sine waves per edge: a crumpled sheet never has a straight line.
   const waviness = () => {
     const [p1, p2, f1, f2] = [rand() * Math.PI * 2, rand() * Math.PI * 2, 0.8 + rand() * 1.6, 2.5 + rand() * 3];
-    return (t: number) => (wave * ((Math.sin(p1 + t * f1 * Math.PI * 2) + 1) * 0.6 + (Math.sin(p2 + t * f2 * Math.PI * 2) + 1) * 0.4)) / 2;
+    return (t: number) =>
+      (wave * ((Math.sin(p1 + t * f1 * Math.PI * 2) + 1) * 0.6 + (Math.sin(p2 + t * f2 * Math.PI * 2) + 1) * 0.4)) / 2;
   };
   const [topWave, rightWave, bottomWave] = [waviness(), waviness(), waviness()];
   const tear = () => ({ w: (8 + rand() * 12) * cornerSize, h: (6 + rand() * 9) * cornerSize });
@@ -149,7 +159,14 @@ const foldFlap = ({ side, w, h }: Fold): Point[] => {
 const WEAR: Record<WearKind, (rand: Rand) => WearOptions> = {
   crumpled: (rand) => ({ rough: 0.7, wave: 2.4, steps: 14, creases: 4 + Math.floor(rand() * 3), blotches: 3 }),
   torn: () => ({ rough: 2.6, wave: 0.9, steps: 26, creases: 1 }),
-  corner: (rand) => ({ rough: 1.4, wave: 1.1, steps: 18, corner: rand() < 0.5 ? "top" : "bottom", cornerSize: 1.6, creases: 2 }),
+  corner: (rand) => ({
+    rough: 1.4,
+    wave: 1.1,
+    steps: 18,
+    corner: rand() < 0.5 ? "top" : "bottom",
+    cornerSize: 1.6,
+    creases: 2,
+  }),
   bite: () => ({ rough: 1.2, wave: 1, steps: 18, bite: true, biteDepth: 1.6, creases: 1 }),
   dogEar: (rand) => ({ rough: 0.9, wave: 1.3, steps: 14, dogEar: rand() < 0.6 ? "top" : "bottom", creases: 2 }),
 };
@@ -163,10 +180,14 @@ const creaseLayers = (rand: Rand, creases: number, blotches = 0) => {
     const at = 15 + rand() * 70;
     const dark = (0.05 + rand() * 0.06).toFixed(3);
     const light = (0.1 + rand() * 0.1).toFixed(3);
-    layers.push(`linear-gradient(${angle}deg, transparent ${(at - 1.4).toFixed(1)}%, rgba(61, 58, 51, ${dark}) ${at.toFixed(1)}%, rgba(255, 255, 255, ${light}) ${(at + 0.5).toFixed(1)}%, transparent ${(at + 1.8).toFixed(1)}%)`);
+    layers.push(
+      `linear-gradient(${angle}deg, transparent ${(at - 1.4).toFixed(1)}%, rgba(61, 58, 51, ${dark}) ${at.toFixed(1)}%, rgba(255, 255, 255, ${light}) ${(at + 0.5).toFixed(1)}%, transparent ${(at + 1.8).toFixed(1)}%)`,
+    );
   }
   for (let i = 0; i < blotches; i += 1) {
-    layers.push(`radial-gradient(ellipse at ${Math.round(rand() * 100)}% ${Math.round(rand() * 100)}%, rgba(61, 58, 51, 0.07), transparent ${Math.round(18 + rand() * 18)}%)`);
+    layers.push(
+      `radial-gradient(ellipse at ${Math.round(rand() * 100)}% ${Math.round(rand() * 100)}%, rgba(61, 58, 51, 0.07), transparent ${Math.round(18 + rand() * 18)}%)`,
+    );
   }
   return layers.join(", ");
 };
@@ -209,9 +230,21 @@ const renderPage = (face: HTMLElement, page: BookPage | null) => {
       face.classList.add("book-face--inside");
       // The elastic band from the front of the cover, seen from inside: it runs top to bottom.
       face.append(element("span", "book-elastic"));
-      face.append(element("div", "book-note", "<strong>Рисую для&nbsp;брендов и&nbsp;для&nbsp;себя</strong><p>Здесь наброски, персонажи и&nbsp;иллюстрации разных лет. Листайте по&nbsp;клику, стрелками или свайпом.</p>"));
+      face.append(
+        element(
+          "div",
+          "book-note",
+          "<strong>Рисую для&nbsp;брендов и&nbsp;для&nbsp;себя</strong><p>Здесь наброски, персонажи и&nbsp;иллюстрации разных лет. Листайте по&nbsp;клику, стрелками или свайпом.</p>",
+        ),
+      );
     } else {
-      face.append(element("div", "book-note", '<strong>Нужна иллюстрация или персонаж?</strong><p>Расскажите о&nbsp;задаче&nbsp;— нарисую под&nbsp;ваш бренд.</p><a class="process-button process-button--primary" href="/#brief-illustrations"><span>Заполнить бриф</span></a>'));
+      face.append(
+        element(
+          "div",
+          "book-note",
+          '<strong>Нужна иллюстрация или персонаж?</strong><p>Расскажите о&nbsp;задаче&nbsp;— нарисую под&nbsp;ваш бренд.</p><a class="process-button process-button--primary" href="/#brief-illustrations"><span>Заполнить бриф</span></a>',
+        ),
+      );
     }
     return;
   }
@@ -304,7 +337,8 @@ export function Sketchbook() {
     };
 
     // The turn length lives in CSS (--motion-page, longer on phones).
-    const motionMs = (name: string, fallback: number) => parseFloat(getComputedStyle(book).getPropertyValue(name)) || fallback;
+    const motionMs = (name: string, fallback: number) =>
+      parseFloat(getComputedStyle(book).getPropertyValue(name)) || fallback;
     const pageTurnMs = () => motionMs("--motion-page", 900);
     const turnMs = () => motionMs("--motion-turn", 1000);
 
@@ -382,9 +416,12 @@ export function Sketchbook() {
         sync();
         // The first opening carries on by itself: fore-edge, cover, first pages.
         if (opening) {
-          later(() => {
-            if (serial === openSerial && flipped === 0) go(1);
-          }, reduceMotion ? 0 : turnMs() + 380);
+          later(
+            () => {
+              if (serial === openSerial && flipped === 0) go(1);
+            },
+            reduceMotion ? 0 : turnMs() + 380,
+          );
         }
         return;
       }
@@ -451,7 +488,13 @@ export function Sketchbook() {
       },
       { signal },
     );
-    book.addEventListener("pointercancel", () => { pointerStart = null; }, { signal });
+    book.addEventListener(
+      "pointercancel",
+      () => {
+        pointerStart = null;
+      },
+      { signal },
+    );
     book.addEventListener(
       "click",
       (event) => {
@@ -512,14 +555,30 @@ export function Sketchbook() {
         >
           <div className="book-turn">
             <div className="book-body">
-              <img className="book-photo" src="/assets/sketchbook/book-front.webp" alt="" width="570" height="816" decoding="async" draggable="false" />
+              <img
+                className="book-photo"
+                src="/assets/sketchbook/book-front.webp"
+                alt=""
+                width="570"
+                height="816"
+                decoding="async"
+                draggable="false"
+              />
               <div className="book-board" aria-hidden="true" />
               <div className="book-stack book-stack--right" ref={stackRightRef} aria-hidden="true" />
               <span className="book-ribbon" aria-hidden="true" />
               <div className="book-leaves" ref={leavesRef} />
               <div className="book-stack book-stack--left" ref={stackLeftRef} aria-hidden="true" />
             </div>
-            <img className="book-side" src="/assets/sketchbook/book-side.webp" alt="" width="252" height="810" decoding="async" draggable="false" />
+            <img
+              className="book-side"
+              src="/assets/sketchbook/book-side.webp"
+              alt=""
+              width="252"
+              height="810"
+              decoding="async"
+              draggable="false"
+            />
           </div>
         </div>
       </div>

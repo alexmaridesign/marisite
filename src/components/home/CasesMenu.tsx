@@ -1,122 +1,101 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { cancelUiMotion, playUiMotion } from "@/lib/ui-motion";
+import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
-const HIDDEN_POSE = "translateY(-6px) scale(0.985)";
+const SECTIONS = [
+  { href: "/cases", label: "Все" },
+  { href: "/identity", label: "Айдентика" },
+  { href: "/merch", label: "Мерч" },
+  { href: "/illustrations", label: "Иллюстрации" },
+  { href: "/social", label: "Соцсети" },
+];
+
+// Same values as the --motion-ui / --motion-fast tokens and --motion-ease in theme.css.
+const EASE = [0.22, 1, 0.36, 1] as const;
+const HIDDEN = { opacity: 0, y: -6, scale: 0.985 };
+const SHOWN = { opacity: 1, y: 0, scale: 1, transition: { duration: 0.22, ease: EASE } };
+const LEAVING = { ...HIDDEN, transition: { duration: 0.16, ease: EASE } };
 
 export function CasesMenu() {
+  const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const popoverRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const root = rootRef.current;
-    const trigger = triggerRef.current;
-    const popover = popoverRef.current;
-    if (!root || !trigger || !popover) return;
-
-    let serial = 0;
-    const setOpen = async (isOpen: boolean, { returnFocus = false } = {}) => {
-      const current = ++serial;
-      trigger.setAttribute("aria-expanded", String(isOpen));
-      if (returnFocus) trigger.focus({ preventScroll: true });
-      if (isOpen) {
-        const opacity = popover.hidden ? 0 : Number(getComputedStyle(popover).opacity);
-        popover.classList.remove("is-closing");
-        popover.inert = false;
-        popover.hidden = false;
-        playUiMotion(popover, [
-          { opacity, transform: HIDDEN_POSE },
-          { opacity: 1, transform: "translateY(0) scale(1)" },
-        ]);
-        return;
-      }
-      if (popover.hidden) return;
-      popover.inert = true;
-      const style = getComputedStyle(popover);
-      popover.classList.add("is-closing");
-      const animation = playUiMotion(
-        popover,
-        [
-          { opacity: style.opacity, transform: style.transform },
-          { opacity: 0, transform: HIDDEN_POSE },
-        ],
-        { duration: 160 },
-      );
-      await (animation?.finished.catch(() => {}) ?? Promise.resolve());
-      if (current !== serial) return;
-      popover.hidden = true;
-      popover.classList.remove("is-closing");
-    };
-
+    if (!open) return;
     const abort = new AbortController();
     const { signal } = abort;
-    trigger.addEventListener("click", () => void setOpen(trigger.getAttribute("aria-expanded") !== "true"), { signal });
     document.addEventListener(
       "click",
       (event) => {
-        if (!(event.target instanceof Node) || !root.contains(event.target)) void setOpen(false);
+        if (!(event.target instanceof Node) || !rootRef.current?.contains(event.target)) setOpen(false);
       },
       { signal },
     );
     document.addEventListener(
       "keydown",
       (event) => {
-        if (event.key === "Escape" && trigger.getAttribute("aria-expanded") === "true") {
-          void setOpen(false, { returnFocus: true });
-        }
+        if (event.key !== "Escape") return;
+        setOpen(false);
+        triggerRef.current?.focus({ preventScroll: true });
       },
       { signal },
     );
-    root.querySelectorAll(".screen-nav a").forEach((link) => {
-      link.addEventListener("click", () => void setOpen(false), { signal });
-    });
+    return () => abort.abort();
+  }, [open]);
 
-    return () => {
-      serial += 1;
-      abort.abort();
-      cancelUiMotion(popover);
-    };
-  }, []);
+  const close = () => setOpen(false);
 
   return (
-    <div className="nav-menu" data-cases-menu="" ref={rootRef}>
-      <nav className="screen-nav" aria-label="Основная навигация">
-        <button
-          className="cases-menu-trigger"
-          type="button"
-          aria-expanded="false"
-          aria-controls="cases-popover"
-          data-cases-menu-trigger=""
-          ref={triggerRef}
-        >
-          Кейсы
-        </button>
-        <a href="#pricing">Цены</a>
-        <a href="#process">Процесс работы</a>
-        <a href="#contact">Контакты</a>
-      </nav>
+    <MotionConfig reducedMotion="user">
+      <div className="nav-menu" data-cases-menu="" ref={rootRef}>
+        <nav className="screen-nav" aria-label="Основная навигация">
+          <button
+            className="cases-menu-trigger"
+            type="button"
+            aria-expanded={open}
+            aria-controls="cases-popover"
+            data-cases-menu-trigger=""
+            ref={triggerRef}
+            onClick={() => setOpen((value) => !value)}
+          >
+            Кейсы
+          </button>
+          <a href="#pricing" onClick={close}>
+            Цены
+          </a>
+          <a href="#process" onClick={close}>
+            Процесс работы
+          </a>
+          <a href="#contact" onClick={close}>
+            Контакты
+          </a>
+        </nav>
 
-      <div className="cases-popover" id="cases-popover" data-cases-popover="" hidden ref={popoverRef}>
-        <ul aria-label="Направления работ">
-          <li>
-            <a href="/cases">Все</a>
-          </li>
-          <li>
-            <a href="/identity">Айдентика</a>
-          </li>
-          <li>
-            <a href="/merch">Мерч</a>
-          </li>
-          <li>
-            <a href="/illustrations">Иллюстрации</a>
-          </li>
-          <li>
-            <a href="/social">Соцсети</a>
-          </li>
-        </ul>
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              className="cases-popover"
+              id="cases-popover"
+              data-cases-popover=""
+              initial={HIDDEN}
+              animate={SHOWN}
+              exit={{ ...LEAVING, pointerEvents: "none" }}
+            >
+              <ul aria-label="Направления работ">
+                {SECTIONS.map((section) => (
+                  <li key={section.href}>
+                    <a href={section.href} onClick={close}>
+                      {section.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-    </div>
+    </MotionConfig>
   );
 }

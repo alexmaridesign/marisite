@@ -186,13 +186,10 @@
   }
 }
 
+/* Start pose of the reveal; Motion animates it in (PageBehavior.tsx, --motion-reveal, --motion-ease). */
 .motion-ready .reveal {
   opacity: 0;
   translate: 0 20px;
-  transition:
-    opacity var(--motion-reveal) var(--motion-ease),
-    translate var(--motion-reveal) var(--motion-ease);
-  transition-delay: var(--reveal-delay, var(--motion-instant));
 }
 
 .motion-ready .reveal.is-visible {

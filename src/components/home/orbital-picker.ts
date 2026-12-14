@@ -13,7 +13,7 @@ import {
   type PositionOptions,
 } from "./orbit-math";
 
-export type OrbitLane = {
+type OrbitLane = {
   id: LaneId;
   root: HTMLElement;
   ringPath: SVGPathElement | null;

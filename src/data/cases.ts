@@ -9,7 +9,7 @@ export type CaseMedia = { src: string; alt: string; caption?: string; crop?: "pl
 
 // Approved case content goes in story without changing the reader layout.
 // Empty sections show their placeholder text, as before.
-export type CaseStory = {
+type CaseStory = {
   about?: string[];
   task?: { paragraphs?: string[]; items?: string[] };
   stages?: { title?: string; paragraphs?: string[]; media?: CaseMedia[] }[];

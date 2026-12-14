@@ -1,7 +1,9 @@
 "use client";
 
+import { animate } from "motion";
 import { useEffect } from "react";
 import { caseBridge } from "@/lib/case-bridge";
+import { motionEase, motionSeconds } from "@/lib/motion-tokens";
 import { onReducedMotionChange, prefersReducedMotion } from "@/lib/reduced-motion";
 import { cancelAllMotionScrolls, installScrollMotionCancel, scrollWithMotion } from "@/lib/scroll-motion";
 
@@ -20,16 +22,26 @@ export function PageBehavior() {
   useEffect(() => {
     const root = document.documentElement;
     const revealItems = document.querySelectorAll<HTMLElement>(".reveal");
-    let revealObserver: IntersectionObserver | null = null;
 
+    // Reveal on scroll: the observer picks the moment, Motion animates. The start pose comes
+    // from CSS (.motion-ready .reveal), so nothing flashes before hydration; --reveal-delay
+    // staggers the first screen.
+    const revealControls: { stop(): void }[] = [];
+    let revealObserver: IntersectionObserver | null = null;
     if (!prefersReducedMotion() && "IntersectionObserver" in window) {
       root.classList.add("motion-ready");
+      const duration = motionSeconds("--motion-reveal", 600);
+      const ease = motionEase("--motion-ease", [0.22, 1, 0.36, 1]);
       revealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            revealObserver?.unobserve(entry.target);
+            if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) return;
+            const item = entry.target;
+            revealObserver?.unobserve(item);
+            const delay = motionSeconds("--reveal-delay", 0, item);
+            const controls = animate(item, { opacity: 1, translate: "0px 0px" }, { duration, ease, delay });
+            revealControls.push(controls);
+            void controls.finished.then(() => item.classList.add("is-visible"));
           });
         },
         { threshold: 0.12, rootMargin: "0px 0px -32px 0px" },
@@ -43,6 +55,9 @@ export function PageBehavior() {
       cancelAllMotionScrolls();
       if (!reduce) return;
       revealObserver?.disconnect();
+      revealControls.forEach((controls) => controls.stop());
+      revealItems.forEach((item) => item.style.removeProperty("opacity"));
+      revealItems.forEach((item) => item.style.removeProperty("translate"));
       root.classList.remove("motion-ready");
       revealItems.forEach((item) => item.classList.add("is-visible"));
     });
@@ -121,6 +136,7 @@ export function PageBehavior() {
     return () => {
       abort.abort();
       revealObserver?.disconnect();
+      revealControls.forEach((controls) => controls.stop());
       processObserver?.disconnect();
       stopReducedMotion();
       stopScrollCancel();
