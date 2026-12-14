@@ -24,8 +24,8 @@ dialog[open] {
 
 .brief-dialog::backdrop {
   background: var(--color-page-72);
-  backdrop-filter: blur(20px) saturate(0.95);
   -webkit-backdrop-filter: blur(20px) saturate(0.95);
+  backdrop-filter: blur(20px) saturate(0.95);
 }
 
 .brief-card {

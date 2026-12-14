@@ -30,8 +30,8 @@ body.case-dialog-is-open {
 
 .case-dialog::backdrop {
   background: var(--color-page-72);
-  backdrop-filter: blur(20px) saturate(0.95);
   -webkit-backdrop-filter: blur(20px) saturate(0.95);
+  backdrop-filter: blur(20px) saturate(0.95);
 }
 
 .case-dialog-stack {
@@ -173,8 +173,8 @@ body.case-dialog-is-open {
 .case-stack-hint--previous,
 .case-stack-hint--next {
   background: var(--color-white-94);
-  backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--color-accent-18);
   border-radius: 14px;
   color: var(--reader-accent);
