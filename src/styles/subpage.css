@@ -68,6 +68,12 @@
   text-wrap: pretty;
 }
 
+.page-heading p a {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Case sections: the same five links as the «Кейсы» menu, as pills. */
 .case-nav {
   display: flex;
