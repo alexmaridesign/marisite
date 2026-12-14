@@ -392,6 +392,8 @@
 }
 
 .ring {
+  /* Tailwind's own «ring» utility is generated for this class name; it must not draw a shadow. */
+  box-shadow: none;
   fill: none;
   height: var(--orbit-size);
   overflow: visible;
