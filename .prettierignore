@@ -1,6 +1,5 @@
 .next
 out
-legacy
 public
 node_modules
 playwright-report

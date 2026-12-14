@@ -18,7 +18,6 @@ const config = [
     ignores: [
       ".next/**",
       "out/**",
-      "legacy/**",
       "node_modules/**",
       "next-env.d.ts",
       "playwright-report/**",

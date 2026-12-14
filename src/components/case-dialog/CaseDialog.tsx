@@ -747,7 +747,7 @@ export function CaseDialog() {
       },
     };
 
-    // A case opened from a section page: the page behind it stays hidden (the legacy head script's job).
+    // A case opened from a section page: the page behind it stays hidden (also set before paint by the inline script in src/app/page.tsx).
     if (returnPage && location.hash.startsWith(CASE_HASH_PREFIX))
       document.documentElement.classList.add("case-from-section");
 
