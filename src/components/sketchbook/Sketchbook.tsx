@@ -547,6 +547,7 @@ export function Sketchbook() {
       <div className="book-stage">
         <div
           className="book is-side is-closed"
+          data-book=""
           ref={bookRef}
           tabIndex={0}
           role="group"
@@ -565,10 +566,20 @@ export function Sketchbook() {
                 draggable="false"
               />
               <div className="book-board" aria-hidden="true" />
-              <div className="book-stack book-stack--right" ref={stackRightRef} aria-hidden="true" />
+              <div
+                className="book-stack book-stack--right"
+                data-book-stack="right"
+                ref={stackRightRef}
+                aria-hidden="true"
+              />
               <span className="book-ribbon" aria-hidden="true" />
-              <div className="book-leaves" ref={leavesRef} />
-              <div className="book-stack book-stack--left" ref={stackLeftRef} aria-hidden="true" />
+              <div className="book-leaves" data-book-leaves="" ref={leavesRef} />
+              <div
+                className="book-stack book-stack--left"
+                data-book-stack="left"
+                ref={stackLeftRef}
+                aria-hidden="true"
+              />
             </div>
             <img
               className="book-side"
@@ -584,15 +595,15 @@ export function Sketchbook() {
       </div>
 
       <div className="book-controls" role="group" aria-label="Листать скетчбук">
-        <button className="book-arrow" type="button" aria-label="Предыдущая страница" ref={prevRef}>
+        <button className="book-arrow" type="button" aria-label="Предыдущая страница" data-book-prev="" ref={prevRef}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m15 18-6-6 6-6" />
           </svg>
         </button>
-        <span className="book-counter" aria-live="polite" ref={counterRef}>
+        <span className="book-counter" aria-live="polite" data-book-counter="" ref={counterRef}>
           Блокнот
         </span>
-        <button className="book-arrow" type="button" aria-label="Следующая страница" ref={nextRef}>
+        <button className="book-arrow" type="button" aria-label="Следующая страница" data-book-next="" ref={nextRef}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
