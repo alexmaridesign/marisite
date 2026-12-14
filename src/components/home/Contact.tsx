@@ -60,8 +60,7 @@ export function Contact() {
         </h2>
         <p className="contact-copy">
           {"Есть существующий проект или создаёте с нуля? Давайте обсудим,"}
-          <br />
-          как он должен выглядеть!
+          <br /> как он должен выглядеть!
         </p>
         <div className="contact-actions" role="group" aria-label="Бриф и связь с Марией">
           <button
