@@ -1,0 +1,250 @@
+/* "Site in development": a strip on top of every page and a card that slides down from the
+   top once per visit, then folds back up (dev-notice.js). */
+.dev-strip {
+  align-items: center;
+  background: var(--color-accent-text);
+  color: #fff;
+  display: flex;
+  font-size: var(--text-caption);
+  gap: 10px;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px 16px;
+  position: relative;
+  text-align: center;
+  z-index: 30;
+}
+
+.dev-strip-dot {
+  animation: dev-strip-pulse 1.8s var(--motion-ease) infinite;
+  background: #ffd84d;
+  border-radius: 50%;
+  flex: none;
+  height: 8px;
+  width: 8px;
+}
+
+.dev-strip-text {
+  font-weight: 600;
+}
+
+.dev-strip-note {
+  font-weight: 400;
+  opacity: 0.86;
+}
+
+.dev-strip-more {
+  background: rgba(255, 255, 255, 0.16);
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  flex: none;
+  font: inherit;
+  font-weight: 600;
+  min-height: 26px;
+  padding: 0 12px;
+  transition: background var(--motion-ui) var(--motion-ease);
+}
+
+.dev-strip-more:focus-visible,
+.dev-notice-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* The notice is a top sheet: full width, about a third of the screen, pinned to the top
+   edge. Dragged up it moves with the finger (--dev-drag); dragged down it grows taller
+   (--dev-stretch) instead of leaving the edge. Motion uses the iOS sheet curve.
+   Safari 26 paints the bar above the page in the flat colour of a fixed block at the top
+   edge, so the highlight sits mid-sheet and the top edge stays exactly #f2f3ff: no seam. */
+.dev-notice {
+  background: radial-gradient(60% 90% at 50% 55%, rgba(255, 255, 255, 0.9), transparent 70%), #f2f3ff;
+  border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+  box-shadow: 0 24px 60px rgba(35, 38, 70, 0.22);
+  cursor: grab;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: calc(clamp(220px, 30vh, 420px) + var(--dev-stretch, 0px));
+  justify-items: center;
+  left: 0;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top);
+  position: fixed;
+  right: 0;
+  top: 0;
+  touch-action: none;
+  transform: translateY(calc(-100% - 40px));
+  transition:
+    transform 500ms var(--motion-sheet-ease),
+    height 500ms var(--motion-sheet-ease);
+  user-select: none;
+  z-index: 40;
+}
+
+.dev-notice.is-open {
+  transform: translateY(var(--dev-drag, 0px));
+}
+
+.dev-notice.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.dev-notice[hidden],
+.dev-notice-backdrop[hidden] {
+  display: none;
+}
+
+/* Tools on the left, the title and a line of text on the right, centred in the sheet. */
+.dev-notice-body {
+  align-items: center;
+  display: flex;
+  gap: clamp(14px, 3vw, 40px);
+  height: 100%;
+  min-height: 0;
+  padding: 16px 72px 0;
+}
+
+.dev-notice-art {
+  flex: none;
+  height: min(100%, 220px);
+  min-height: 0;
+  object-fit: contain;
+  pointer-events: none;
+  width: auto;
+}
+
+.dev-notice-text {
+  display: grid;
+  gap: 10px;
+  max-width: 460px;
+}
+
+.dev-notice-title {
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.4vw, 46px);
+  letter-spacing: var(--heading-letter-spacing);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.dev-notice-close {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.86);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(67, 75, 130, 0.14);
+  color: var(--color-accent-text);
+  cursor: pointer;
+  display: inline-flex;
+  height: 44px;
+  justify-content: center;
+  position: absolute;
+  right: clamp(12px, 2.4vw, 28px);
+  top: calc(env(safe-area-inset-top) + clamp(12px, 2vw, 22px));
+  transition:
+    background var(--motion-ui) var(--motion-ease),
+    color var(--motion-ui) var(--motion-ease);
+  width: 44px;
+}
+
+.dev-notice-close svg {
+  fill: none;
+  height: 18px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+  width: 18px;
+}
+
+.dev-notice-close:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 3px;
+}
+
+.dev-notice-caption {
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.dev-notice-grabber {
+  background: rgba(98, 109, 170, 0.32);
+  border-radius: 999px;
+  height: 5px;
+  margin: 10px 0 12px;
+  width: 44px;
+}
+
+/* The page under the sheet: slightly dimmed and blurred; a click on it folds the sheet. */
+.dev-notice-backdrop {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  background: rgba(35, 38, 70, 0.16);
+  inset: 0;
+  opacity: 0;
+  position: fixed;
+  transition: opacity 500ms var(--motion-sheet-ease);
+  z-index: 39;
+}
+
+.dev-notice-backdrop.is-open {
+  opacity: 1;
+}
+
+/* While the sheet is down the page underneath stays put. */
+html.dev-notice-open,
+html.dev-notice-open body {
+  overflow: hidden;
+}
+
+@keyframes dev-strip-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dev-strip-more:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .dev-notice-close:hover {
+    background: var(--color-accent-text);
+    color: #fff;
+  }
+}
+
+@media (max-width: 520px) {
+  .dev-strip-note {
+    display: none;
+  }
+
+  .dev-notice-body {
+    gap: 12px;
+    padding: 12px 56px 0 16px;
+  }
+
+  .dev-notice-art {
+    height: min(100%, 120px);
+  }
+
+  .dev-notice-caption {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-notice,
+  .dev-notice-backdrop {
+    transition: none;
+  }
+
+  .dev-strip-dot {
+    animation: none;
+  }
+}

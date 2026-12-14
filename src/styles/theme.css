@@ -1,0 +1,74 @@
+/* Design tokens. Tailwind 4 theme, emitted as CSS variables on :root (static: all of them,
+   used or not, because the zone stylesheets read them directly). */
+@theme static {
+  --color-section-paper: #f8f8ff;
+  --color-ink: #171614;
+  --color-line: rgba(23, 22, 20, 0.13);
+  --color-glass: rgba(255, 255, 255, 0.58);
+  /* Lighter glass for menus that float over the page: more of it shows through. */
+  --color-glass-popover: rgba(248, 249, 255, 0.42);
+  --color-violet: #8794eb;
+  --color-accent: #828ac4;
+  --color-accent-text: #626daa;
+  --color-accent-hover: #535e99;
+  --color-ink-violet: #333650;
+  --color-text-muted: #575c78;
+  --color-text-subtle: #686c85;
+  --color-hairline: #dfe1ef;
+  --color-surface-tint: #eceefb;
+  --color-field-border: rgba(130, 138, 196, 0.34);
+  --color-chip-surface: var(--color-surface-tint);
+  --color-paper: #f6f1e3;
+  --color-paper-edge: #e4dcc6;
+  --color-paper-ink: #3d3a33;
+  --color-book-cover: #b397bc;
+  --color-book-ribbon: #bc88ce;
+  --color-book-elastic: #a47bd6;
+
+  --font-sans:
+    var(--font-inter-cyrillic), var(--font-inter-latin), var(--font-inter-latin-ext), ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display:
+    var(--font-dela-cyrillic), var(--font-dela-latin), var(--font-dela-latin-ext), var(--font-inter-cyrillic),
+    var(--font-inter-latin), sans-serif;
+
+  --text-body: 15px;
+  --text-caption: 13px;
+  --heading-letter-spacing: 0.02em;
+
+  --radius-panel: clamp(28px, 3.2vw, 44px);
+  --radius-card: 28px;
+  --radius-row: 16px;
+  --radius-thumb: 12px;
+
+  --row-marker-inset: 6px;
+  --tap-target: 44px;
+  --section-gap: clamp(22px, 3vw, 44px);
+  --brief-width: 1000px;
+  --brief-aside-width: clamp(260px, 28vw, 320px);
+  --pricing-card-head: clamp(44px, 4.4vw, 60px);
+  --pricing-price-size: clamp(28px, 2.6vw, 34px);
+  --pricing-cta-h: 52px;
+  --pricing-footer-gap: 18px;
+  --accordion-gap: 6px;
+  --accordion-row-h: 76px;
+
+  /* Violet card: the selected service (desktop), service accordion (phone), brief panel. */
+  --accent-card:
+    radial-gradient(120% 70% at 100% 0%, rgba(255, 255, 255, 0.2), transparent 62%), var(--color-accent-text);
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .22 0 0 0 0 .18 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Motion. Durations and curves; script reads --motion-fold and --motion-sheet-ease. */
+  --motion-fast: 160ms;
+  --motion-ui: 220ms;
+  --motion-panel: 420ms;
+  --motion-reveal: 600ms;
+  --motion-fold: 620ms;
+  --motion-page: 820ms;
+  --motion-turn: 1000ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-exit-ease: cubic-bezier(0.4, 0, 1, 1);
+  /* iOS sheet curve: a soft start and a long settle. Sheets, folds, the dev notice. */
+  --motion-sheet-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-page-ease: cubic-bezier(0.45, 0.05, 0.2, 1);
+}

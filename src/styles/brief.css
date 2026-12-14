@@ -1,0 +1,616 @@
+/* While any modal is open the page underneath neither scrolls nor swipes. */
+html:has(dialog[open]),
+html:has(dialog[open]) body {
+  overflow: hidden;
+}
+
+dialog[open] {
+  overscroll-behavior: contain;
+}
+
+/* Brief dialog: a lilac panel (who you write to, direct contacts) beside the form.
+   Header and send buttons stay put; only the fields scroll, and only on short screens. */
+.brief-dialog {
+  background: transparent;
+  border: 0;
+  color: #535774;
+  margin: auto;
+  max-height: 100dvh;
+  max-width: 100%;
+  overflow: visible;
+  padding: 12px;
+  width: min(var(--brief-width), 100%);
+}
+
+.brief-dialog::backdrop {
+  background: rgba(242, 243, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(0.95);
+  -webkit-backdrop-filter: blur(20px) saturate(0.95);
+}
+
+.brief-card {
+  background: var(--color-section-paper);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 30px 80px rgba(67, 75, 130, 0.22);
+  display: grid;
+  gap: 0;
+  grid-template-columns: var(--brief-aside-width) minmax(0, 1fr);
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+  padding: 10px;
+}
+
+/* Panel: the same lilac card as the selected service. */
+.brief-aside {
+  background: var(--accent-card);
+  border-radius: calc(var(--radius-panel) - 10px);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(22px, 2.6vw, 30px);
+}
+
+.brief-aside h2 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.6vw, 46px);
+  font-weight: 400;
+  letter-spacing: var(--heading-letter-spacing);
+  line-height: 1;
+  margin: 0;
+}
+
+.brief-lead {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.brief-person {
+  border-radius: var(--radius-row);
+  flex: 1 1 auto;
+  margin: 6px 0 0;
+  min-height: 150px;
+  overflow: hidden;
+  position: relative;
+}
+
+.brief-person img {
+  display: block;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: 58% 22%;
+  position: absolute;
+  width: 100%;
+}
+
+.brief-person figcaption {
+  background: linear-gradient(transparent, rgba(24, 28, 52, 0.72));
+  bottom: 0;
+  display: grid;
+  gap: 2px;
+  left: 0;
+  padding: 36px 16px 14px;
+  position: absolute;
+  right: 0;
+}
+
+.brief-person strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.brief-person span {
+  font-size: 12px;
+  opacity: 0.86;
+}
+
+.brief-contacts {
+  display: grid;
+  font-size: 13px;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.brief-contacts a {
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  color: #fff;
+  display: inline-flex;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 14px;
+  transition:
+    background var(--motion-ui) var(--motion-ease),
+    border-color var(--motion-ui) var(--motion-ease);
+}
+
+.brief-contacts svg {
+  fill: currentColor;
+  flex: none;
+  height: 16px;
+  width: 16px;
+}
+
+.brief-contacts svg.brief-contact-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.brief-contacts a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brief-contacts a:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+/* Form */
+.brief-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.6vw, 32px) clamp(16px, 2vw, 22px);
+  position: relative;
+}
+
+.brief-close {
+  color: var(--color-accent-text);
+  position: absolute;
+  right: clamp(12px, 1.6vw, 20px);
+  top: clamp(12px, 1.6vw, 20px);
+  z-index: 1;
+}
+
+.brief-fields {
+  column-gap: 16px;
+  display: grid;
+  flex: 0 1 auto;
+  grid-template-areas:
+    "name budget"
+    "services services"
+    "about about"
+    "deadline deadline";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* Room for focus rings at the scroll edges, and for the close button beside the first row. */
+  margin: -4px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 64px 4px 4px;
+  row-gap: 18px;
+}
+
+.brief-field--name {
+  grid-area: name;
+}
+.brief-field--budget {
+  grid-area: budget;
+}
+.brief-field--services {
+  grid-area: services;
+}
+.brief-field--about {
+  grid-area: about;
+}
+.brief-field--deadline {
+  grid-area: deadline;
+}
+
+/* Rows below the first run under the close button, back to the full width. */
+.brief-fields .brief-field--services,
+.brief-fields .brief-field--about,
+.brief-fields .brief-field--deadline {
+  margin-right: -60px;
+}
+
+.brief-field {
+  border: 0;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.brief-label {
+  color: var(--color-accent-text);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0;
+}
+
+/* In a fieldset the label is a <legend>, which sits outside the grid gap. */
+legend.brief-label {
+  margin-bottom: 8px;
+}
+
+.brief-label small {
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: 6px;
+  opacity: 0.72;
+}
+
+.brief-input {
+  background: #fff;
+  border: 1px solid var(--color-field-border);
+  border-radius: 14px;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  min-height: var(--tap-target);
+  padding: 10px 14px;
+  transition:
+    border-color var(--motion-ui) var(--motion-ease),
+    box-shadow var(--motion-ui) var(--motion-ease);
+  width: 100%;
+}
+
+textarea.brief-input {
+  min-height: 104px;
+  resize: none;
+}
+
+.brief-input::placeholder {
+  color: rgba(83, 87, 116, 0.56);
+}
+
+.brief-input:focus-visible {
+  border-color: var(--color-accent-text);
+  box-shadow: 0 0 0 3px rgba(130, 138, 196, 0.26);
+  outline: 0;
+}
+
+.brief-input.is-invalid {
+  border-color: #c2566b;
+}
+
+.brief-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.brief-chip {
+  cursor: pointer;
+  position: relative;
+}
+
+.brief-chip input {
+  appearance: none;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+}
+
+.brief-chip span {
+  align-items: center;
+  background: var(--color-chip-surface);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--color-accent-text);
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 16px;
+  transition:
+    background var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.brief-chip input:checked + span {
+  background: var(--color-accent-text);
+  color: #fff;
+}
+
+.brief-chip input:focus-visible + span {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+/* The message takes the note's place under the buttons, so the window never grows. */
+.brief-status:empty,
+.brief-status:not(:empty) + .brief-note {
+  display: none;
+}
+
+.brief-status {
+  background: var(--color-chip-surface);
+  border-radius: 14px;
+  color: var(--color-accent-text);
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0;
+  padding: 8px 12px;
+}
+
+.brief-status.is-error {
+  background: #fbecef;
+  color: #a13f54;
+}
+
+.brief-footer {
+  border-top: 1px solid var(--color-hairline);
+  display: grid;
+  flex: none;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.brief-actions {
+  --process-accent: var(--color-accent);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.brief-actions .process-button {
+  cursor: pointer;
+  font-size: 15px;
+  min-height: 48px;
+}
+
+.brief-note {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.86;
+  text-wrap: pretty;
+}
+
+.brief-note a {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.brief-short {
+  display: none;
+}
+
+/* Up to tablets: the panel folds into a header strip with a round portrait. */
+@media (max-width: 819px) {
+  .brief-card {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+  }
+
+  .brief-aside {
+    align-items: center;
+    border-radius: calc(var(--radius-panel) - 8px);
+    column-gap: 14px;
+    display: grid;
+    flex: none;
+    grid-template-columns: 56px minmax(0, 1fr);
+    padding: 16px 64px 16px 16px;
+    row-gap: 4px;
+  }
+
+  .brief-aside h2 {
+    font-size: 30px;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .brief-lead {
+    font-size: 13px;
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .brief-person {
+    border-radius: 50%;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    height: 56px;
+    margin: 0;
+    min-height: 0;
+    width: 56px;
+  }
+
+  .brief-person img {
+    object-position: 56% 20%;
+    transform: scale(2.2);
+    transform-origin: 56% 24%;
+  }
+
+  .brief-person figcaption,
+  .brief-contacts {
+    display: none;
+  }
+
+  .brief-form {
+    flex: 1 1 auto;
+    padding: 18px 12px 12px;
+    position: static;
+  }
+
+  .brief-close {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    right: 22px;
+    top: 22px;
+  }
+
+  .brief-card {
+    position: relative;
+  }
+
+  .brief-fields {
+    padding-right: 4px;
+  }
+
+  .brief-fields .brief-field--services,
+  .brief-fields .brief-field--about,
+  .brief-fields .brief-field--deadline {
+    margin-right: 0;
+  }
+}
+
+/* Phones: everything compacts so the whole brief fits the screen without scrolling —
+   name and budget share a row, smaller chips, buttons in one row with short labels. */
+@media (max-width: 520px) {
+  .brief-dialog {
+    padding: 8px;
+  }
+
+  .brief-card {
+    max-height: calc(100dvh - 16px);
+    padding: 6px;
+  }
+
+  .brief-aside {
+    column-gap: 12px;
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding: 12px 60px 12px 12px;
+  }
+
+  .brief-aside h2 {
+    font-size: 26px;
+  }
+
+  .brief-lead {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .brief-person {
+    height: 44px;
+    width: 44px;
+  }
+
+  .brief-close {
+    height: 40px;
+    right: 16px;
+    top: 14px;
+    width: 40px;
+  }
+
+  .brief-form {
+    gap: 14px;
+    padding: 14px 10px 10px;
+  }
+
+  .brief-fields {
+    column-gap: 10px;
+    row-gap: 14px;
+  }
+
+  .brief-label {
+    font-size: 12px;
+  }
+
+  .brief-label small {
+    font-size: 11px;
+    margin-left: 4px;
+  }
+
+  .brief-field {
+    gap: 6px;
+  }
+
+  legend.brief-label {
+    margin-bottom: 6px;
+  }
+
+  .brief-input {
+    padding: 9px 12px;
+  }
+
+  .brief-input::placeholder {
+    font-size: 14px;
+  }
+
+  textarea.brief-input {
+    height: 84px;
+    min-height: 0;
+  }
+
+  .brief-chips {
+    gap: 6px;
+  }
+
+  .brief-chip span {
+    font-size: 13px;
+    min-height: 34px;
+    padding: 0 12px;
+  }
+
+  .brief-footer {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .brief-actions {
+    gap: 8px;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .brief-actions .process-button {
+    gap: 8px;
+    min-height: 46px;
+    padding-inline: 12px;
+  }
+
+  .brief-note {
+    font-size: 11px;
+  }
+
+  .brief-long {
+    display: none;
+  }
+
+  .brief-short {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brief-dialog[open] .brief-card {
+    animation: brief-card-in var(--motion-panel) var(--motion-ease);
+  }
+
+  .brief-dialog[open]::backdrop {
+    animation: brief-backdrop-in var(--motion-ui) var(--motion-ease);
+  }
+}
+
+@keyframes brief-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+}
+
+@keyframes brief-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
