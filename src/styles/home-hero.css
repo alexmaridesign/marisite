@@ -66,7 +66,7 @@
   line-height: 1.08;
   margin: 0;
   white-space: nowrap;
-  -webkit-text-stroke: 0.12px #f2f3ff;
+  -webkit-text-stroke: 0.12px var(--color-page);
 }
 
 .nav-menu {
@@ -76,10 +76,10 @@
 
 .screen-nav {
   align-items: center;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--color-white-72);
   backdrop-filter: blur(22px) saturate(1.12);
   -webkit-backdrop-filter: blur(22px) saturate(1.12);
-  border: 1px solid rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--color-white-88);
   border-radius: 999px;
   box-shadow: 0 16px 42px rgba(80, 89, 146, 0.1);
   display: grid;
@@ -126,11 +126,11 @@
   background: var(--color-glass-popover);
   backdrop-filter: blur(22px) saturate(1.5);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--color-white-70);
   border-radius: 25px;
   box-shadow:
     0 24px 52px rgba(67, 75, 130, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    inset 0 1px 0 var(--color-white-92);
   color: var(--color-accent-text);
   left: 0;
   padding: 24px 28px;
@@ -291,11 +291,11 @@
   background:
     radial-gradient(
       ellipse 16% 58% at var(--lens-light-x) var(--lens-light-y),
-      rgba(255, 255, 255, 0.14),
-      rgba(255, 255, 255, 0.025) 52%,
+      var(--color-white-14),
+      var(--color-white-2-5) 52%,
       transparent 78%
     ),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025) 48%, rgba(130, 138, 196, 0.055));
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), var(--color-white-2-5) 48%, rgba(130, 138, 196, 0.055));
   backdrop-filter: blur(var(--lens-blur)) saturate(1.28) brightness(1.025);
   -webkit-backdrop-filter: blur(var(--lens-blur)) saturate(1.28) brightness(1.025);
   border-radius: inherit;
@@ -338,19 +338,19 @@
 .liquid-lens-surface::after {
   background: linear-gradient(
     142deg,
-    rgba(255, 255, 255, 0.94),
-    rgba(255, 255, 255, 0.28) 30%,
+    var(--color-white-94),
+    var(--color-white-28) 30%,
     rgba(255, 255, 255, 0.08) 56%,
     rgba(108, 117, 180, 0.28)
   );
   padding: 1px;
   -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
+    linear-gradient(var(--color-black) 0 0) content-box,
+    linear-gradient(var(--color-black) 0 0);
   -webkit-mask-composite: xor;
   mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
+    linear-gradient(var(--color-black) 0 0) content-box,
+    linear-gradient(var(--color-black) 0 0);
   mask-composite: exclude;
   opacity: 0.88;
   z-index: 5;
@@ -378,7 +378,7 @@
 }
 
 .lens-node.company-node::before {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--color-white-12);
 }
 
 [data-company-lens] .company-node.lens-node::before {
@@ -392,8 +392,6 @@
 }
 
 .ring {
-  /* Tailwind's own «ring» utility is generated for this class name; it must not draw a shadow. */
-  box-shadow: none;
   fill: none;
   height: var(--orbit-size);
   overflow: visible;
@@ -448,7 +446,7 @@
 }
 
 .orbit-node {
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--color-white-72);
   border: 0;
   border-radius: var(--lens-radius, clamp(18px, 2vw, 28px));
   box-shadow: 0 18px 34px rgba(38, 31, 21, 0.2);
@@ -526,7 +524,7 @@
 .orbit-node span {
   background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.62));
   bottom: 0;
-  color: #fff;
+  color: var(--color-white);
   font-size: 10px;
   font-weight: 900;
   left: 0;
@@ -539,11 +537,11 @@
 }
 
 .company-node {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.48)), #fffaf0;
+  background: linear-gradient(145deg, var(--color-white-88), rgba(255, 255, 255, 0.48)), var(--color-company-node);
 }
 
 .company-node::before {
-  background: rgba(255, 255, 255, 0.58);
+  background: var(--color-glass);
   content: "";
   inset: 7px;
   position: absolute;
@@ -603,18 +601,18 @@
 
 .company-node span {
   background: none;
-  color: rgba(23, 22, 20, 0.58);
+  color: var(--color-ink-58);
   padding: 0;
   position: absolute;
   z-index: 2;
 }
 
 .spotlight {
-  background: #fff;
+  background: var(--color-white);
   border-radius: 0;
   box-shadow:
     0 12px 30px rgba(40, 34, 24, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    inset 0 1px 0 var(--color-white-92);
   display: flex;
   flex-direction: column;
   height: var(--lens-height);
@@ -672,7 +670,7 @@
 
 .spotlight > p[data-case-copy] {
   display: none;
-  color: #6e6a64;
+  color: var(--color-spotlight-copy);
   font-family: var(--font-sans);
   font-size: clamp(10.5px, 1.15vw, 15px);
   line-height: 1.22;
@@ -685,7 +683,7 @@
 }
 
 .spotlight-meta span {
-  background: rgba(255, 255, 255, 0.58);
+  background: var(--color-glass);
   border: 1px solid rgba(23, 22, 20, 0.08);
   border-radius: 999px;
   color: rgba(23, 22, 20, 0.62);
@@ -711,7 +709,7 @@
 
 .spotlight .black-button:hover,
 .spotlight .black-button:focus-visible {
-  background: #505a98;
+  background: var(--color-accent-focus);
 }
 
 .spotlight .black-button:focus-visible {
@@ -755,10 +753,10 @@
 
 .black-button {
   align-items: center;
-  background: #191815;
+  background: var(--color-button-black);
   border-radius: 999px;
   box-shadow: 0 16px 30px rgba(0, 0, 0, 0.23);
-  color: #fff;
+  color: var(--color-white);
   display: inline-flex;
   font-size: 13px;
   font-weight: 850;
@@ -773,7 +771,7 @@
 
 .black-button:hover,
 .black-button:focus-visible {
-  background: #000;
+  background: var(--color-black);
   transform: translateY(-2px);
 }
 
@@ -799,7 +797,7 @@
   align-items: center;
   background: transparent;
   border-radius: 50%;
-  color: rgba(23, 22, 20, 0.58);
+  color: var(--color-ink-58);
   display: inline-flex;
   height: var(--tap-target);
   justify-content: center;
@@ -814,7 +812,7 @@
 .screen-actions a:focus-visible,
 .screen-actions button:hover,
 .screen-actions button:focus-visible {
-  background: rgba(255, 255, 255, 0.58);
+  background: var(--color-glass);
   color: var(--color-ink);
   transform: translateY(-3px);
 }
@@ -825,7 +823,7 @@
 }
 
 .screen-actions .scroll-down {
-  animation: scroll-down-nudge 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: scroll-down-nudge var(--motion-nudge) cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes scroll-down-nudge {
@@ -841,7 +839,7 @@
 
 .panel,
 .contact {
-  background: #fff;
+  background: var(--color-white);
   border-radius: clamp(18px, 2.4vw, 34px);
   margin: var(--section-gap) auto 0;
   max-width: 1380px;

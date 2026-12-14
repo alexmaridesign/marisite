@@ -3,7 +3,7 @@
 .dev-strip {
   align-items: center;
   background: var(--color-accent-text);
-  color: #fff;
+  color: var(--color-white);
   display: flex;
   font-size: var(--text-caption);
   gap: 10px;
@@ -16,8 +16,8 @@
 }
 
 .dev-strip-dot {
-  animation: dev-strip-pulse 1.8s var(--motion-ease) infinite;
-  background: #ffd84d;
+  animation: dev-strip-pulse var(--motion-pulse) var(--motion-ease) infinite;
+  background: var(--color-dev-dot);
   border-radius: 50%;
   flex: none;
   height: 8px;
@@ -37,7 +37,7 @@
   background: rgba(255, 255, 255, 0.16);
   border: 0;
   border-radius: 999px;
-  color: #fff;
+  color: var(--color-white);
   cursor: pointer;
   flex: none;
   font: inherit;
@@ -49,7 +49,7 @@
 
 .dev-strip-more:focus-visible,
 .dev-notice-close:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--color-white);
   outline-offset: 2px;
 }
 
@@ -57,9 +57,9 @@
    edge. Dragged up it moves with the finger (--dev-drag); dragged down it grows taller
    (--dev-stretch) instead of leaving the edge. Motion uses the iOS sheet curve.
    Safari 26 paints the bar above the page in the flat colour of a fixed block at the top
-   edge, so the highlight sits mid-sheet and the top edge stays exactly #f2f3ff: no seam. */
+   edge, so the highlight sits mid-sheet and the top edge stays exactly the page colour: no seam. */
 .dev-notice {
-  background: radial-gradient(60% 90% at 50% 55%, rgba(255, 255, 255, 0.9), transparent 70%), #f2f3ff;
+  background: radial-gradient(60% 90% at 50% 55%, var(--color-white-90), transparent 70%), var(--color-page);
   border-radius: 0 0 var(--radius-panel) var(--radius-panel);
   box-shadow: 0 24px 60px rgba(35, 38, 70, 0.22);
   cursor: grab;
@@ -75,9 +75,11 @@
   top: 0;
   touch-action: none;
   transform: translateY(calc(-100% - 40px));
+  /* stylelint-disable declaration-property-value-disallowed-list -- the sheet height follows its content, which the script resizes */
   transition:
-    transform 500ms var(--motion-sheet-ease),
-    height 500ms var(--motion-sheet-ease);
+    transform var(--motion-sheet) var(--motion-sheet-ease),
+    height var(--motion-sheet) var(--motion-sheet-ease);
+  /* stylelint-enable declaration-property-value-disallowed-list */
   user-select: none;
   z-index: 40;
 }
@@ -132,7 +134,7 @@
 
 .dev-notice-close {
   align-items: center;
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--color-white-86);
   border: 0;
   border-radius: 50%;
   box-shadow: 0 8px 20px rgba(67, 75, 130, 0.14);
@@ -188,7 +190,7 @@
   inset: 0;
   opacity: 0;
   position: fixed;
-  transition: opacity 500ms var(--motion-sheet-ease);
+  transition: opacity var(--motion-sheet) var(--motion-sheet-ease);
   z-index: 39;
 }
 
@@ -210,12 +212,12 @@ html.dev-notice-open body {
 
 @media (hover: hover) and (pointer: fine) {
   .dev-strip-more:hover {
-    background: rgba(255, 255, 255, 0.28);
+    background: var(--color-white-28);
   }
 
   .dev-notice-close:hover {
     background: var(--color-accent-text);
-    color: #fff;
+    color: var(--color-white);
   }
 }
 

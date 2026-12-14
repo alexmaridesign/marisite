@@ -131,7 +131,7 @@
 
   .footer-dev:hover {
     background: var(--color-accent-text);
-    color: #fff;
+    color: var(--color-white);
   }
 
   .footer-dev:hover svg {
@@ -192,7 +192,7 @@
   transition:
     opacity var(--motion-reveal) var(--motion-ease),
     translate var(--motion-reveal) var(--motion-ease);
-  transition-delay: var(--reveal-delay, 0ms);
+  transition-delay: var(--reveal-delay, var(--motion-instant));
 }
 
 .motion-ready .reveal.is-visible {

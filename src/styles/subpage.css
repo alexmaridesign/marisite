@@ -20,9 +20,9 @@
 
 .subpage-back {
   align-items: center;
-  background: #e3e5fb;
+  background: var(--color-back-surface);
   border-radius: 999px;
-  color: #535c92;
+  color: var(--color-heading-muted);
   display: inline-flex;
   font-size: 14px;
   font-weight: 600;
@@ -31,7 +31,7 @@
 }
 
 .subpage-back:hover {
-  background: #d8dcf6;
+  background: var(--color-back-hover);
 }
 
 .subpage-back:focus-visible {
@@ -107,7 +107,7 @@
 
 .case-nav a[aria-current="page"] {
   background: var(--color-accent-text);
-  color: #fff;
+  color: var(--color-white);
 }
 
 .case-nav a:focus-visible,

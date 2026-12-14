@@ -115,7 +115,7 @@
   border-radius: 1% var(--book-radius) var(--book-radius) 1% / 0.85% calc(var(--book-radius) * 0.85)
     calc(var(--book-radius) * 0.85) 0.85%;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px var(--color-white-14),
     inset -10px 0 18px -12px rgba(60, 30, 70, 0.5);
   inset: 0;
   position: absolute;
@@ -162,13 +162,13 @@
    and fade out as soon as the page lifts off. The stack itself only hides while the book is shut. */
 .book-stack.is-hidden .book-sheet {
   opacity: 0;
-  transition-delay: 0s;
+  transition-delay: var(--motion-instant);
   transition-duration: calc(var(--motion-page) * 0.4);
 }
 
 .book.is-closed .book-stack {
   opacity: 0;
-  transition: opacity 0s linear var(--motion-page);
+  transition: opacity var(--motion-instant) linear var(--motion-page);
 }
 
 .book-sheet {
@@ -189,7 +189,14 @@
 .book-ribbon {
   background:
     linear-gradient(180deg, transparent 52%, rgba(60, 30, 90, 0.22) 58%, transparent 66%),
-    linear-gradient(100deg, #9c6db2, var(--color-book-ribbon) 40%, #d9b0e8 54%, var(--color-book-ribbon) 68%, #9c6db2);
+    linear-gradient(
+      100deg,
+      var(--color-book-ribbon-shadow),
+      var(--color-book-ribbon) 40%,
+      var(--color-book-ribbon-light) 54%,
+      var(--color-book-ribbon) 68%,
+      var(--color-book-ribbon-shadow)
+    );
   height: 30%;
   left: 4.8%;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 160' preserveAspectRatio='none'%3E%3Cpath d='M4 0H36C38 30 30 58 32 88C33 110 38 128 35 146L34 160L32 149L30.5 158L28.5 147L26 157L24.5 145L21.5 154L21 143L18.5 152L18 142C17 124 9 110 8 90C6 60 2 30 4 0Z'/%3E%3C/svg%3E")
@@ -205,7 +212,7 @@
 
 .book.is-closed .book-ribbon {
   opacity: 0;
-  transition: opacity 0s linear var(--motion-page);
+  transition: opacity var(--motion-instant) linear var(--motion-page);
 }
 
 .book-leaves {
@@ -339,7 +346,7 @@
    margins above and below the page and never crosses the paper. */
 .book-elastic {
   background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, var(--color-white-12) 0 1px, transparent 1px 3px),
     linear-gradient(90deg, rgba(60, 30, 90, 0.28), transparent 22%, transparent 70%, rgba(60, 30, 90, 0.24)),
     var(--color-book-elastic);
   bottom: 0;
@@ -417,7 +424,7 @@
 }
 
 .book-arrow:hover:not(:disabled) {
-  background: #dfe2f8;
+  background: var(--color-book-arrow-hover);
 }
 
 .book-arrow:focus-visible {

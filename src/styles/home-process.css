@@ -3,11 +3,11 @@
   --process-accent: var(--color-accent);
   aspect-ratio: 888 / 469;
   background: var(--color-section-paper);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--color-white-82);
   border-radius: clamp(28px, 3vw, 44px);
   box-shadow:
     0 18px 48px rgba(40, 34, 24, 0.12),
-    inset 0 1px 0 #fff;
+    inset 0 1px 0 var(--color-white);
   max-width: 1380px;
   overflow: hidden;
   padding: clamp(32px, 4.85vw, 70px);
@@ -61,7 +61,7 @@
 }
 
 .process-keychain-glint {
-  fill: #fff;
+  fill: var(--color-white);
   opacity: 0;
   stroke: none;
   transform-box: fill-box;
@@ -129,7 +129,7 @@
 .process-button--primary {
   background: var(--process-accent);
   border-color: var(--process-accent);
-  color: #fff;
+  color: var(--color-white);
   font-size: clamp(15px, 1.45vw, 20px);
   gap: 10px;
   min-height: clamp(36px, 3.6vw, 52px);
@@ -144,14 +144,14 @@
 @media (hover: hover) and (pointer: fine) {
   .process-button:hover,
   .contact-cursor .process-button.is-hovered {
-    background: #eceefb;
+    background: var(--color-surface-tint);
     border-color: var(--process-accent);
   }
 
   .process-button--primary:hover,
   .contact-cursor .process-button--primary.is-hovered {
-    background: #7079b7;
-    border-color: #7079b7;
+    background: var(--color-process-accent);
+    border-color: var(--color-process-accent);
   }
 }
 
@@ -161,35 +161,35 @@
 }
 
 .process-button:active {
-  background: #e3e6f8;
+  background: var(--color-process-active);
   transform: scale(0.97);
 }
 
 .process-button--primary:active {
-  background: #7079b7;
+  background: var(--color-process-accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .process-keychain-swing {
-    animation: keychain-sway 6.4s ease-in-out infinite;
+    animation: keychain-sway var(--motion-loop-sway) ease-in-out infinite;
   }
 
   .process-keychain-link {
-    animation: keychain-link 4.3s ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
+    animation: keychain-link var(--motion-loop-link) ease-in-out infinite;
+    animation-delay: var(--delay, var(--motion-instant));
   }
 
   .process-keychain-sheen {
-    animation: keychain-sheen 7.8s ease-in-out infinite;
+    animation: keychain-sheen var(--motion-loop-sheen) ease-in-out infinite;
   }
 
   .process-keychain-glint {
-    animation: keychain-glint 6.8s ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
+    animation: keychain-glint var(--motion-loop-glint) ease-in-out infinite;
+    animation-delay: var(--delay, var(--motion-instant));
   }
 
   .process-star {
-    animation: process-star-float 5.7s ease-in-out infinite;
+    animation: process-star-float var(--motion-loop-float) ease-in-out infinite;
   }
 }
 
@@ -300,7 +300,7 @@
 }
 
 .step-card {
-  background: #fff;
+  background: var(--color-white);
   border-radius: var(--step-radius);
   min-height: var(--step-card-height);
   overflow: hidden;
@@ -323,12 +323,12 @@
 
 .step-stack.is-animated .step {
   transition:
-    transform 850ms cubic-bezier(0.4, 0, 0.2, 1),
-    color 400ms ease;
+    transform var(--motion-step) cubic-bezier(0.4, 0, 0.2, 1),
+    color var(--motion-tint) ease;
 }
 
 .step-stack.is-animated .step-card {
-  transition: background-color 400ms ease;
+  transition: background-color var(--motion-tint) ease;
 }
 
 .step.is-active .step-card {
@@ -336,7 +336,7 @@
 }
 
 .step.is-active {
-  color: #fff;
+  color: var(--color-white);
   transform: translate(
     calc(100% - var(--step-copy-inset) + var(--step-heading-inset)),
     min(0cqi, calc(36cqi - var(--step-index) * var(--step-peek)))
@@ -395,7 +395,7 @@
 }
 
 .step p {
-  color: #74736d;
+  color: var(--color-step-text);
   font-size: 4.333cqi;
   font-weight: 400;
   line-height: 1.15;
@@ -403,11 +403,11 @@
 }
 
 .step.is-active p {
-  color: #e0e1f3;
+  color: var(--color-step-text-active);
 }
 
 .step-brief-link {
-  background: #dedfff;
+  background: var(--color-step-link);
   border-radius: 999px;
   color: var(--color-accent);
   display: inline-block;
@@ -421,7 +421,7 @@
 }
 
 .step-brief-link:hover {
-  background: #e8e9ff;
+  background: var(--color-step-link-hover);
 }
 
 .step-brief-link:focus-visible {
@@ -439,7 +439,7 @@
 
 .step-logo {
   aspect-ratio: 4 / 3;
-  background: #dedfff;
+  background: var(--color-step-link);
   display: block;
   bottom: 6cqi;
   left: 22cqi;
@@ -570,7 +570,7 @@
   }
 
   .step-stack.is-animated .step-panel {
-    transition: grid-template-rows 480ms cubic-bezier(0.22, 0.68, 0, 1);
+    transition: grid-template-rows var(--motion-rows) cubic-bezier(0.22, 0.68, 0, 1);
   }
 
   .step-stack.is-ready .step:not(.is-active):not(.step--final) .step-panel {
