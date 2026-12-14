@@ -1,0 +1,57 @@
+name: Выкладка на GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Установить зависимости
+        run: npm ci
+
+      - name: Установить браузер для тестов
+        run: npx playwright install --with-deps chromium
+
+      - name: Проверки и сборка
+        run: npm run check
+
+      - name: Проверить .nojekyll и CNAME
+        run: |
+          test -f out/.nojekyll || { echo "Нет out/.nojekyll"; exit 1; }
+          test "$(tr -d '[:space:]' < out/CNAME)" = "alexmaridesign.ru" || { echo "CNAME не alexmaridesign.ru"; exit 1; }
+          test -f out/index.html || { echo "Нет out/index.html"; exit 1; }
+          test -f out/404.html || { echo "Нет out/404.html"; exit 1; }
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

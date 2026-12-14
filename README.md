@@ -4,7 +4,7 @@
 
 **[Открыть сайт → alexmaridesign.ru](https://alexmaridesign.ru/)**
 
-![Обложка портфолио Мари](assets/og-mari-v1.jpg)
+![Обложка портфолио Мари](public/assets/og-mari-v1.jpg)
 
 ## О портфолио
 
@@ -27,9 +27,18 @@
 
 ## О сайте
 
-Адаптивный сайт на HTML, CSS и JavaScript. Список кейсов и их разделы лежат в `cases-data.js` — его читают и главная, и страницы разделов. Для типографики используются Inter и Dela Gothic One; файлы шрифтов лежат в `assets/fonts`.
+Сайт собран на Next.js 16 (App Router) с React 19, TypeScript, Tailwind 4 и Motion. Сборка — статическая (`output: 'export'`): в папке `out/` получаются обычные HTML-файлы, их раздаёт GitHub Pages с доменом `alexmaridesign.ru`. Выкладку делает GitHub Actions при каждом изменении ветки `main`.
 
-Сайт размещён на GitHub Pages с доменом `alexmaridesign.ru`.
+Список кейсов лежит в `src/data/cases.ts` — его читают и главная, и страницы разделов. Шрифты Inter и Dela Gothic One лежат в `src/fonts`, картинки — в `public/assets`.
+
+Как запустить у себя (нужен Node.js 22):
+
+```bash
+npm install
+npm run dev
+```
+
+Сайт откроется на http://localhost:4173. Полная проверка перед выкладкой — `npm run check` (типы, линтеры, сборка, браузерные тесты).
 
 Разработка — [alkislovdev](https://alkislovdev.ru/).
 
