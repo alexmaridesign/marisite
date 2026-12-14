@@ -12,7 +12,7 @@ export function SiteFooter({ reveal = false, current }: FooterProps) {
         <a className="footer-brand" href="/" aria-label="Мари, бренд-дизайнер, иллюстратор — на главную">
           <img className="footer-logo" src="/assets/mari-logo.svg" alt="" width="28" height="21" />
           <span className="footer-brand-text">
-            <span className="footer-name">Мари</span>
+            <span className="footer-name">Мари</span>{" "}
             <span className="footer-tagline">бренд-дизайнер, иллюстратор</span>
           </span>
         </a>
