@@ -214,6 +214,7 @@
   --orbit-size: clamp(1040px, 74vw, 1280px);
   --lens-top: 57%;
   --lens-width: min(720px, 70vw);
+  --orbit-title-gap: clamp(14px, 1.6vw, 22px);
   background: transparent;
   bottom: calc(50% - min(var(--hero-stage-half), 50%));
   /* Clipped only at the sides: below, the orbit simply passes under «Услуги», no fade. */
@@ -261,17 +262,18 @@
   z-index: 14;
 }
 
-/* «Компании» and «Кейсы»: quiet spines along the screen edges, on the lens line.
-   Narrow screens have no free edge (responsive.css): the titles stay for screen readers only. */
+/* «Компании» and «Кейсы»: quiet spines right beside the glass lens, as tall as the lens, set like
+   the top menu. Narrow screens have no room beside the lens (responsive.css): screen readers only. */
 .orbit-title {
   align-items: center;
-  color: var(--color-text-subtle);
+  color: var(--color-accent-text);
   display: flex;
   font-family: var(--font-sans);
   font-size: var(--text-caption);
-  font-weight: 600;
-  gap: 14px;
-  letter-spacing: 0.32em;
+  font-weight: 500;
+  gap: 12px;
+  height: var(--lens-height);
+  letter-spacing: 0.24em;
   line-height: 1;
   margin: 0;
   pointer-events: none;
@@ -285,21 +287,20 @@
 
 .orbit-title::before,
 .orbit-title::after {
-  background: var(--color-line);
+  background: var(--color-accent-18);
   content: "";
-  height: 40px;
+  flex: 1;
   width: 1px;
 }
 
-/* 100% is the carousel, which bleeds past the viewport: (100% - 100vw) / 2 is the screen edge.
-   The left spine reads bottom to top, the right one top to bottom. */
+/* The left spine reads bottom to top, the right one top to bottom. */
 .orbit-title-left {
-  left: calc((100% - 100vw) / 2 + 16px);
+  right: calc(50% + var(--lens-width) / 2 + var(--orbit-title-gap));
   transform: translateY(-50%) rotate(180deg);
 }
 
 .orbit-title-right {
-  right: calc((100% - 100vw) / 2 + 16px);
+  left: calc(50% + var(--lens-width) / 2 + var(--orbit-title-gap));
   transform: translateY(-50%);
 }
 
