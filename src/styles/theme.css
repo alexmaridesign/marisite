@@ -145,6 +145,11 @@
   --motion-tint: 400ms;
   --motion-rows: 480ms;
   --motion-sheet: 500ms;
+  /* Springs: how long they look and how much they overshoot (0 is none). Scripts read them. */
+  --motion-sheet-spring: 450ms;
+  --motion-sheet-bounce: 0.18;
+  --motion-orbit-spring: 560ms;
+  --motion-orbit-bounce: 0.2;
   --motion-stack-in: 800ms;
   --motion-step: 850ms;
   --motion-nudge: 1.45s;

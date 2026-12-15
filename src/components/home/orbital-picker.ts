@@ -1,5 +1,7 @@
 import type { CaseItem } from "@/data/cases";
 import { caseBridge } from "@/lib/case-bridge";
+import { spring } from "motion";
+import { motionSpring } from "@/lib/motion-tokens";
 import { prefersReducedMotion } from "@/lib/reduced-motion";
 import type { LensLaneFrame, LiquidGlassLens } from "./liquid-glass-lens";
 import { createOrbitDecorationNode, type OrbitDecoration } from "./orbit-nodes";
@@ -34,6 +36,10 @@ type Gesture = {
   tapIndex: number | null;
   allowVertical: boolean;
   axis: "x" | "y" | null;
+  // Angle speed under the finger, radians per second, for the spring after release.
+  speed: number;
+  lastAngle: number;
+  lastTime: number;
 };
 
 type PlacedDecoration = { node: HTMLElement; lensNode: HTMLElement; offset: number };
@@ -77,6 +83,9 @@ export class OrbitalPicker {
   private visualIndex = 0;
   private angle: number;
   private targetAngle: number | null;
+  // Moves the angle to targetAngle; time in ms since settleStart.
+  private settle: { next(time: number): { value: number; done: boolean } } | null = null;
+  private settleStart = 0;
   private velocity = 0;
   private gesture: Gesture | null = null;
   private lastFrameTime = performance.now();
@@ -305,7 +314,8 @@ export class OrbitalPicker {
     return active;
   }
 
-  select(index: number, { immediate = false }: { immediate?: boolean } = {}): void {
+  /** `velocity` is the angle speed it starts with, radians per second (a swipe or a throw). */
+  select(index: number, { immediate = false, velocity = 0 }: { immediate?: boolean; velocity?: number } = {}): void {
     this.pauseAutoByUser();
     const target = nearestEquivalentAngle(this.angleForIndex(index), this.angle);
     this.velocity = 0;
@@ -321,11 +331,20 @@ export class OrbitalPicker {
     }
 
     this.targetAngle = target;
+    this.settle = spring({
+      keyframes: [this.angle, target],
+      velocity,
+      ...motionSpring("orbit", { ms: 560, bounce: 0.2 }),
+      restDelta: 0.0005,
+      restSpeed: 0.005,
+    });
+    this.settleStart = performance.now();
     this.wake();
   }
 
+  // velocity is per frame at 60 fps; the spring takes it per second.
   private snapToNearest(): void {
-    this.select(this.nearestIndex());
+    this.select(this.nearestIndex(), { velocity: this.velocity * 60 });
   }
 
   pauseAutoByUser(): void {
@@ -437,6 +456,9 @@ export class OrbitalPicker {
       tapIndex: this.nodeAtPointer(event),
       allowVertical: Boolean(target?.closest(".orbit-lane")),
       axis: null,
+      speed: 0,
+      lastAngle: this.angle,
+      lastTime: event.timeStamp,
     };
   }
 
@@ -467,6 +489,12 @@ export class OrbitalPicker {
     // One gesture previews at most one neighbouring case, with no release inertia.
     const delta = gesture.axis === "y" ? deltaY : deltaX;
     this.angle = gesture.startAngle + clamp(delta / gesture.pixelsPerStep, -1, 1) * this.step;
+    const elapsed = event.timeStamp - gesture.lastTime;
+    if (elapsed > 0) {
+      gesture.speed = ((this.angle - gesture.lastAngle) / elapsed) * 1000;
+      gesture.lastAngle = this.angle;
+      gesture.lastTime = event.timeStamp;
+    }
     this.wake();
   }
 
@@ -495,7 +523,9 @@ export class OrbitalPicker {
       const delta = gesture.axis === "y" ? event.clientY - gesture.startY : event.clientX - gesture.startX;
       const threshold = Math.max(32, gesture.pixelsPerStep * 0.28);
       const direction = Math.abs(delta) >= threshold ? (delta < 0 ? 1 : -1) : 0;
-      this.select((gesture.startIndex + direction + this.values.length) % this.values.length);
+      // A finger that stopped before lifting hands over no speed.
+      const velocity = event.timeStamp - gesture.lastTime > 80 ? 0 : gesture.speed;
+      this.select((gesture.startIndex + direction + this.values.length) % this.values.length, { velocity });
     } else if (gesture.tapIndex !== null && Number.isInteger(gesture.tapIndex)) {
       this.suppressPointerClick = true;
       this.select(gesture.tapIndex);
@@ -597,13 +627,13 @@ export class OrbitalPicker {
 
     if (!this.gesture) {
       if (this.targetAngle !== null) {
-        const diff = this.targetAngle - this.angle;
-        this.angle += diff * Math.min(1, 0.09 * delta);
-        this.velocity *= 0.74;
+        const state = this.settle?.next(Math.max(0, now - this.settleStart));
+        this.angle = state?.value ?? this.targetAngle;
 
-        if (Math.abs(diff) < 0.002) {
+        if (!state || state.done) {
           this.angle = this.targetAngle;
           this.targetAngle = null;
+          this.settle = null;
           this.velocity = 0;
           this.commit(this.nearestIndex());
         }
