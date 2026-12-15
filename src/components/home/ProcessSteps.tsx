@@ -149,7 +149,7 @@ export function ProcessSteps() {
                   {...(isFinal
                     ? {
                         "aria-pressed": activeIndex === -1,
-                        "aria-label": `${number} ${step.title} — свернуть предыдущие этапы`,
+                        "aria-describedby": "process-step-final-hint",
                         "aria-controls": steps
                           .slice(0, FINAL)
                           .map((_, other) => `process-panel-${other + 1}`)
@@ -165,6 +165,11 @@ export function ProcessSteps() {
                 >
                   <span className="step-number">{number}</span>
                   <span className="step-title">{step.title}</span>
+                  {isFinal && (
+                    <span id="process-step-final-hint" hidden>
+                      свернуть предыдущие этапы
+                    </span>
+                  )}
                 </button>
               </h3>
               <div

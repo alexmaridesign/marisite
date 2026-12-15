@@ -212,6 +212,8 @@
   --active-offset: clamp(180px, 18vw, 222px);
   --lens-height: clamp(132px, 15.2vw, 190px);
   --orbit-size: clamp(1040px, 74vw, 1280px);
+  --lens-top: 57%;
+  --lens-width: min(720px, 70vw);
   background: transparent;
   bottom: calc(50% - min(var(--hero-stage-half), 50%));
   /* Clipped only at the sides: below, the orbit simply passes under «Услуги», no fade. */
@@ -253,9 +255,9 @@
   opacity: var(--lens-opacity);
   pointer-events: none;
   position: absolute;
-  top: 57%;
+  top: var(--lens-top);
   transform: translate(-50%, -50%);
-  width: min(720px, 70vw);
+  width: var(--lens-width);
   z-index: 14;
 }
 
@@ -642,7 +644,7 @@
 
 .spotlight > p[data-case-copy] {
   display: none;
-  color: var(--color-spotlight-copy);
+  color: var(--color-copy-warm);
   font-family: var(--font-sans);
   font-size: clamp(10.5px, 1.15vw, 15px);
   line-height: 1.22;

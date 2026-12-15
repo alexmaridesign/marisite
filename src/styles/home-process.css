@@ -1,6 +1,6 @@
 /* Process: stacked cards and suspended artwork, following the supplied layout. */
 .panel.process {
-  --process-accent: var(--color-accent);
+  --process-accent: var(--color-accent-text);
   aspect-ratio: 888 / 469;
   background: var(--color-section-paper);
   border: 1px solid var(--color-white-82);
@@ -22,7 +22,7 @@
 }
 
 .process .panel-heading h2 {
-  color: var(--process-accent);
+  color: var(--color-accent);
   font-family: var(--font-display);
   font-size: clamp(32px, 4.55vw, 66px);
   font-weight: 400;
@@ -146,12 +146,14 @@
   .contact-cursor .process-button.is-hovered {
     background: var(--color-surface-tint);
     border-color: var(--process-accent);
+    color: var(--color-accent-hover);
   }
 
   .process-button--primary:hover,
   .contact-cursor .process-button--primary.is-hovered {
-    background: var(--color-process-accent);
-    border-color: var(--color-process-accent);
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-white);
   }
 }
 
@@ -162,11 +164,13 @@
 
 .process-button:active {
   background: var(--color-process-active);
+  color: var(--color-accent-hover);
   transform: scale(0.97);
 }
 
 .process-button--primary:active {
-  background: var(--color-process-accent);
+  background: var(--color-accent-hover);
+  color: var(--color-white);
 }
 
 @media (prefers-reduced-motion: no-preference) {
