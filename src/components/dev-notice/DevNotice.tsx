@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { animate } from "motion";
 import { createPortal } from "react-dom";
-import { motionMs } from "@/lib/motion-tokens";
+import { motionMs, motionSpring } from "@/lib/motion-tokens";
 import { prefersReducedMotion } from "@/lib/reduced-motion";
 
 // "Site in development": a thin strip at the top of every page, and a top sheet (full width,
 // about a third of the screen) that slides down once per visit over a blurred, dimmed page.
 // Like a native iOS sheet it stays pinned to the top edge: dragged up it follows the finger,
-// dragged down it stretches with growing resistance; a short drag springs back. It also folds by itself after a few seconds, with the cross, Esc or a click on the page.
+// dragged down it stretches with growing resistance. On release it springs back, or, after a
+// long drag or a flick up, flies off on a spring that keeps the finger's speed. It also folds by
+// itself after a few seconds, with the cross, Esc or a click on the page.
 // "Подробнее" in the strip brings it back.
 
 const SEEN_KEY = "mari-dev-notice-seen";
@@ -37,6 +40,8 @@ const rubber = (distance: number, limit = 160) => limit * (1 - 1 / ((distance * 
 
 type Hosts = { strip: HTMLElement; notice: HTMLElement };
 type Drag = { id: number; startY: number; lastY: number; lastT: number; speed: number };
+// Past this pause before release the finger is treated as stopped.
+const STILL_MS = 80;
 
 export function DevNotice() {
   const [hosts, setHosts] = useState<Hosts | null>(null);
@@ -63,6 +68,21 @@ export function DevNotice() {
     let cleanupTimer = 0;
     let startTimer = 0;
     let drag: Drag | null = null;
+    // Where the finger has moved the sheet: up is negative, down is the pull before the rubber band.
+    let position = 0;
+    let settle: { stop(): void } | null = null;
+    let leaving = false;
+
+    const place = (dy: number) => {
+      position = dy;
+      notice.style.setProperty("--dev-drag", `${Math.min(0, dy)}px`);
+      notice.style.setProperty("--dev-stretch", `${dy > 0 ? rubber(dy) : 0}px`);
+    };
+    const stopSettle = () => {
+      settle?.stop();
+      settle = null;
+      leaving = false;
+    };
 
     const setOpen = (open: boolean) => {
       notice.classList.toggle("is-open", open);
@@ -73,6 +93,8 @@ export function DevNotice() {
 
     const foldNotice = () => {
       if (notice.hidden) return;
+      stopSettle();
+      position = 0;
       clearTimeout(foldTimer);
       cancelAnimationFrame(openFrame);
       openFrame = 0;
@@ -94,6 +116,7 @@ export function DevNotice() {
     };
 
     const openNotice = ({ auto = false } = {}) => {
+      stopSettle();
       clearTimeout(foldTimer);
       notice.hidden = false;
       backdrop.hidden = false;
@@ -127,8 +150,18 @@ export function DevNotice() {
     // Drag: up moves the sheet 1:1; down never detaches it from the top, it stretches instead.
     const onPointerDown = (event: PointerEvent) => {
       if (event.button !== 0 || (event.target instanceof Element && event.target.closest("button, a"))) return;
+      // A sheet flying off has already let the page go; it is not caught again.
+      if (leaving) return;
       clearTimeout(foldTimer);
-      drag = { id: event.pointerId, startY: event.clientY, lastY: event.clientY, lastT: event.timeStamp, speed: 0 };
+      // Catch the sheet where a spring left it, so it does not jump under the finger.
+      stopSettle();
+      drag = {
+        id: event.pointerId,
+        startY: event.clientY - position,
+        lastY: event.clientY,
+        lastT: event.timeStamp,
+        speed: 0,
+      };
       try {
         notice.setPointerCapture(event.pointerId);
       } catch {
@@ -138,9 +171,7 @@ export function DevNotice() {
     };
     const onPointerMove = (event: PointerEvent) => {
       if (!drag || event.pointerId !== drag.id) return;
-      const dy = event.clientY - drag.startY;
-      notice.style.setProperty("--dev-drag", `${Math.min(0, dy)}px`);
-      notice.style.setProperty("--dev-stretch", `${dy > 0 ? rubber(dy) : 0}px`);
+      place(event.clientY - drag.startY);
       const dt = Math.max(1, event.timeStamp - drag.lastT);
       drag.speed = (drag.lastY - event.clientY) / dt;
       drag.lastY = event.clientY;
@@ -149,15 +180,44 @@ export function DevNotice() {
     const endDrag = (event: PointerEvent) => {
       if (!drag || event.pointerId !== drag.id) return;
       const dy = event.clientY - drag.startY;
-      const flick = drag.speed > FLICK_SPEED && dy < -10;
+      const speed = event.timeStamp - drag.lastT > STILL_MS ? 0 : drag.speed;
+      const flick = speed > FLICK_SPEED && dy < -10;
       drag = null;
-      notice.classList.remove("is-dragging");
-      if (flick || -dy > notice.offsetHeight * DRAG_CLOSE_SHARE) {
-        foldNotice();
-      } else {
-        notice.style.removeProperty("--dev-drag");
-        notice.style.removeProperty("--dev-stretch");
+      const closing = flick || -dy > notice.offsetHeight * DRAG_CLOSE_SHARE;
+      if (prefersReducedMotion()) {
+        notice.classList.remove("is-dragging");
+        if (closing) foldNotice();
+        else {
+          position = 0;
+          notice.style.removeProperty("--dev-drag");
+          notice.style.removeProperty("--dev-stretch");
+        }
+        return;
       }
+      // The sheet stays in .is-dragging (no CSS transition) while the spring moves it.
+      if (closing) backdrop.classList.remove("is-open");
+      leaving = closing;
+      const spring = motionSpring("sheet", { ms: 450, bounce: 0.18 });
+      settle = animate(dy, closing ? -(notice.offsetHeight + 40) : 0, {
+        type: "spring",
+        visualDuration: spring.visualDuration,
+        bounce: closing ? 0 : spring.bounce,
+        // px per second, downwards positive like dy.
+        velocity: -speed * 1000,
+        onUpdate: place,
+        onComplete: () => {
+          settle = null;
+          leaving = false;
+          notice.classList.remove("is-dragging");
+          if (closing) {
+            foldNotice();
+            return;
+          }
+          position = 0;
+          notice.style.removeProperty("--dev-drag");
+          notice.style.removeProperty("--dev-stretch");
+        },
+      });
     };
 
     strip.addEventListener("click", onStripClick);
@@ -183,6 +243,7 @@ export function DevNotice() {
     setHosts({ strip, notice });
 
     return () => {
+      stopSettle();
       clearTimeout(foldTimer);
       clearTimeout(cleanupTimer);
       clearTimeout(startTimer);
