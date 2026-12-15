@@ -140,25 +140,18 @@ export function Carousel() {
         <path vectorEffect="non-scaling-stroke" />
       </svg>
 
-      <p className="orbit-title orbit-title-left" id="orbit-title-companies">
-        Компании
-      </p>
-      <p className="orbit-title orbit-title-right" id="orbit-title-cases">
-        Кейсы
-      </p>
-
       <div
         className="orbit-lane orbit-lane-left"
         data-company-orbit=""
         role="group"
-        aria-labelledby="orbit-title-companies"
+        aria-label="Компании"
         ref={companyOrbitRef}
       />
       <div
         className="orbit-lane orbit-lane-right"
         data-case-orbit=""
         role="group"
-        aria-labelledby="orbit-title-cases"
+        aria-label="Кейсы"
         ref={caseOrbitRef}
       />
 

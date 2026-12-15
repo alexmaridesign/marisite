@@ -214,7 +214,6 @@
   --orbit-size: clamp(1040px, 74vw, 1280px);
   --lens-top: 57%;
   --lens-width: min(720px, 70vw);
-  --orbit-title-gap: clamp(14px, 1.6vw, 22px);
   background: transparent;
   bottom: calc(50% - min(var(--hero-stage-half), 50%));
   /* Clipped only at the sides: below, the orbit simply passes under «Услуги», no fade. */
@@ -260,48 +259,6 @@
   transform: translate(-50%, -50%);
   width: var(--lens-width);
   z-index: 14;
-}
-
-/* «Компании» and «Кейсы»: quiet spines right beside the glass lens, as tall as the lens, set like
-   the top menu. Narrow screens have no room beside the lens (responsive.css): screen readers only. */
-.orbit-title {
-  align-items: center;
-  color: var(--color-accent-text);
-  display: flex;
-  font-family: var(--font-sans);
-  font-size: var(--text-caption);
-  font-weight: 500;
-  gap: 12px;
-  height: var(--lens-height);
-  letter-spacing: 0.24em;
-  line-height: 1;
-  margin: 0;
-  pointer-events: none;
-  position: absolute;
-  text-transform: uppercase;
-  top: var(--lens-top);
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-  z-index: 12;
-}
-
-.orbit-title::before,
-.orbit-title::after {
-  background: var(--color-accent-18);
-  content: "";
-  flex: 1;
-  width: 1px;
-}
-
-/* The left spine reads bottom to top, the right one top to bottom. */
-.orbit-title-left {
-  right: calc(50% + var(--lens-width) / 2 + var(--orbit-title-gap));
-  transform: translateY(-50%) rotate(180deg);
-}
-
-.orbit-title-right {
-  left: calc(50% + var(--lens-width) / 2 + var(--orbit-title-gap));
-  transform: translateY(-50%);
 }
 
 .liquid-lens-surface {

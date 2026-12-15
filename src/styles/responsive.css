@@ -77,14 +77,6 @@
 }
 
 @media (max-width: 820px) {
-  /* Orbit cards pass the screen edges here: the spines would sit under them. */
-  .orbit-title {
-    clip-path: inset(50%);
-    height: 1px;
-    overflow: hidden;
-    width: 1px;
-  }
-
   .paired-carousel {
     --active-offset: clamp(118px, 22vw, 156px);
     --lens-height: clamp(110px, 17vw, 132px);
