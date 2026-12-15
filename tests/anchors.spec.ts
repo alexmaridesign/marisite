@@ -31,8 +31,7 @@ test("footer Контакты link scrolls without writing a hash", async ({ pag
   expect(await page.evaluate(() => location.hash)).toBe("");
 });
 
-test("menu Контакты link scrolls without writing a hash", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop", "the top menu is a desktop element");
+test("menu Контакты link scrolls without writing a hash", async ({ page }) => {
   await page.goto("/");
   const link = page.locator('nav a[href="#contact"]');
   await expect(link).toBeVisible();
