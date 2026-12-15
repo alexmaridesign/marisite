@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { motionMs } from "@/lib/motion-tokens";
 import { prefersReducedMotion } from "@/lib/reduced-motion";
 
 // "Site in development": a thin strip at the top of every page, and a top sheet (full width,
@@ -13,7 +14,6 @@ import { prefersReducedMotion } from "@/lib/reduced-motion";
 const SEEN_KEY = "mari-dev-notice-seen";
 const AUTO_DELAY = 600;
 const AUTO_FOLD = 7000;
-const FOLD_CLEANUP = 520; // the CSS slide is 500ms
 const DRAG_CLOSE_SHARE = 0.25; // of the sheet height
 const FLICK_SPEED = 0.5; // px per ms, upwards
 
@@ -89,7 +89,8 @@ export function DevNotice() {
       };
       clearTimeout(cleanupTimer);
       if (prefersReducedMotion()) finish();
-      else cleanupTimer = window.setTimeout(finish, FOLD_CLEANUP);
+      // The slide is --motion-sheet; hide the sheet just after it ends.
+      else cleanupTimer = window.setTimeout(finish, motionMs("--motion-sheet", 500) + 20);
     };
 
     const openNotice = ({ auto = false } = {}) => {

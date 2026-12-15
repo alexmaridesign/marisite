@@ -1,3 +1,4 @@
+import { motionEasing, motionMs } from "@/lib/motion-tokens";
 import { prefersReducedMotion } from "@/lib/reduced-motion";
 
 type Fold = { finish: () => void };
@@ -181,11 +182,10 @@ export function setupPricing(pricing: HTMLElement): () => void {
       return;
     }
 
-    const token = (property: string) => getComputedStyle(document.documentElement).getPropertyValue(property).trim();
-    // The CSS minifier may turn 620ms into .62s.
-    const foldTime = token("--motion-fold");
-    const foldMs = foldTime.endsWith("ms") ? parseFloat(foldTime) : parseFloat(foldTime) * 1000;
-    const timing = { duration: foldMs || 620, easing: token("--motion-sheet-ease") || "ease-out" };
+    const timing = {
+      duration: motionMs("--motion-fold", 620),
+      easing: motionEasing("--motion-sheet-ease", "ease-out"),
+    };
     const onScreen = (a: DOMRect, b: DOMRect) =>
       Math.min(a.top, b.top) < innerHeight && Math.max(a.bottom, b.bottom) > 0;
     const clip = (bottom: number, radius: string) => `inset(0 0 ${bottom}px 0 round ${radius})`;

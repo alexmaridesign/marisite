@@ -1,5 +1,5 @@
 /* "Site in development": a strip on top of every page and a card that slides down from the
-   top once per visit, then folds back up (dev-notice.js). */
+   top once per visit, then folds back up (DevNotice.tsx). */
 .dev-strip {
   align-items: center;
   background: var(--color-accent-text);
