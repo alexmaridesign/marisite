@@ -1,0 +1,50 @@
+name: Выкладка на GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Собрать папку сайта
+        run: |
+          mkdir -p _site
+          rsync -a ./ _site/ \
+            --exclude '.git' --exclude '.github' --exclude '.claude' \
+            --exclude 'output' --exclude 'README.md' --exclude '_site' \
+            --exclude '.gitignore' --exclude '.DS_Store'
+
+      - name: Проверить .nojekyll и CNAME
+        run: |
+          test -f _site/.nojekyll || { echo "Нет _site/.nojekyll"; exit 1; }
+          test "$(tr -d '[:space:]' < _site/CNAME)" = "alexmaridesign.ru" || { echo "CNAME не alexmaridesign.ru"; exit 1; }
+          test -f _site/index.html || { echo "Нет _site/index.html"; exit 1; }
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
