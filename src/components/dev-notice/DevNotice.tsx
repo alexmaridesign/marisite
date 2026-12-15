@@ -71,6 +71,7 @@ export function DevNotice() {
     // Where the finger has moved the sheet: up is negative, down is the pull before the rubber band.
     let position = 0;
     let settle: { stop(): void } | null = null;
+    let leaving = false;
 
     const place = (dy: number) => {
       position = dy;
@@ -80,6 +81,7 @@ export function DevNotice() {
     const stopSettle = () => {
       settle?.stop();
       settle = null;
+      leaving = false;
     };
 
     const setOpen = (open: boolean) => {
@@ -148,6 +150,8 @@ export function DevNotice() {
     // Drag: up moves the sheet 1:1; down never detaches it from the top, it stretches instead.
     const onPointerDown = (event: PointerEvent) => {
       if (event.button !== 0 || (event.target instanceof Element && event.target.closest("button, a"))) return;
+      // A sheet flying off has already let the page go; it is not caught again.
+      if (leaving) return;
       clearTimeout(foldTimer);
       // Catch the sheet where a spring left it, so it does not jump under the finger.
       stopSettle();
@@ -192,6 +196,7 @@ export function DevNotice() {
       }
       // The sheet stays in .is-dragging (no CSS transition) while the spring moves it.
       if (closing) backdrop.classList.remove("is-open");
+      leaving = closing;
       const spring = motionSpring("sheet", { ms: 450, bounce: 0.18 });
       settle = animate(dy, closing ? -(notice.offsetHeight + 40) : 0, {
         type: "spring",
@@ -202,6 +207,7 @@ export function DevNotice() {
         onUpdate: place,
         onComplete: () => {
           settle = null;
+          leaving = false;
           notice.classList.remove("is-dragging");
           if (closing) {
             foldNotice();

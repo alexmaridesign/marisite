@@ -622,6 +622,8 @@ export class OrbitalPicker {
     const reduceMotion = prefersReducedMotion();
     const previousAngle = this.angle;
     const delta = Math.min(2, (now - this.lastFrameTime) / 16.67 || 1);
+    // A finger on the orbit holds the spring where it is; it goes on from there on release.
+    if (this.gesture) this.settleStart += now - this.lastFrameTime;
     this.lastFrameTime = now;
     const autoSpeed = this.autoSpeed;
 
