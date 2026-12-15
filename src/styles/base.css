@@ -1,0 +1,101 @@
+* {
+  box-sizing: border-box;
+}
+
+/* No rubber-band pull past the top or bottom: the page stays pinned to the window edge.
+   Only on the root: body is a scroll box of its own (overflow-x), and overscroll-behavior on
+   it would stop every swipe and wheel from reaching the page. */
+html {
+  overscroll-behavior-y: none;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  /* No grey box from iOS around a tapped card or button: each control shows its own response. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: var(--heading-letter-spacing);
+  text-wrap: balance;
+}
+
+p,
+li,
+figcaption,
+.pricing-caption,
+.pricing-lead {
+  text-wrap: pretty;
+}
+
+a,
+button {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.liquid-filter-defs {
+  height: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 0;
+}
+
+.site {
+  --site-gutter: clamp(14px, 2.4vw, 32px);
+  background: var(--color-page);
+  min-height: 100vh;
+  padding: var(--site-gutter);
+}
+
+.glass {
+  background: linear-gradient(145deg, var(--color-white-90), rgba(255, 255, 255, 0.34)), var(--color-glass);
+  backdrop-filter: blur(24px) saturate(1.2);
+  border: 1px solid var(--color-white-82);
+  box-shadow:
+    0 18px 48px rgba(40, 34, 24, 0.16),
+    inset 0 1px 0 var(--color-white-92),
+    inset 0 -20px 46px rgba(135, 148, 235, 0.08);
+}

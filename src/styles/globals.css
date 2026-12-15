@@ -1,0 +1,21 @@
+/* Tailwind without preflight: the site keeps its own base styles (base.css).
+   source(none): no class scanning, so the site's own class names (.ring, .hidden…) never get utilities. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./theme.css";
+
+/* Zone stylesheets in the original cascade order. They are unlayered, as before the move. */
+@import "./base.css";
+@import "./case-dialog.css";
+@import "./home-hero.css";
+@import "./home-pricing.css";
+@import "./home-process.css";
+@import "./home-contact.css";
+@import "./footer.css";
+@import "./responsive.css";
+@import "./utilities.css";
+@import "./dev-notice.css";
+@import "./brief.css";
+@import "./subpage.css";
+@import "./sketchbook.css";

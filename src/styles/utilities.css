@@ -1,0 +1,37 @@
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: var(--motion-none) !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: var(--motion-none) !important;
+    transition-delay: var(--motion-instant) !important;
+  }
+}
+
+/* Invisible hit-area extension: keeps the visual size, gives touch a 44px target. */
+.spotlight .black-button,
+.step-brief-link,
+.footer-links a,
+.footer-legal > a:not(.footer-dev) {
+  position: relative;
+}
+
+.spotlight .black-button::after,
+.step-brief-link::after,
+.footer-links a::after,
+.footer-legal > a:not(.footer-dev)::after {
+  content: "";
+  left: 0;
+  min-height: var(--tap-target);
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* A case opened from a section page: only the case is shown, as a page of its own. */
+.case-from-section body > :not(dialog) {
+  visibility: hidden;
+}

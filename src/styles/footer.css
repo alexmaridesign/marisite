@@ -1,0 +1,198 @@
+/* Footer: plain text on the page, two thin rows — the name and links, then the legal
+   line with the developer credit set apart as a soft chip. */
+.site-footer {
+  color: var(--color-text-muted);
+  display: grid;
+  font-size: 14px;
+  gap: 14px;
+  margin: clamp(18px, 2.4vw, 32px) auto 0;
+  max-width: 1380px;
+  padding: 0 clamp(18px, 3vw, 38px) clamp(20px, 2.4vw, 28px);
+}
+
+.footer-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  justify-content: space-between;
+}
+
+/* Logo, name and the same subtitle as in the header. */
+.footer-brand {
+  align-items: center;
+  display: inline-flex;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.footer-logo {
+  flex: none;
+  height: auto;
+  width: 40px;
+}
+
+.footer-brand-text {
+  display: grid;
+  gap: 4px;
+}
+
+.footer-name {
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: var(--heading-letter-spacing);
+  line-height: 1;
+}
+
+.footer-tagline {
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.footer-links a {
+  color: var(--color-ink-violet);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--motion-ui) var(--motion-ease);
+}
+
+.footer-legal {
+  border-top: 1px solid var(--color-hairline);
+  color: var(--color-text-subtle);
+  font-size: var(--text-caption);
+  padding-top: 14px;
+}
+
+.footer-legal > a:not(.footer-dev) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-hairline);
+  text-underline-offset: 4px;
+}
+
+/* The developer credit: a soft chip with an arrow, so it reads as a link to a studio. */
+.footer-dev {
+  align-items: center;
+  background: var(--color-chip-surface);
+  border-radius: 999px;
+  color: var(--color-accent-text);
+  display: inline-flex;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  text-decoration: none;
+  transition:
+    background var(--motion-ui) var(--motion-ease),
+    color var(--motion-ui) var(--motion-ease);
+}
+
+.footer-dev strong {
+  font-weight: 700;
+}
+
+.footer-dev svg {
+  fill: none;
+  height: 14px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  transition: transform var(--motion-ui) var(--motion-ease);
+  width: 14px;
+}
+
+.site-footer a:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-links a:hover,
+  .footer-brand:hover .footer-name {
+    color: var(--color-accent-text);
+  }
+
+  .footer-legal > a:not(.footer-dev):hover {
+    color: var(--color-ink-violet);
+    text-decoration-color: currentColor;
+  }
+
+  .footer-dev:hover {
+    background: var(--color-accent-text);
+    color: var(--color-white);
+  }
+
+  .footer-dev:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Phones: a short centred sign-off — the brand, a hairline, © and the policy, then the
+   developer chip. The links live in the header and the contacts block, so they go. */
+@media (max-width: 760px) {
+  .site-footer {
+    gap: 18px;
+    justify-items: center;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+
+  .footer-links {
+    display: none;
+  }
+
+  .footer-row {
+    justify-content: center;
+  }
+
+  .footer-logo {
+    width: 34px;
+  }
+
+  .footer-name {
+    font-size: 22px;
+  }
+
+  .footer-brand-text {
+    text-align: left;
+  }
+
+  .footer-legal {
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 18px;
+    width: 100%;
+  }
+
+  .footer-legal > span {
+    white-space: nowrap;
+  }
+
+  .footer-dev {
+    margin-top: 6px;
+    min-height: 40px;
+  }
+}
+
+/* Start pose of the reveal; Motion animates it in (PageBehavior.tsx, --motion-reveal, --motion-ease). */
+.motion-ready .reveal {
+  opacity: 0;
+  translate: 0 20px;
+}
+
+.motion-ready .reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}

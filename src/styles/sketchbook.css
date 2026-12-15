@@ -1,0 +1,484 @@
+/* Sketchbook: a worn, overstuffed notebook on the light section paper.
+   It first shows its fore-edge (how thick and stuffed it is), turns to the cover, then opens.
+   Closed views are the photographed notebook; the open book is built from leaves with torn edges. */
+.panel.sketchbook {
+  background: var(--color-section-paper);
+  color: var(--color-text-muted);
+  overflow: hidden;
+}
+
+.book-stage {
+  --book-w: clamp(250px, 33vw, 420px);
+  --book-thickness: calc(var(--book-w) * 0.47);
+  /* Depth of the 3D turns, matched to the book size: a small book on a phone still bends, not squashes. */
+  --book-perspective: 2300px;
+  display: grid;
+  justify-items: center;
+  /* Room for the pages sticking out above and the ribbon below. */
+  padding: calc(var(--book-w) * 0.2) 0 calc(var(--book-w) * 0.4);
+}
+
+/* The closed cover's footprint. Everything else is positioned against it. */
+.book {
+  --book-radius: 4.2%;
+  --page-inset-y: 2.4%;
+  --page-inset-x: 3.2%;
+  aspect-ratio: 536 / 630;
+  cursor: pointer;
+  perspective: var(--book-perspective);
+  position: relative;
+  touch-action: pan-y;
+  transition: transform var(--motion-page) var(--motion-page-ease);
+  user-select: none;
+  -webkit-user-select: none;
+  width: var(--book-w);
+}
+
+/* Open: the spread grows to the left of the footprint, so slide it back to the middle. */
+.book.is-open {
+  transform: translateX(50%);
+}
+
+.book:focus-visible {
+  border-radius: 12px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 16px;
+}
+
+/* A box: the front face is the book, the right wall is the photographed fore-edge. */
+.book-turn {
+  inset: 0;
+  position: absolute;
+  transform: rotateY(0deg);
+  transform-origin: 50% 50% calc(var(--book-thickness) * -0.5);
+  transform-style: preserve-3d;
+  transition: transform var(--motion-turn) var(--motion-page-ease);
+}
+
+.book.is-side .book-turn {
+  transform: rotateY(-90deg);
+}
+
+.book-side {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  height: 128.6%;
+  left: calc(100% - var(--book-thickness) * 0.5);
+  max-width: none;
+  pointer-events: none;
+  position: absolute;
+  top: -9.84%;
+  transform: translateZ(calc(var(--book-thickness) * -0.5)) rotateY(90deg);
+  width: var(--book-thickness);
+}
+
+.book:not(.is-side):not(.is-turning) .book-side {
+  visibility: hidden;
+}
+
+/* Edge-on in the fore-edge view: perspective would still show a sliver of it. */
+.book.is-side:not(.is-turning) .book-body {
+  visibility: hidden;
+}
+
+/* Flattened on purpose: Safari ignores z-index between the 3D-turned leaves and the loose
+   sheets unless this layer has its own transform, and covers the right page with a sheet. */
+.book-body {
+  inset: 0;
+  isolation: isolate;
+  position: absolute;
+  transform: translateZ(0);
+  transform-style: flat;
+}
+
+/* The photographed closed notebook: its cover sits exactly under the cover leaf,
+   its stuffed pages and ribbon stick out around it. On opening the built sheets and ribbon
+   are there at once and the photo fades out under them over the whole turn, so the stuffing
+   never blinks out; on closing the photo fades back first and the built parts go after it. */
+.book-photo {
+  height: 129.5%;
+  left: -0.75%;
+  max-width: none;
+  pointer-events: none;
+  position: absolute;
+  top: -10.8%;
+  transition: opacity var(--motion-page) var(--motion-ease);
+  width: 106.34%;
+}
+
+.book:not(.is-closed) .book-photo {
+  opacity: 0;
+}
+
+.book-board {
+  background: var(--paper-grain), var(--color-book-cover);
+  border-radius: 1% var(--book-radius) var(--book-radius) 1% / 0.85% calc(var(--book-radius) * 0.85)
+    calc(var(--book-radius) * 0.85) 0.85%;
+  box-shadow:
+    inset 0 0 0 1px var(--color-white-14),
+    inset -10px 0 18px -12px rgba(60, 30, 70, 0.5);
+  inset: 0;
+  position: absolute;
+}
+
+.book.is-closed .book-board {
+  visibility: hidden;
+}
+
+/* Loose sheets stuffed between the pages: they stick out past the page block. */
+.book-stack {
+  inset: var(--page-inset-y) var(--page-inset-x) var(--page-inset-y) 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+/* Mirrored to the left. It belongs to the turned pages, which lie on the inside of the cover:
+   so it sits above the cover leaf (z-index 10) and below the turned pages (12 and up).
+   Its middle, where the pages lie, is cut out: only the torn edges past the pages ever show,
+   and the note inside the cover is never covered, even while the first page turns over. */
+.book-stack--left {
+  clip-path: polygon(
+    evenodd,
+    -30% -30%,
+    130% -30%,
+    130% 130%,
+    -30% 130%,
+    -30% -30%,
+    0% 2%,
+    94% 2%,
+    94% 98%,
+    0% 98%,
+    0% 2%
+  );
+  left: calc(-100% + var(--page-inset-x));
+  right: 100%;
+  transform: scaleX(-1);
+  z-index: 11;
+}
+
+/* A stack with no pages over it (left on the first spread, right on the last) hides its sheets:
+   they fade in over the second half of a turn, as the page comes down on them,
+   and fade out as soon as the page lifts off. The stack itself only hides while the book is shut. */
+.book-stack.is-hidden .book-sheet {
+  opacity: 0;
+  transition-delay: var(--motion-instant);
+  transition-duration: calc(var(--motion-page) * 0.4);
+}
+
+.book.is-closed .book-stack {
+  opacity: 0;
+  transition: opacity var(--motion-instant) linear var(--motion-page);
+}
+
+.book-sheet {
+  background:
+    var(--paper-grain),
+    var(--sheet-image, none) var(--sheet-focus, center) / 170% no-repeat,
+    var(--sheet-color, var(--color-paper));
+  clip-path: var(--sheet-clip);
+  inset: var(--sheet-top, 0%) var(--sheet-right, 0%) var(--sheet-bottom, 0%) 0;
+  position: absolute;
+  transform: rotate(var(--sheet-tilt, 0deg));
+  transform-origin: left center;
+  transition: opacity calc(var(--motion-page) * 0.5) var(--motion-ease) calc(var(--motion-page) * 0.5);
+}
+
+/* The bookmark: a worn satin ribbon, not a tidy one. It twists and narrows as it hangs,
+   bends a little, and its end is frayed into loose threads (the shape is an SVG mask). */
+.book-ribbon {
+  background:
+    linear-gradient(180deg, transparent 52%, rgba(60, 30, 90, 0.22) 58%, transparent 66%),
+    linear-gradient(
+      100deg,
+      var(--color-book-ribbon-shadow),
+      var(--color-book-ribbon) 40%,
+      var(--color-book-ribbon-light) 54%,
+      var(--color-book-ribbon) 68%,
+      var(--color-book-ribbon-shadow)
+    );
+  height: 30%;
+  left: 4.8%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 160' preserveAspectRatio='none'%3E%3Cpath d='M4 0H36C38 30 30 58 32 88C33 110 38 128 35 146L34 160L32 149L30.5 158L28.5 147L26 157L24.5 145L21.5 154L21 143L18.5 152L18 142C17 124 9 110 8 90C6 60 2 30 4 0Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 160' preserveAspectRatio='none'%3E%3Cpath d='M4 0H36C38 30 30 58 32 88C33 110 38 128 35 146L34 160L32 149L30.5 158L28.5 147L26 157L24.5 145L21.5 154L21 143L18.5 152L18 142C17 124 9 110 8 90C6 60 2 30 4 0Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  position: absolute;
+  top: 98.2%;
+  transform: rotate(-4deg);
+  transform-origin: 50% 0;
+  width: 8.4%;
+}
+
+.book.is-closed .book-ribbon {
+  opacity: 0;
+  transition: opacity var(--motion-instant) linear var(--motion-page);
+}
+
+.book-leaves {
+  inset: 0;
+  position: absolute;
+}
+
+.book-leaf {
+  bottom: calc(var(--page-inset-y) + var(--leaf-bottom, 0%));
+  left: 0;
+  position: absolute;
+  top: calc(var(--page-inset-y) + var(--leaf-top, 0%));
+  transform: perspective(var(--book-perspective)) rotateY(0deg) rotateZ(var(--leaf-tilt, 0deg));
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform var(--motion-page) var(--motion-page-ease);
+  /* Layers exist before the first turn, so it starts without a hitch. */
+  will-change: transform;
+  width: calc((100% - var(--page-inset-x)) * var(--leaf-width, 1));
+}
+
+.book-leaf.is-flipped {
+  transform: perspective(var(--book-perspective)) rotateY(-180deg) rotateZ(var(--leaf-tilt, 0deg));
+}
+
+.book-leaf--cover {
+  bottom: 0;
+  top: 0;
+  width: 100%;
+}
+
+.book-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--leaf-paper, var(--color-paper));
+  clip-path: var(--leaf-clip);
+  color: var(--color-paper-ink);
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+}
+
+.book-face--back {
+  clip-path: var(--leaf-clip-back);
+  transform: rotateY(180deg);
+}
+
+/* Paper grain, the gutter shadow on the spine side and a worn outer edge. */
+.book-face::after {
+  background:
+    var(--leaf-creases, none), var(--paper-grain),
+    linear-gradient(90deg, rgba(61, 58, 51, 0.24), rgba(61, 58, 51, 0.06) 7%, transparent 16%),
+    linear-gradient(270deg, rgba(61, 58, 51, 0.12), transparent 5%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* A dog-eared corner: the folded flap shows the plain back of the paper, darker towards the crease. */
+.book-fold {
+  background:
+    linear-gradient(to bottom left, transparent 40%, rgba(61, 58, 51, 0.18)), var(--leaf-paper, var(--color-paper));
+  clip-path: var(--fold-clip);
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.book-face--back::after {
+  transform: scaleX(-1);
+}
+
+.book-face img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.book-face img[data-fit="contain"] {
+  object-fit: contain;
+  padding: 16%;
+}
+
+/* The cover leaf carries the photographed cover, so it matches the closed notebook exactly. */
+.book-face--cover {
+  background: var(--color-book-cover) url("/assets/sketchbook/book-cover.webp") center / 100% 100% no-repeat;
+  border-radius: 1% var(--book-radius) var(--book-radius) 1% / 0.85% calc(var(--book-radius) * 0.85)
+    calc(var(--book-radius) * 0.85) 0.85%;
+  clip-path: none;
+}
+
+.book-face--cover::after {
+  content: none;
+}
+
+/* Inside of the front cover: the board plus the first page glued to it. */
+.book-face--inside {
+  background: var(--paper-grain), var(--color-book-cover);
+  border-radius: var(--book-radius) 1% 1% var(--book-radius) / calc(var(--book-radius) * 0.85) 0.85% 0.85%
+    calc(var(--book-radius) * 0.85);
+  clip-path: none;
+}
+
+.book-face--inside::before {
+  background: var(--paper-grain), var(--color-paper);
+  clip-path: polygon(1.2% 0.6%, 34% 0%, 71% 0.9%, 100% 0.2%, 100% 99.6%, 62% 100%, 28% 99.2%, 0.4% 100%, 1% 52%);
+  content: "";
+  inset: var(--page-inset-y) 0 var(--page-inset-y) var(--page-inset-x);
+  position: absolute;
+  /* The glued page lies over the elastic band. */
+  z-index: 1;
+}
+
+.book-face--inside::after {
+  content: none;
+}
+
+.book-note {
+  align-content: center;
+  display: grid;
+  gap: 12px;
+  height: 100%;
+  padding: 14%;
+}
+
+/* The elastic band: on the cover it runs at 82–88% of the width, so from inside it sits mirrored
+   near the outer edge. It lies on the board under the glued page, so it shows only on the board's
+   margins above and below the page and never crosses the paper. */
+.book-elastic {
+  background:
+    repeating-linear-gradient(90deg, var(--color-white-12) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, rgba(60, 30, 90, 0.28), transparent 22%, transparent 70%, rgba(60, 30, 90, 0.24)),
+    var(--color-book-elastic);
+  bottom: 0;
+  box-shadow: 2px 0 4px rgba(51, 54, 80, 0.22);
+  left: 12%;
+  position: absolute;
+  top: 0;
+  width: 6.3%;
+}
+
+.book-face--inside .book-note {
+  height: auto;
+  inset: var(--page-inset-y) 0 var(--page-inset-y) var(--page-inset-x);
+  position: absolute;
+  z-index: 2;
+}
+
+.book-note strong {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 2.2vw, 26px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.book-note p {
+  font-size: clamp(12px, 1.25vw, 15px);
+  line-height: 1.55;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.book-note .process-button {
+  --process-accent: var(--color-accent-text);
+  cursor: pointer;
+  font-size: 14px;
+  justify-self: start;
+  min-height: var(--tap-target);
+  padding-inline: 18px;
+  width: auto;
+}
+
+.book-controls {
+  align-items: center;
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+.book-arrow {
+  align-items: center;
+  background: var(--color-chip-surface);
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-accent-text);
+  cursor: pointer;
+  display: inline-flex;
+  height: var(--tap-target);
+  justify-content: center;
+  /* Quick taps turn pages instead of zooming the page on iOS. */
+  touch-action: manipulation;
+  transition:
+    background var(--motion-ui) var(--motion-ease),
+    opacity var(--motion-ui) var(--motion-ease);
+  width: var(--tap-target);
+}
+
+.book-arrow svg {
+  fill: none;
+  height: 20px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 20px;
+}
+
+.book-arrow:hover:not(:disabled) {
+  background: var(--color-book-arrow-hover);
+}
+
+.book-arrow:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+.book-arrow:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.book-counter {
+  color: var(--color-accent-text);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 96px;
+  text-align: center;
+}
+
+/* Phones: the same open spread as on desktop, sized to the screen width (each page is half of it),
+   so the loose sheets peek past the edges but the pages stay whole. Notes get tighter type.
+   Turns run slower, and the paper grain (an SVG noise filter, costly to redraw mid-turn) is off:
+   at this size it is invisible anyway. */
+@media (max-width: 700px) {
+  .book-stage {
+    --book-w: calc(50vw - 10px);
+    --book-perspective: 1000px;
+  }
+
+  .sketchbook {
+    --motion-page: 1000ms;
+    --motion-turn: 1200ms;
+    --paper-grain: none;
+  }
+
+  .book-note {
+    gap: 6px;
+    padding: 11% 10%;
+  }
+
+  .book-note strong {
+    font-size: 13px;
+  }
+
+  .book-note p {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .book-note .process-button {
+    font-size: 12px;
+    min-height: 34px;
+    padding-inline: 12px;
+  }
+}

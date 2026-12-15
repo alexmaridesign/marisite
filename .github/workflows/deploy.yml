@@ -20,23 +20,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Собрать папку сайта
-        run: |
-          mkdir -p _site
-          rsync -a ./ _site/ \
-            --exclude '.git' --exclude '.github' --exclude '.claude' \
-            --exclude 'output' --exclude 'README.md' --exclude '_site' \
-            --exclude '.gitignore' --exclude '.DS_Store'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Установить зависимости
+        run: npm ci
+
+      - name: Установить браузер для тестов
+        run: npx playwright install --with-deps chromium
+
+      - name: Проверки и сборка
+        run: npm run check
 
       - name: Проверить .nojekyll и CNAME
         run: |
-          test -f _site/.nojekyll || { echo "Нет _site/.nojekyll"; exit 1; }
-          test "$(tr -d '[:space:]' < _site/CNAME)" = "alexmaridesign.ru" || { echo "CNAME не alexmaridesign.ru"; exit 1; }
-          test -f _site/index.html || { echo "Нет _site/index.html"; exit 1; }
+          test -f out/.nojekyll || { echo "Нет out/.nojekyll"; exit 1; }
+          test "$(tr -d '[:space:]' < out/CNAME)" = "alexmaridesign.ru" || { echo "CNAME не alexmaridesign.ru"; exit 1; }
+          test -f out/index.html || { echo "Нет out/index.html"; exit 1; }
+          test -f out/404.html || { echo "Нет out/404.html"; exit 1; }
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: out
           include-hidden-files: true
 
   deploy:

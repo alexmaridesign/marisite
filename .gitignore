@@ -6,3 +6,5 @@ output/
 .DS_Store
 test-results/
 playwright-report/
+*.tsbuildinfo
+next-env.d.ts
