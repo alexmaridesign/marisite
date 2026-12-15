@@ -363,7 +363,7 @@ textarea.brief-input {
 }
 
 .brief-actions {
-  --process-accent: var(--color-accent);
+  --process-accent: var(--color-accent-text);
   display: grid;
   gap: 10px;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);

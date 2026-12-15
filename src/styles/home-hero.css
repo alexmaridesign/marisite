@@ -642,7 +642,7 @@
 
 .spotlight > p[data-case-copy] {
   display: none;
-  color: var(--color-spotlight-copy);
+  color: var(--color-copy-warm);
   font-family: var(--font-sans);
   font-size: clamp(10.5px, 1.15vw, 15px);
   line-height: 1.22;

@@ -158,14 +158,14 @@
 }
 
 .contact .contact-copy {
-  color: var(--color-contact-copy);
+  color: var(--color-copy-warm);
   font-size: clamp(15px, 1.35vw, 19px);
   line-height: 1.35;
   margin: 0 0 clamp(20px, 2vw, 28px);
 }
 
 .contact-actions {
-  --process-accent: var(--color-accent);
+  --process-accent: var(--color-accent-text);
   display: grid;
   gap: 12px;
   width: min(100%, 436px);
