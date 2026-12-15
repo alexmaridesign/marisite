@@ -8,7 +8,7 @@ import type { CaseItem, CaseMedia } from "@/data/cases";
 import { caseBridge } from "@/lib/case-bridge";
 import { onReducedMotionChange, prefersReducedMotion } from "@/lib/reduced-motion";
 import { cancelMotionScroll, scrollWithMotion } from "@/lib/scroll-motion";
-import { cancelUiMotion, playUiMotion, waitForUiMotion } from "@/lib/ui-motion";
+import { cancelUiMotion, playUiMotion, waitForUiMotion, type UiMotion } from "@/lib/ui-motion";
 
 const PLACEHOLDER = "/assets/visual-in-development.png";
 
@@ -409,7 +409,7 @@ export function CaseDialog() {
       const serial = ++switchSerial;
       selectionChanged = true;
       cancelMotionScroll(scroller);
-      if (prefersReducedMotion() || !card.animate) {
+      if (prefersReducedMotion()) {
         dialog.classList.add("has-switched");
         renderCase(nextIndex);
         syncHash(nextIndex);
@@ -453,7 +453,7 @@ export function CaseDialog() {
 
       const run = async () => {
         try {
-          let promotion: Animation | null | undefined;
+          let promotion: UiMotion | null | undefined;
           if (hasSideCards) {
             const sourceStyle = sideStarts[sourceIndex]!;
             const matrix = new DOMMatrix(sourceStyle.transform === "none" ? undefined : sourceStyle.transform);

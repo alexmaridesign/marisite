@@ -137,6 +137,9 @@
   --motion-case-ghost: 300ms;
   --motion-case-side-out: 360ms;
   --motion-case-side-in: 650ms;
+  --motion-swap-out: 140ms;
+  --motion-swap-in: 380ms;
+  --motion-swap-stagger: 45ms;
   --motion-scroll-min: 420ms;
   --motion-scroll-max: 720ms;
   --motion-tint: 400ms;

@@ -1,5 +1,6 @@
-import { motionEasing, motionMs } from "@/lib/motion-tokens";
+import { motionEase, motionMs } from "@/lib/motion-tokens";
 import { prefersReducedMotion } from "@/lib/reduced-motion";
+import { playUiMotion, type UiMotion } from "@/lib/ui-motion";
 
 type Fold = { finish: () => void };
 type FoldPart = { service: HTMLDetailsElement; from: number; to: number };
@@ -78,25 +79,33 @@ export function setupPricing(pricing: HTMLElement): () => void {
     const outs = cardParts.map((part) => {
       // Start from wherever an unfinished fade-in left the part.
       const style = getComputedStyle(part);
-      const from = { opacity: style.opacity, transform: style.transform };
-      part.getAnimations().forEach((animation) => animation.cancel());
-      return part.animate([from, { opacity: 0, transform: `translateY(${-cardDirection * shift * 0.5}px)` }], {
-        duration: 140,
-        easing: "cubic-bezier(0.4, 0, 1, 1)",
-        fill: "forwards",
-      });
+      return playUiMotion(
+        part,
+        [
+          { opacity: style.opacity, transform: style.transform },
+          { opacity: 0, transform: `translateY(${-cardDirection * shift * 0.5}px)` },
+        ],
+        {
+          duration: motionMs("--motion-swap-out", 140),
+          ease: motionEase("--motion-exit-ease", [0.4, 0, 1, 1]),
+          keepEnd: true,
+          evenIfReduced: true,
+        },
+      );
     });
-    cardOut = Promise.all(outs.map((animation) => animation.finished))
+    cardOut = Promise.all(outs.map((motion) => motion?.finished))
       .then(() => {
         fillCard();
-        outs.forEach((animation) => animation.cancel());
+        outs.forEach((motion) => motion?.cancel());
+        const stagger = motionMs("--motion-swap-stagger", 45);
         cardParts.forEach((part, order) => {
-          part.animate(
+          playUiMotion(
+            part,
             [
               { opacity: 0, transform: `translateY(${cardDirection * shift}px)` },
               { opacity: 1, transform: "translateY(0)" },
             ],
-            { duration: 380, delay: order * 45, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
+            { duration: motionMs("--motion-swap-in", 380), delay: order * stagger, evenIfReduced: true },
           );
         });
       })
@@ -116,7 +125,7 @@ export function setupPricing(pricing: HTMLElement): () => void {
     // The button follows the selection at once, even while the text is still fading.
     cta.dataset.briefService = service.dataset.briefService || "";
 
-    if (animate && typeof cardBody.animate === "function") swapCard();
+    if (animate) swapCard();
     else fillCard();
   };
 
@@ -162,12 +171,12 @@ export function setupPricing(pricing: HTMLElement): () => void {
       pricing.style.marginBottom = `${-shrink}px`;
     }
 
-    let animations: Animation[] = [];
+    let animations: UiMotion[] = [];
     const finish = () => {
       if (fold !== current) return;
       fold = null;
       clearTimeout(foldTimer);
-      animations.forEach((animation) => animation.cancel());
+      animations.forEach((motion) => motion.cancel());
       closing.forEach((service) => {
         service.style.removeProperty("margin-bottom");
         service.open = false;
@@ -177,14 +186,14 @@ export function setupPricing(pricing: HTMLElement): () => void {
     };
     const current: Fold = { finish };
     fold = current;
-    if (prefersReducedMotion() || !pricing.animate) {
+    if (prefersReducedMotion()) {
       finish();
       return;
     }
 
     const timing = {
       duration: motionMs("--motion-fold", 620),
-      easing: motionEasing("--motion-sheet-ease", "ease-out"),
+      ease: motionEase("--motion-sheet-ease", [0.32, 0.72, 0, 1]),
     };
     const onScreen = (a: DOMRect, b: DOMRect) =>
       Math.min(a.top, b.top) < innerHeight && Math.max(a.bottom, b.bottom) > 0;
@@ -202,35 +211,46 @@ export function setupPricing(pricing: HTMLElement): () => void {
         const to = element.getBoundingClientRect();
         const dy = from.top - to.top;
         if (Math.abs(dy) < 0.5 || !onScreen(from, to)) return [];
-        return [element.animate({ transform: [`translateY(${dy}px)`, "translateY(0)"] }, timing)];
+        return [playUiMotion(element, [{ transform: `translateY(${dy}px)` }, { transform: "translateY(0)" }], timing)];
       }),
       ...folds.map(({ service, from, to }) =>
-        service.animate({ clipPath: [clip(from, cardRadius), clip(to, cardRadius)] }, timing),
+        playUiMotion(service, [{ clipPath: clip(from, cardRadius) }, { clipPath: clip(to, cardRadius) }], timing),
       ),
       // The text follows the clip: it surfaces a beat after the card starts to open and fades
       // out early when it folds, so nothing is cut mid-line at the edge.
       ...folds.flatMap(({ service, to }) =>
         Array.from(service.querySelectorAll(".pricing-caption, .pricing-details"), (part) =>
           to === 0
-            ? part.animate(
-                { opacity: [0, 1], transform: ["translateY(-8px)", "translateY(0)"] },
-                { ...timing, delay: 90, duration: timing.duration - 90, fill: "backwards" },
+            ? playUiMotion(
+                part,
+                [
+                  { opacity: 0, transform: "translateY(-8px)" },
+                  { opacity: 1, transform: "translateY(0)" },
+                ],
+                { ...timing, delay: 90, duration: timing.duration - 90 },
               )
-            : part.animate(
-                { opacity: [1, 0] },
-                { duration: timing.duration * 0.45, easing: "ease-out", fill: "forwards" },
-              ),
+            : playUiMotion(part, [{ opacity: 1 }, { opacity: 0 }], {
+                duration: timing.duration * 0.45,
+                ease: [0, 0, 0.58, 1],
+                keepEnd: true,
+              }),
         ),
       ),
       ...(panelRect.bottom - Math.max(panelGrow, panelHidden) < innerHeight && (panelGrow || panelHidden)
-        ? [pricing.animate({ clipPath: [clip(panelGrow, panelRadius), clip(panelHidden, panelRadius)] }, timing)]
+        ? [
+            playUiMotion(
+              pricing,
+              [{ clipPath: clip(panelGrow, panelRadius) }, { clipPath: clip(panelHidden, panelRadius) }],
+              timing,
+            ),
+          ]
         : []),
-    ];
+    ].filter((motion) => motion !== null);
     if (!animations.length) {
       finish();
       return;
     }
-    Promise.all(animations.map((animation) => animation.finished)).then(finish, () => {});
+    void Promise.all(animations.map((motion) => motion.finished)).then(finish);
     // A fold must never stay half-open, even if an animation is paused and never reports its end.
     foldTimer = window.setTimeout(finish, timing.duration + 250);
   };
