@@ -36,35 +36,6 @@
   }
 }
 
-/* No room beside the lens: the titles sit small above its two ends, on glass chips that stay
-   readable while orbit cards pass underneath. */
-@media (max-width: 1000px) {
-  .orbit-title {
-    -webkit-backdrop-filter: blur(12px) saturate(1.2);
-    backdrop-filter: blur(12px) saturate(1.2);
-    background: var(--color-glass);
-    border-radius: 999px;
-    box-shadow: 0 6px 18px var(--color-indigo-10);
-    color: var(--color-accent-text);
-    padding: 6px 10px;
-    font-family: var(--font-sans);
-    font-size: var(--text-caption);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    top: calc(var(--lens-top) - var(--lens-height) / 2 - 10px);
-    transform: translateY(-100%);
-  }
-
-  .orbit-title-left {
-    left: calc(50% - var(--lens-width) / 2 + 8px);
-  }
-
-  .orbit-title-right {
-    right: calc(50% - var(--lens-width) / 2 + 8px);
-  }
-}
-
 @media (min-width: 821px) and (max-width: 1000px) {
   .contact-actions .process-button {
     font-size: 13px;
@@ -106,6 +77,14 @@
 }
 
 @media (max-width: 820px) {
+  /* Orbit cards pass the screen edges here: the spines would sit under them. */
+  .orbit-title {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    width: 1px;
+  }
+
   .paired-carousel {
     --active-offset: clamp(118px, 22vw, 156px);
     --lens-height: clamp(110px, 17vw, 132px);
