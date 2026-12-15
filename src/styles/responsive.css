@@ -36,6 +36,35 @@
   }
 }
 
+/* No room beside the lens: the titles sit small above its two ends, on glass chips that stay
+   readable while orbit cards pass underneath. */
+@media (max-width: 1000px) {
+  .orbit-title {
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+    background: var(--color-glass);
+    border-radius: 999px;
+    box-shadow: 0 6px 18px var(--color-indigo-10);
+    color: var(--color-accent-text);
+    padding: 6px 10px;
+    font-family: var(--font-sans);
+    font-size: var(--text-caption);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    top: calc(var(--lens-top) - var(--lens-height) / 2 - 10px);
+    transform: translateY(-100%);
+  }
+
+  .orbit-title-left {
+    left: calc(50% - var(--lens-width) / 2 + 8px);
+  }
+
+  .orbit-title-right {
+    right: calc(50% - var(--lens-width) / 2 + 8px);
+  }
+}
+
 @media (min-width: 821px) and (max-width: 1000px) {
   .contact-actions .process-button {
     font-size: 13px;
@@ -63,10 +92,7 @@
   .paired-carousel {
     --active-offset: clamp(170px, 18vw, 196px);
     --orbit-size: clamp(1180px, 150vw, 1550px);
-  }
-
-  .liquid-lens {
-    width: min(640px, 78vw);
+    --lens-width: min(640px, 78vw);
   }
 
   .spotlight {
@@ -156,9 +182,8 @@
     top: 54%;
   }
 
-  .liquid-lens {
-    top: 56%;
-    width: min(640px, 78vw);
+  .paired-carousel {
+    --lens-top: 56%;
   }
 
   .orbit-node {
@@ -316,8 +341,8 @@
     top: 56%;
   }
 
-  .liquid-lens {
-    width: min(370px, 94vw);
+  .paired-carousel {
+    --lens-width: min(370px, 94vw);
   }
 
   .orbit-node {
@@ -453,9 +478,13 @@
     --orbit-size: 400px;
   }
 
+  .paired-carousel {
+    --lens-top: 69%;
+    --lens-width: min(370px, 94vw);
+  }
+
   .orbit-lane,
   .ring,
-  .liquid-lens,
   .spotlight {
     top: 69%;
   }
@@ -463,10 +492,6 @@
   .orbit-lane,
   .ring {
     height: calc(var(--orbit-size) * 1.25);
-  }
-
-  .liquid-lens {
-    width: min(370px, 94vw);
   }
 
   .orbit-node {
