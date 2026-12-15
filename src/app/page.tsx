@@ -38,13 +38,15 @@ export const metadata: Metadata = {
   },
 };
 
-// Opened from a case page: show only the case, the page behind it stays hidden.
-const caseFromSectionScript = `if (/[?&]from=/.test(location.search) && location.hash.indexOf("#case/") === 0) document.documentElement.classList.add("case-from-section");`;
+// Runs before the first paint, ahead of hydration. Opened from a case page: show only the case,
+// the page behind it stays hidden. motion-ready hides the .reveal blocks until they appear,
+// so the first screen does not show, vanish and fade in again.
+const beforePaintScript = `var c=document.documentElement.classList;if(/[?&]from=/.test(location.search)&&location.hash.indexOf("#case/")===0)c.add("case-from-section");if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("motion-ready");`;
 
 export default function HomePage() {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: caseFromSectionScript }} />
+      <script dangerouslySetInnerHTML={{ __html: beforePaintScript }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LiquidFilter />
       <main className="site">

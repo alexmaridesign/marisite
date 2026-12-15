@@ -4,7 +4,7 @@ import { animate } from "motion";
 import { useEffect } from "react";
 import { caseBridge } from "@/lib/case-bridge";
 import { motionEase, motionSeconds } from "@/lib/motion-tokens";
-import { onReducedMotionChange, prefersReducedMotion } from "@/lib/reduced-motion";
+import { onReducedMotionChange } from "@/lib/reduced-motion";
 import { cancelAllMotionScrolls, installScrollMotionCancel, scrollWithMotion } from "@/lib/scroll-motion";
 
 function decodedHashId(): string | null {
@@ -24,12 +24,11 @@ export function PageBehavior() {
     const revealItems = document.querySelectorAll<HTMLElement>(".reveal");
 
     // Reveal on scroll: the observer picks the moment, Motion animates. The start pose comes
-    // from CSS (.motion-ready .reveal), so nothing flashes before hydration; --reveal-delay
-    // staggers the first screen.
+    // from CSS (.motion-ready .reveal); the inline script in src/app/page.tsx sets motion-ready
+    // before the first paint. --reveal-delay staggers the first screen.
     const revealControls: { stop(): void }[] = [];
     let revealObserver: IntersectionObserver | null = null;
-    if (!prefersReducedMotion() && "IntersectionObserver" in window) {
-      root.classList.add("motion-ready");
+    if (root.classList.contains("motion-ready")) {
       const duration = motionSeconds("--motion-reveal", 600);
       const ease = motionEase("--motion-ease", [0.22, 1, 0.36, 1]);
       revealObserver = new IntersectionObserver(
