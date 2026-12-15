@@ -2,7 +2,7 @@
 // with status 404, no redirects. Used by Playwright and for checking the production build.
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, sep } from "node:path";
 
 const root = join(process.cwd(), "out");
 const port = Number(process.argv[2] ?? 4174);
@@ -21,9 +21,19 @@ const types = {
   ".woff2": "font/woff2",
 };
 
+const decode = (pathname) => {
+  try {
+    return decodeURIComponent(pathname);
+  } catch {
+    return null;
+  }
+};
+
 const resolveFile = (pathname) => {
-  const path = normalize(join(root, decodeURIComponent(pathname)));
-  if (!path.startsWith(root)) return null;
+  const decoded = decode(pathname);
+  if (decoded === null) return null;
+  const path = normalize(join(root, decoded));
+  if (path !== root && !path.startsWith(root + sep)) return null;
   const candidates = [path, `${path}.html`, join(path, "index.html")];
   return candidates.find((candidate) => existsSync(candidate) && statSync(candidate).isFile()) ?? null;
 };
