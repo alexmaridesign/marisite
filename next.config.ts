@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   images: { unoptimized: true },
   reactStrictMode: true,
+  // next dev would write its own agent instructions into AGENTS.md; our AGENTS.md describes the project.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 };
 
 export default nextConfig;
