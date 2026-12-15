@@ -2,12 +2,13 @@ import { animate } from "motion/mini";
 import { motionEase, motionMs } from "@/lib/motion-tokens";
 import { prefersReducedMotion } from "@/lib/reduced-motion";
 
-// Short UI animations on Motion's Web Animations engine (motion/mini), from an explicit start pose
-// to an end pose. A new animation on the same element cancels the previous one, so motion is
-// interruptible; animations of other properties on it keep running. Motion writes the end pose into the inline style; the callers set and clear inline
-// styles themselves, so when an animation ends or is cancelled the animated inline properties go
-// back to what they were before it started. The full `motion` animate keeps its own per-element
-// values and parses transform strings, which breaks that; hence motion/mini.
+// Short UI animations on Motion's Web Animations engine (motion/mini), from an explicit start
+// pose to an end pose. A new animation on an element cancels its animations of the same
+// properties, so motion is interruptible; animations of other properties keep running.
+// Motion writes the end pose into the inline style, while the callers set and clear inline styles
+// themselves. So when an animation ends or is cancelled, the animated inline properties go back to
+// what they were before it started. The full `motion` animate keeps its own per-element values and
+// parses transform strings, which breaks that; hence motion/mini.
 type Value = string | number;
 type Pose = Record<string, Value>;
 type Bezier = [number, number, number, number];
