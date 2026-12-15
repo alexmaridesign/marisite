@@ -54,6 +54,9 @@ for (const { path } of PAGES) {
       await page.goto(path);
       await page.waitForLoadState("load");
       await page.waitForTimeout(800);
+      // The orbit switches cases on its own and fades the spotlight with a CSS animation for a moment;
+      // axe would measure that fade as low contrast. Without CSS animations it stays in its resting colors.
+      await page.addStyleTag({ content: "*, *::before, *::after { animation: none !important; }" });
       const { violations } = await new AxeBuilder({ page }).analyze();
       const serious = violations.filter((item) => item.impact === "serious" || item.impact === "critical");
       const fresh = serious.flatMap((item) =>
