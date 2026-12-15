@@ -201,8 +201,31 @@ const rawCases: CaseItem[] = [
   },
 ];
 
+const typographList = (texts?: string[]) => texts?.map(typograph);
+const typographMedia = (media: CaseMedia): CaseMedia => ({
+  ...media,
+  alt: typograph(media.alt),
+  caption: media.caption && typograph(media.caption),
+});
+
+const typographStory = (story: CaseStory): CaseStory => ({
+  about: typographList(story.about),
+  task: story.task && { paragraphs: typographList(story.task.paragraphs), items: typographList(story.task.items) },
+  stages: story.stages?.map((stage) => ({
+    title: stage.title && typograph(stage.title),
+    paragraphs: typographList(stage.paragraphs),
+    media: stage.media?.map(typographMedia),
+  })),
+  result: story.result && {
+    paragraphs: typographList(story.result.paragraphs),
+    media: story.result.media?.map(typographMedia),
+  },
+  cover: story.cover && typographMedia(story.cover),
+});
+
 export const cases: CaseItem[] = rawCases.map((item) => ({
   ...item,
+  story: item.story && typographStory(item.story),
   company: typograph(item.company),
   label: typograph(item.label),
   type: typograph(item.type),

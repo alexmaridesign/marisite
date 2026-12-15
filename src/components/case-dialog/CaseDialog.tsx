@@ -7,7 +7,6 @@ import type { CaseItem, CaseMedia } from "@/data/cases";
 import { caseBridge } from "@/lib/case-bridge";
 import { onReducedMotionChange, prefersReducedMotion } from "@/lib/reduced-motion";
 import { cancelMotionScroll, scrollWithMotion } from "@/lib/scroll-motion";
-import { typograph } from "@/lib/typograph";
 import { cancelUiMotion, playUiMotion, waitForUiMotion } from "@/lib/ui-motion";
 
 const PLACEHOLDER = "/assets/visual-in-development.png";
@@ -48,9 +47,13 @@ function getCaseStory(item: CaseItem): Story {
   const logo = item.companyImage;
   const existingMedia: CaseMedia[] = [];
   if (artwork)
-    existingMedia.push({ src: PLACEHOLDER, alt: `Визуал кейса ${item.title} в разработке`, crop: "placeholder" });
+    existingMedia.push({ src: PLACEHOLDER, alt: `Визуал кейса ${item.title} в\u00a0разработке`, crop: "placeholder" });
   if (logo && logo !== artwork)
-    existingMedia.push({ src: PLACEHOLDER, alt: `Визуал бренда ${item.company} в разработке`, crop: "placeholder" });
+    existingMedia.push({
+      src: PLACEHOLDER,
+      alt: `Визуал бренда ${item.company} в\u00a0разработке`,
+      crop: "placeholder",
+    });
   return {
     about: story.about?.length ? story.about : [item.copy],
     task: story.task ?? {},
@@ -65,7 +68,7 @@ const normalizeIndex = (index: number) => (index + cases.length) % cases.length;
 
 function Paragraphs({ items, empty = "" }: { items?: string[]; empty?: string }) {
   const valid = items?.filter((text) => text.trim()) ?? [];
-  if (!valid.length) return empty ? <p className="case-reader-empty">{typograph(empty)}</p> : null;
+  if (!valid.length) return empty ? <p className="case-reader-empty">{empty}</p> : null;
   return valid.map((text, index) => (
     <p className="case-reader-paragraph" key={index}>
       {text}
@@ -90,7 +93,7 @@ function Gallery({ media, onOpen }: { media?: CaseMedia[]; onOpen: (media: CaseM
           data-case-dialog-crop={item.crop ?? "none"}
         />
       </button>
-      {item.caption ? <figcaption>{typograph(item.caption)}</figcaption> : null}
+      {item.caption ? <figcaption>{item.caption}</figcaption> : null}
     </figure>
   ));
 }
@@ -263,7 +266,7 @@ export function CaseDialog() {
       viewerReturnFocus = opener;
       viewerImage.src = media.src;
       viewerImage.alt = media.alt;
-      viewerCaption.textContent = typograph(media.caption ?? media.alt);
+      viewerCaption.textContent = media.caption ?? media.alt;
       viewer.hidden = false;
       viewerFrame.scrollTo({ top: 0, left: 0, behavior: "instant" });
       dialog.classList.add("is-viewing-image");
@@ -962,7 +965,7 @@ export function CaseDialog() {
                 <div className="case-reader-prose" data-case-reader-task="">
                   <Paragraphs
                     items={story.task.paragraphs}
-                    empty={taskItems.length ? "" : "Подробная задача пока не добавлена."}
+                    empty={taskItems.length ? "" : "Подробная задача пока не\u00a0добавлена."}
                   />
                   {taskItems.length ? (
                     <ul className="case-reader-task-list">
@@ -987,7 +990,7 @@ export function CaseDialog() {
                     story.stages.map((stage, stageIndex) => (
                       <article className="case-reader-step" key={stageIndex}>
                         <span className="case-reader-step-number">{String(stageIndex + 1).padStart(2, "0")}</span>
-                        <h4>{stage.title ?? typograph(`Этап ${stageIndex + 1}`)}</h4>
+                        <h4>{stage.title ?? `Этап ${stageIndex + 1}`}</h4>
                         <div className="case-reader-prose">
                           <Paragraphs items={stage.paragraphs} />
                         </div>
@@ -999,7 +1002,7 @@ export function CaseDialog() {
                       </article>
                     ))
                   ) : (
-                    <Paragraphs empty="Описание этапов работы пока не добавлено." />
+                    <Paragraphs empty={"Описание этапов работы пока не\u00a0добавлено."} />
                   )}
                 </div>
               </section>
@@ -1015,7 +1018,7 @@ export function CaseDialog() {
                 <div className="case-reader-prose" data-case-reader-result="">
                   <Paragraphs
                     items={story.result.paragraphs}
-                    empty={resultEmpty ? "Материалы проекта пока не добавлены." : ""}
+                    empty={resultEmpty ? "Материалы проекта пока не\u00a0добавлены." : ""}
                   />
                 </div>
                 <div className="case-reader-gallery" data-case-reader-gallery="">
