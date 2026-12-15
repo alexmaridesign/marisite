@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { motionMs } from "@/lib/motion-tokens";
 import { cases } from "@/data/cases";
 import type { CaseItem, CaseMedia } from "@/data/cases";
 import { caseBridge } from "@/lib/case-bridge";
@@ -254,7 +255,7 @@ export function CaseDialog() {
           { opacity: style.opacity, transform: style.transform },
           { opacity: 0, transform: "translateY(8px)" },
         ],
-        { duration: 160 },
+        { duration: motionMs("--motion-fast", 160) },
       );
       return (animation?.finished.catch(() => {}) ?? Promise.resolve()).then(finish);
     }
@@ -381,7 +382,7 @@ export function CaseDialog() {
           return { opacity: style.opacity, transform: style.transform, visible: element.offsetWidth > 0 };
         });
         const centerDelay = startStyles.slice(1).some((style) => style.visible && Number(style.opacity) > 0.01)
-          ? 560
+          ? motionMs("--motion-close-center-delay", 560)
           : 0;
         const backdropOpacity = getComputedStyle(dialog, "::backdrop").opacity;
         elements.forEach((element, elementIndex) => {
@@ -393,7 +394,7 @@ export function CaseDialog() {
         });
         dialog.style.setProperty("--case-backdrop-exit-opacity", backdropOpacity);
         dialog.style.setProperty("--case-close-center-delay", `${centerDelay}ms`);
-        dialog.style.setProperty("--case-close-side-duration", centerDelay ? "520ms" : "0ms");
+        dialog.style.setProperty("--case-close-side-duration", centerDelay ? "var(--motion-close-side)" : "0ms");
         dialog.classList.add("is-closing");
         await waitForUiMotion([dialog, ...elements], centerDelay + 450);
         if (serial === motionSerial && dialog.open) dialog.close();
@@ -500,12 +501,12 @@ export function CaseDialog() {
                   opacity: 1,
                 },
               ],
-              { duration: 540 },
+              { duration: motionMs("--motion-case-promote", 540) },
             );
             Array.from(ghost.children).forEach((element) => {
               const opacity = getComputedStyle(element).opacity;
               (element as HTMLElement).style.opacity = "0";
-              playUiMotion(element, [{ opacity }, { opacity: 0 }], { duration: 300 });
+              playUiMotion(element, [{ opacity }, { opacity: 0 }], { duration: motionMs("--motion-case-ghost", 300) });
             });
           }
           const outgoing = playUiMotion(
@@ -517,7 +518,7 @@ export function CaseDialog() {
                 transform: `translateX(${-direction * (hasSideCards ? 130 : 24)}px) rotate(${-direction * (hasSideCards ? 2 : 0)}deg) scale(0.97)`,
               },
             ],
-            { duration: hasSideCards ? 420 : 160 },
+            { duration: hasSideCards ? motionMs("--motion-case-out", 420) : motionMs("--motion-fast", 160) },
           );
           stackCards.forEach((element, elementIndex) => {
             if (element === source) return;
@@ -530,7 +531,7 @@ export function CaseDialog() {
                   transform: `translateX(${elementIndex === 0 ? 80 : -80}px) rotate(${elementIndex === 0 ? -3 : 3}deg) scale(0.94)`,
                 },
               ],
-              { duration: 360 },
+              { duration: motionMs("--motion-case-side-out", 360) },
             );
           });
           await ((promotion ?? outgoing)?.finished.catch(() => {}) ?? Promise.resolve());
@@ -544,11 +545,13 @@ export function CaseDialog() {
               { opacity: 0, transform: `translateX(${hasSideCards ? 0 : direction * 24}px) scale(0.99)` },
               { opacity: 1, transform: "none" },
             ],
-            { duration: 260 },
+            { duration: motionMs("--motion-case-in", 260) },
           );
           if (transition.ghost) {
             transition.ghost.style.opacity = "0";
-            playUiMotion(transition.ghost, [{ opacity: 1 }, { opacity: 0 }], { duration: 260 });
+            playUiMotion(transition.ghost, [{ opacity: 1 }, { opacity: 0 }], {
+              duration: motionMs("--motion-case-in", 260),
+            });
           }
           await (incoming?.finished.catch(() => {}) ?? Promise.resolve());
           if (serial !== switchSerial || !dialog.open) return;
@@ -567,7 +570,7 @@ export function CaseDialog() {
                     transform: `translateX(${elementIndex === 0 ? -12 : 12}px) rotate(${elementIndex === 0 ? -8 : 8}deg) scale(0.94)`,
                   },
                 ],
-                { duration: 650 },
+                { duration: motionMs("--motion-case-side-in", 650) },
               ),
             );
             heading.focus({ preventScroll: true });

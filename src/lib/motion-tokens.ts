@@ -12,6 +12,16 @@ export function motionSeconds(name: string, fallbackMs: number, element?: Elemen
   return ms / 1000;
 }
 
+/** A --motion-* duration in milliseconds (Web Animations' unit). */
+export function motionMs(name: string, fallbackMs: number, element?: Element): number {
+  return motionSeconds(name, fallbackMs, element) * 1000;
+}
+
+/** A --motion-*-ease as a CSS easing string (Web Animations). */
+export function motionEasing(name: string, fallback: string): string {
+  return token(name) || fallback;
+}
+
 /** A --motion-*-ease cubic-bezier() as Motion's ease array. */
 export function motionEase(name: string, fallback: Bezier): Bezier {
   const numbers = /cubic-bezier\(([^)]+)\)/.exec(token(name))?.[1]?.split(",").map(Number);

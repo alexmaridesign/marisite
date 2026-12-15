@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { motionEase, motionSeconds } from "@/lib/motion-tokens";
 
 const SECTIONS = [
   { href: "/cases", label: "Все" },
@@ -11,11 +12,12 @@ const SECTIONS = [
   { href: "/social", label: "Соцсети" },
 ];
 
-// Same values as the --motion-ui / --motion-fast tokens and --motion-ease in theme.css.
-const EASE = [0.22, 1, 0.36, 1] as const;
 const HIDDEN = { opacity: 0, y: -6, scale: 0.985 };
-const SHOWN = { opacity: 1, y: 0, scale: 1, transition: { duration: 0.22, ease: EASE } };
-const LEAVING = { ...HIDDEN, transition: { duration: 0.16, ease: EASE } };
+// Read from theme.css when the popover renders, which only happens in the browser.
+const transition = (duration: string, fallbackMs: number) => ({
+  duration: motionSeconds(duration, fallbackMs),
+  ease: motionEase("--motion-ease", [0.22, 1, 0.36, 1]),
+});
 
 export function CasesMenu() {
   const [open, setOpen] = useState(false);
@@ -80,8 +82,8 @@ export function CasesMenu() {
               id="cases-popover"
               data-cases-popover=""
               initial={HIDDEN}
-              animate={SHOWN}
-              exit={{ ...LEAVING, pointerEvents: "none" }}
+              animate={{ opacity: 1, y: 0, scale: 1, transition: transition("--motion-ui", 220) }}
+              exit={{ ...HIDDEN, pointerEvents: "none", transition: transition("--motion-fast", 160) }}
             >
               <ul aria-label="Направления работ">
                 {SECTIONS.map((section) => (

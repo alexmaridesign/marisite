@@ -1,3 +1,4 @@
+import { motionMs } from "@/lib/motion-tokens";
 import { prefersReducedMotion } from "@/lib/reduced-motion";
 
 // Smooth scrolling of the page or a scroll box with an ease-out quart. Any user input
@@ -26,7 +27,11 @@ export function scrollWithMotion(scroller: Element | null | undefined, requested
     scroller.scrollTo({ top, behavior: "instant" });
     return;
   }
-  const duration = Math.min(720, Math.max(420, 320 + Math.abs(top - from) * 0.09));
+  const shortest = motionMs("--motion-scroll-min", 420);
+  const duration = Math.min(
+    motionMs("--motion-scroll-max", 720),
+    Math.max(shortest, shortest - 100 + Math.abs(top - from) * 0.09),
+  );
   const start = performance.now();
   const state: ScrollState = { frame: 0 };
   scrolls.set(scroller, state);

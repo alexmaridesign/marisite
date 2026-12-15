@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motionSeconds } from "@/lib/motion-tokens";
+import { motionMs } from "@/lib/motion-tokens";
 import { SKETCHBOOK_PAGES, type SketchbookPage } from "./pages";
 
 type Point = [number, number];
@@ -338,8 +338,8 @@ export function Sketchbook() {
     };
 
     // The turn length lives in CSS (--motion-page, longer on phones).
-    const pageTurnMs = () => motionSeconds("--motion-page", 900, book) * 1000;
-    const turnMs = () => motionSeconds("--motion-turn", 1000, book) * 1000;
+    const pageTurnMs = () => motionMs("--motion-page", 900, book);
+    const turnMs = () => motionMs("--motion-turn", 1000, book);
 
     // Turned leaves pile up on the left, unturned ones on the right; both loose-sheet stacks lie under them.
     const settle = (leaf: HTMLElement, index: number) => {

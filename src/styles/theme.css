@@ -131,6 +131,14 @@
   --motion-close-fade: 360ms;
   --motion-close-side: 520ms;
   --motion-close-center-delay: 560ms;
+  --motion-case-out: 420ms;
+  --motion-case-promote: 540ms;
+  --motion-case-in: 260ms;
+  --motion-case-ghost: 300ms;
+  --motion-case-side-out: 360ms;
+  --motion-case-side-in: 650ms;
+  --motion-scroll-min: 420ms;
+  --motion-scroll-max: 720ms;
   --motion-tint: 400ms;
   --motion-rows: 480ms;
   --motion-sheet: 500ms;
