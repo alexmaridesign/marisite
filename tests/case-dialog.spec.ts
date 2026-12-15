@@ -77,6 +77,13 @@ test("unknown case slug opens nothing and clears the hash", async ({ page }) => 
   await hasNoHash(page);
 });
 
+test("unknown case slug from a section page still shows the main page", async ({ page }) => {
+  await page.goto("/?from=merch#case/no-such-case");
+  await expect(page.locator("dialog.case-dialog")).not.toHaveAttribute("open", "");
+  await hasNoHash(page);
+  await expect(page.locator("main.site")).toBeVisible();
+});
+
 test("/?from=merch#case/pinhead-tee closes back to /merch", async ({ page }) => {
   await page.goto("/?from=merch#case/pinhead-tee");
   await expect(dialog(page)).toBeVisible();

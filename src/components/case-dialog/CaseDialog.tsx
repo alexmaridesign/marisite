@@ -759,7 +759,11 @@ export function CaseDialog() {
         openCase(null, { index: initial, fromHistory: true });
         carousel()?.select(initial, { immediate: true });
         carousel()?.setAutoPausedByUser(false);
-      } else if (location.hash.startsWith(CASE_HASH_PREFIX)) {
+        return;
+      }
+      // No such case: show the main page instead of hiding it behind a dialog that never opens.
+      document.documentElement.classList.remove("case-from-section");
+      if (location.hash.startsWith(CASE_HASH_PREFIX)) {
         history.replaceState(null, "", location.pathname + location.search);
       }
     });
