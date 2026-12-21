@@ -16,7 +16,7 @@ const PLACEHOLDER = "/assets/visual-in-development.png";
 // inside the dialog replaces it, closing steps back (or strips the hash on a direct load).
 const CASE_HASH_PREFIX = "#case/";
 // Section pages (cases, identity, merch…) open a case here with ?from=<page>; closing it goes back there.
-const CASE_RETURN_PAGES = ["cases", "identity", "merch", "illustrations", "social"];
+const CASE_RETURN_PAGES = ["cases", "identity", "merch", "illustrations", "apps", "social"];
 const SCROLL_RELEASE_KEYS = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Tab"];
 
 type Story = {
@@ -314,6 +314,13 @@ export function CaseDialog() {
       { index: requested, fromHistory = false }: { index?: number; fromHistory?: boolean } = {},
     ) {
       const startIndex = requested ?? Math.max(0, carousel()?.renderedIndex() ?? 0);
+      const { page } = cases[normalizeIndex(startIndex)]!;
+      if (page) {
+        // From an address (#case/…) the entry is replaced, so that "back" does not land here again.
+        if (fromHistory) location.replace(page);
+        else location.assign(page);
+        return;
+      }
       if (dialog.open) {
         if (dialog.classList.contains("is-closing")) {
           ++motionSerial;
@@ -406,6 +413,11 @@ export function CaseDialog() {
       if (!dialog.open || closingPromise) return Promise.resolve();
       if (transitionState) return transitionState.ready;
       const nextIndex = normalizeIndex(activeIndex + direction);
+      const { page } = cases[nextIndex]!;
+      if (page) {
+        location.assign(page);
+        return Promise.resolve();
+      }
       const serial = ++switchSerial;
       selectionChanged = true;
       cancelMotionScroll(scroller);

@@ -9,6 +9,7 @@ const SECTIONS = [
   { href: "/identity", label: "Айдентика" },
   { href: "/merch", label: "Мерч" },
   { href: "/illustrations", label: "Иллюстрации" },
+  { href: "/apps", label: "Приложения" },
   { href: "/social", label: "Соцсети" },
 ];
 

@@ -1,0 +1,22 @@
+<svg width="78" height="81" viewBox="0 0 78 81" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M44.7148 49.975C44.7148 49.975 52.3782 64.9058 50.7185 65.5587C49.0588 66.2116 39.7559 48.7319 39.7559 48.7319C39.7559 48.7319 35.3736 56.5861 34.2483 56.6469C33.123 56.7076 37.2745 46.3241 37.2745 46.3241C37.2745 46.3241 17.2348 48.1404 16.1473 47.1626C15.0599 46.1848 32.3237 41.6939 32.3237 41.6939C32.3237 41.6939 23.5095 35.1988 23.8251 34.0525C24.1407 32.9061 35.5923 39.4506 35.5923 39.4506C35.5923 39.4506 25.6944 17.8628 26.4134 15.4724C27.1325 13.0819 40.8014 38.0584 40.8014 38.0584C40.8014 38.0584 50.5988 24.3514 51.7143 24.105C52.8307 23.8575 45.687 39.9505 45.687 39.9505C45.687 39.9505 57.0559 39.6297 58.9332 41.3176C60.8104 43.0055 43.1103 44.6035 43.1103 44.6035C43.1103 44.6035 56.3901 53.6857 56.2531 56.4207C56.1172 59.1567 44.7127 49.9751 44.7127 49.9751L44.7148 49.975Z" fill="#F9E532"/>
+<g clip-path="url(#clip0_979_2048)">
+<path d="M47.1188 68.9139C61.0621 64.8407 69.0282 50.1152 64.9117 36.0235C60.7951 21.9319 46.1547 13.8104 32.2114 17.8836C18.2681 21.9568 10.302 36.6823 14.4185 50.774C18.5351 64.8656 33.1755 72.9871 47.1188 68.9139Z" fill="url(#paint0_radial_979_2048)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_979_2048" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(39.6651 43.3987) rotate(-16.2845) scale(26.3018 26.5816)">
+<stop stop-color="#F9E532"/>
+<stop offset="0.09" stop-color="#F9E953" stop-opacity="0.84"/>
+<stop offset="0.22" stop-color="#FBEE80" stop-opacity="0.62"/>
+<stop offset="0.36" stop-color="#FCF3A6" stop-opacity="0.43"/>
+<stop offset="0.49" stop-color="#FDF7C6" stop-opacity="0.27"/>
+<stop offset="0.63" stop-color="#FEFADF" stop-opacity="0.15"/>
+<stop offset="0.76" stop-color="#FEFDF0" stop-opacity="0.07"/>
+<stop offset="0.88" stop-color="#FEFEFB" stop-opacity="0.02"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_979_2048">
+<rect width="52.6036" height="53.1632" fill="white" transform="translate(6.96484 25.259) rotate(-16.2845)"/>
+</clipPath>
+</defs>
+</svg>
