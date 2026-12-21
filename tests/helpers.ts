@@ -7,6 +7,7 @@ export const PAGES = [
   { path: "/identity", title: "Айдентика — Мари", canonical: ["https://alexmaridesign.ru/identity"] },
   { path: "/merch", title: "Мерч — Мари", canonical: ["https://alexmaridesign.ru/merch"] },
   { path: "/illustrations", title: "Иллюстрации — Мари", canonical: ["https://alexmaridesign.ru/illustrations"] },
+  { path: "/apps", title: "Приложения — Мари", canonical: ["https://alexmaridesign.ru/apps"] },
   { path: "/social", title: "Соцсети — Мари", canonical: ["https://alexmaridesign.ru/social"] },
   { path: "/privacy", title: "Политика конфиденциальности — Мари", canonical: ["https://alexmaridesign.ru/privacy"] },
 ] as const;

@@ -16,7 +16,7 @@ const PLACEHOLDER = "/assets/visual-in-development.png";
 // inside the dialog replaces it, closing steps back (or strips the hash on a direct load).
 const CASE_HASH_PREFIX = "#case/";
 // Section pages (cases, identity, merch…) open a case here with ?from=<page>; closing it goes back there.
-const CASE_RETURN_PAGES = ["cases", "identity", "merch", "illustrations", "social"];
+const CASE_RETURN_PAGES = ["cases", "identity", "merch", "illustrations", "apps", "social"];
 const SCROLL_RELEASE_KEYS = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Tab"];
 
 type Story = {

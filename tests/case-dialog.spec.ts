@@ -109,3 +109,11 @@ test("merch card for pinhead-tee links to the exact address", async ({ page }) =
   await page.goto("/merch");
   await expect(page.locator('a.case-card[href="/?from=merch#case/pinhead-tee"]')).toHaveCount(1);
 });
+
+test("apps card opens the Meren Coffee app case and returns to /apps", async ({ page }) => {
+  await page.goto("/apps");
+  await page.locator('a.case-card[href="/?from=apps#case/meren-coffee-app"]').click();
+  await expect(page.locator("[data-case-reader-heading]")).toHaveText("МеренКофе: приложение");
+  await page.locator("[data-case-dialog-close]").click();
+  await page.waitForURL("**/apps");
+});

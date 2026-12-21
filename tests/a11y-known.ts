@@ -11,6 +11,8 @@ export const knownA11y: { id: string; selector: string }[] = [
   { id: "color-contrast", selector: ".footer-name" },
   { id: "color-contrast", selector: ".footer-tagline" },
   { id: "color-contrast", selector: ".is-compact" },
+  // Added with the /apps section: the same tab color as the other section links.
+  { id: "color-contrast", selector: 'a[href$="apps"]' },
   { id: "color-contrast", selector: 'a[href$="identity"]' },
   { id: "color-contrast", selector: 'a[href$="illustrations"]' },
   { id: "color-contrast", selector: 'a[href$="merch"]' },

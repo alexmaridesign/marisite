@@ -18,6 +18,7 @@ test.describe("out/ is ready for GitHub Pages", () => {
     "identity.html",
     "merch.html",
     "illustrations.html",
+    "apps.html",
     "social.html",
     "privacy.html",
     "sitemap.xml",

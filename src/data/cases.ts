@@ -3,9 +3,10 @@ import { typograph } from "@/lib/typograph";
 // Every case on the site, in carousel order. The main page (carousel, case reader) and the
 // section pages read the same list. categories: the section pages a case belongs to;
 // every case is also shown on «Все кейсы» (/cases).
-export type CaseCategory = "identity" | "merch" | "illustrations" | "social";
+export type CaseCategory = "identity" | "merch" | "illustrations" | "apps" | "social";
 
-export type CaseMedia = { src: string; alt: string; caption?: string; crop?: "placeholder" };
+// crop "screen": a tall phone screen. Galleries of screens go three in a row, two on a phone.
+export type CaseMedia = { src: string; alt: string; caption?: string; crop?: "placeholder" | "screen" };
 
 // Approved case content goes in story without changing the reader layout.
 // Empty sections show their placeholder text, as before.
@@ -86,6 +87,19 @@ const rawCases: CaseItem[] = [
     title: "Sofacinic",
     short: "Sofacinic",
     copy: "Я\u00a0проектирую визуальный язык, лендинг и\u00a0digital-носители.",
+  },
+  {
+    slug: "meren-coffee-app",
+    company: "МеренКофе",
+    label: "кофейный бренд",
+    type: "дизайн приложения",
+    categories: ["apps"],
+    count: "1 приложение",
+    companyImage: "/assets/company-meren-coffee.webp",
+    companyArtwork: true,
+    title: "МеренКофе: приложение",
+    short: "МеренКофе",
+    copy: "Дизайн приложения МеренКофе.",
   },
   {
     slug: "pinhead-tee",

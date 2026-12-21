@@ -3,6 +3,7 @@ const sections = [
   { id: "identity", href: "/identity", label: "Айдентика" },
   { id: "merch", href: "/merch", label: "Мерч" },
   { id: "illustrations", href: "/illustrations", label: "Иллюстрации" },
+  { id: "apps", href: "/apps", label: "Приложения" },
   { id: "social", href: "/social", label: "Соцсети" },
 ] as const;
 
