@@ -7,6 +7,29 @@ type Spot = readonly [x: number, y: number, width?: number, height?: number];
 type Size = readonly [desktop: number, phone: number];
 type Place = { d: Spot; m: Spot };
 
+// How an item moves. The item itself keeps its place from the layout; the motion runs on the layer
+// inside it, so at rest the page is the Figma frame. See MerenMotion.tsx and meren-case.css.
+export type Enter = "rise" | "text" | "left" | "right" | "pop" | "drop" | "deal" | "draw";
+type Moving = {
+  /** Comes in when scrolled into view. */
+  enter?: Enter;
+  /** Comes in with the first screen: plain CSS, so it runs before the scripts. */
+  intro?: "rise" | "left" | "pop";
+  /** Its turn in the group, in --motion-stagger steps. */
+  step?: number;
+  /** Endless quiet motion. */
+  loop?: "glint" | "sway" | "float";
+  /** Drifts against the scroll by this many layout pixels. */
+  drift?: number;
+};
+const layerProps = ({ enter, intro, step = 0 }: Moving) => ({
+  "data-enter": enter,
+  "data-intro": intro,
+  "data-step": step || undefined,
+  style: intro && css({ "--step": step }),
+});
+const itemProps = ({ loop, drift }: Moving) => ({ "data-loop": loop, "data-drift": drift });
+
 const placeVars = ({ d, m }: Place) => ({
   "--x": d[0],
   "--y": d[1],
@@ -53,10 +76,11 @@ export function Orbits({
   phoneCenter: readonly [number, number];
   sizes: readonly (readonly [number, number])[];
 }) {
-  return sizes.map(([width, height]) => (
+  return sizes.map(([width, height], index) => (
     <span
       aria-hidden="true"
       className="meren-item meren-orbit"
+      data-ring={index}
       key={width}
       style={css(
         placeVars({
@@ -68,31 +92,41 @@ export function Orbits({
   ));
 }
 
-type ArtProps = Place & {
-  name: string;
-  size: readonly [width: number, height: number];
-  alt?: string;
-  eager?: boolean;
-  turn?: Size;
-  front?: boolean;
-};
+type ArtProps = Place &
+  Moving & {
+    name: string;
+    size: readonly [width: number, height: number];
+    alt?: string;
+    eager?: boolean;
+    turn?: Size;
+    front?: boolean;
+    dealer?: boolean;
+  };
 
-export function Art({ name, size, alt = "", eager = false, turn, front = false, d, m }: ArtProps) {
+// dealer marks the picture the "deal" items of the same block fly out of.
+export function Art({ name, size, alt = "", eager = false, turn, front = false, dealer, d, m, ...moving }: ArtProps) {
   return (
-    <img
+    <span
       className={front ? "meren-item meren-item--front" : "meren-item"}
-      src={`/assets/meren-app/${name}`}
-      width={size[0]}
-      height={size[1]}
-      alt={alt}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
+      data-dealer={dealer}
+      {...itemProps(moving)}
       style={css({
         ...placeVars({ d, m }),
         "--turn": turn && `${turn[0]}deg`,
         "--mturn": turn && `${turn[1]}deg`,
       })}
-    />
+    >
+      <img
+        className="meren-layer"
+        src={`/assets/meren-app/${name}`}
+        width={size[0]}
+        height={size[1]}
+        alt={alt}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        {...layerProps(moving)}
+      />
+    </span>
   );
 }
 
@@ -105,6 +139,7 @@ type TextProps = Place & {
   children: string;
 };
 
+// Headings come in by themselves, plain text stays still to be read.
 // Line breaks in the text are the ones from the layout; on a phone plain text wraps by itself.
 export function Text({ as: Tag = "p", look = "body", size, light, center, d, m, children }: TextProps) {
   const className = [
@@ -117,7 +152,13 @@ export function Text({ as: Tag = "p", look = "body", size, light, center, d, m, 
     .join(" ");
   return (
     <Tag className={className} style={css({ ...placeVars({ d, m }), "--fs": size[0], "--mfs": size[1] })}>
-      {children}
+      {look === "display" || look === "title" ? (
+        <span className="meren-layer" data-enter="text">
+          {children}
+        </span>
+      ) : (
+        children
+      )}
     </Tag>
   );
 }
@@ -131,16 +172,35 @@ export function Shape({ d, m, name, children }: Place & { name: string; children
   );
 }
 
-type PillProps = Place & { tone?: "ink" | "yellow" | "white"; turn?: number; children: string };
+type PillProps = Place & Moving & { tone?: "ink" | "yellow" | "white"; turn?: number; children: string };
 
 // With turn the place is the center of the pill, otherwise its corner.
-export function Pill({ d, m, tone = "ink", turn, children }: PillProps) {
+export function Pill({ d, m, tone = "ink", turn, children, ...moving }: PillProps) {
   return (
     <span
-      className={`meren-item meren-pill meren-pill--${tone}${turn === undefined ? "" : " meren-pill--loose"}`}
+      className={turn === undefined ? "meren-item" : "meren-item meren-item--loose"}
+      {...itemProps(moving)}
       style={css({ ...placeVars({ d, m }), "--turn": turn && `${turn}deg` })}
     >
-      {children}
+      <span className={`meren-layer meren-pill meren-pill--${tone}`} {...layerProps(moving)}>
+        {children}
+      </span>
     </span>
+  );
+}
+
+const TICKER = ["avatar-grey.webp", "avatar-white.webp", "avatar-pink.webp", "avatar-wave.webp"];
+
+// The endless band: two equal runs, the track moves by exactly one of them.
+export function Ticker() {
+  return (
+    <div className="meren-ticker" aria-hidden="true">
+      {[...TICKER, ...TICKER].map((avatar, index) => (
+        <span className="meren-ticker-item" key={index}>
+          <img src={`/assets/meren-app/${avatar}`} width={152} height={152} alt="" decoding="async" />
+          <img src="/assets/meren-app/wordmark-yellow.svg" width={253} height={26} alt="" decoding="async" />
+        </span>
+      ))}
+    </div>
   );
 }

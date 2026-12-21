@@ -39,6 +39,17 @@
   width: calc(var(--w) * var(--u));
 }
 
+.meren-item--loose {
+  translate: -50% -50%;
+}
+
+.meren-layer {
+  display: block;
+  height: auto;
+  max-width: none;
+  width: 100%;
+}
+
 .meren-item--front {
   z-index: 1;
 }
@@ -148,8 +159,130 @@
   color: var(--color-meren-ink);
 }
 
-.meren-pill--loose {
-  translate: -50% -50%;
+/* The band shows four pairs and a repeat of them; -50% lands on the repeat, so the loop has no seam. */
+.meren-ticker {
+  align-items: center;
+  animation: meren-ticker var(--motion-loop-ticker) linear infinite;
+  display: flex;
+  height: 100%;
+  margin-left: calc(-64 * var(--u));
+  width: max-content;
+}
+
+.meren-ticker-item {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: calc(20 * var(--u));
+  padding-right: calc(36 * var(--u));
+}
+
+.meren-ticker-item img {
+  height: auto;
+  max-width: none;
+  width: calc(76 * var(--u));
+}
+
+.meren-ticker-item img + img {
+  width: calc(253 * var(--u));
+}
+
+@keyframes meren-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .meren-panel:hover > * > .meren-ticker {
+    animation-play-state: paused;
+  }
+}
+
+/* Motion. The item holds the place and carries the endless motion, the layer inside comes in:
+   on the first screen here, further down in MerenMotion.tsx. */
+@media (prefers-reduced-motion: no-preference) {
+  .meren-layer[data-intro] {
+    animation: meren-intro-rise var(--motion-turn) var(--motion-ease) backwards;
+    animation-delay: calc(var(--step) * var(--motion-stagger));
+  }
+
+  .meren-layer[data-intro="left"] {
+    animation-name: meren-intro-left;
+  }
+
+  .meren-layer[data-intro="pop"] {
+    animation-duration: var(--motion-reveal);
+    animation-name: meren-intro-pop;
+  }
+
+  .meren-item[data-loop="glint"] {
+    animation: meren-glint var(--motion-loop-link) ease-in-out infinite alternate;
+  }
+
+  .meren-item[data-loop="sway"] {
+    animation: meren-sway var(--motion-loop-sway) ease-in-out infinite alternate;
+    transform-origin: 50% 90%;
+  }
+
+  .meren-item[data-loop="float"] {
+    animation: meren-float var(--motion-loop-link) ease-in-out infinite alternate;
+  }
+
+  .meren-item[data-loop="float"]:nth-of-type(even) {
+    animation-duration: var(--motion-loop-float);
+  }
+}
+
+@keyframes meren-intro-rise {
+  from {
+    transform: translateY(28%) rotate(6deg);
+  }
+}
+
+@keyframes meren-intro-left {
+  from {
+    opacity: 0;
+    transform: translateX(-60%) rotate(-14deg);
+  }
+}
+
+@keyframes meren-intro-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes meren-glint {
+  from {
+    scale: 0.88;
+  }
+
+  to {
+    scale: 1.1;
+  }
+}
+
+@keyframes meren-sway {
+  from {
+    rotate: -2.5deg;
+  }
+
+  to {
+    rotate: 2.5deg;
+  }
+}
+
+@keyframes meren-float {
+  to {
+    translate: -50% calc(-50% - 10 * var(--u));
+  }
 }
 
 .meren-edge {
@@ -239,5 +372,22 @@
 
   .meren-ground {
     height: 1px;
+  }
+
+  .meren-ticker {
+    margin-left: calc(-36 * var(--u));
+  }
+
+  .meren-ticker-item {
+    gap: calc(10 * var(--u));
+    padding-right: calc(20 * var(--u));
+  }
+
+  .meren-ticker-item img {
+    width: calc(44 * var(--u));
+  }
+
+  .meren-ticker-item img + img {
+    width: calc(142 * var(--u));
   }
 }

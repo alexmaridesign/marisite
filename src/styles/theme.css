@@ -163,10 +163,15 @@
   --motion-sheet-bounce: 0.18;
   --motion-orbit-spring: 560ms;
   --motion-orbit-bounce: 0.2;
+  --motion-enter-spring: 800ms;
+  --motion-enter-bounce: 0.22;
+  --motion-drop-spring: 760ms;
+  --motion-drop-bounce: 0.42;
   --motion-stack-in: 800ms;
   --motion-step: 850ms;
   --motion-nudge: 1.45s;
   --motion-pulse: 1.8s;
+  --motion-loop-ticker: 28s;
   --motion-loop-link: 4.3s;
   --motion-loop-float: 5.7s;
   --motion-loop-sway: 6.4s;
