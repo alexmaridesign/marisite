@@ -24,7 +24,11 @@ export function CaseGrid({ category }: { category: CaseCategory | "all" }) {
       {items.map((item) => {
         const title = item.copy.replace(/\.$/, "");
         return (
-          <a className="case-card" key={item.slug} href={`/?from=${from}#case/${encodeURIComponent(item.slug)}`}>
+          <a
+            className="case-card"
+            key={item.slug}
+            href={item.page ?? `/?from=${from}#case/${encodeURIComponent(item.slug)}`}
+          >
             <span className="case-card-media">
               <img src={item.caseImage || item.companyImage} alt="" loading="lazy" decoding="async" />
             </span>

@@ -1082,26 +1082,3 @@ body.case-dialog-is-open {
   object-fit: contain;
   width: 100%;
 }
-
-/* Phone screens of an app case: whole screen, several in a row. */
-.case-reader-gallery:has(img[data-case-dialog-crop="screen"]) {
-  gap: 16px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.case-reader-image-button:has(img[data-case-dialog-crop="screen"]) {
-  min-height: 0;
-  padding: 12px;
-}
-
-.case-reader-image-button img[data-case-dialog-crop="screen"] {
-  max-height: none;
-  width: 100%;
-}
-
-@media (max-width: 760px) {
-  .case-reader-gallery:has(img[data-case-dialog-crop="screen"]) {
-    gap: 12px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}

@@ -1,0 +1,247 @@
+/* Case page of the Meren Coffee app (/meren-coffee-app): the Figma artboard, scaled to the width.
+   --u is one layout pixel: 1440 across on a wide screen, 375 on a phone. */
+.meren-site {
+  background: var(--color-meren-paper);
+  padding-inline: 0;
+}
+
+.meren-site .subpage-header {
+  padding-inline: clamp(20px, 3.4vw, 50px);
+}
+
+.meren-case {
+  container-type: inline-size;
+  margin-inline: auto;
+  max-width: 1440px;
+  overflow-x: clip;
+}
+
+.meren-board {
+  --u: calc(100cqw / 1440);
+  --ox: 0;
+  color: var(--color-meren-ink);
+  font-family: var(--font-sans);
+}
+
+.meren-block {
+  height: calc(var(--h) * var(--u));
+  position: relative;
+}
+
+.meren-item {
+  height: auto;
+  left: calc((var(--x) - var(--ox)) * var(--u));
+  margin: 0;
+  max-width: none;
+  position: absolute;
+  rotate: var(--turn, 0deg);
+  top: calc((var(--y) - var(--oy)) * var(--u));
+  width: calc(var(--w) * var(--u));
+}
+
+.meren-item--front {
+  z-index: 1;
+}
+
+.meren-heading,
+.meren-panel-origin {
+  display: contents;
+}
+
+.meren-panel {
+  border-radius: calc(var(--r) * var(--u));
+  height: calc(var(--h) * var(--u));
+  overflow: hidden;
+}
+
+.meren-panel--blue {
+  --orbit: var(--color-meren-orbit-blue);
+  background: var(--color-meren-blue);
+}
+
+.meren-panel--pink {
+  --orbit: var(--color-white-70);
+  background: var(--color-meren-pink);
+}
+
+.meren-panel--lilac {
+  --orbit: var(--color-meren-orbit-lilac);
+  background: var(--color-meren-lilac);
+}
+
+.meren-panel--yellow {
+  --orbit: var(--color-meren-orbit-yellow);
+  background: var(--color-meren-yellow);
+}
+
+.meren-panel--sand {
+  background: var(--color-meren-sand);
+}
+
+.meren-panel--ink {
+  background: var(--color-meren-ink);
+}
+
+.meren-panel--grey {
+  background: var(--color-meren-grey);
+}
+
+.meren-panel--paper {
+  background: var(--color-meren-sheet);
+}
+
+.meren-orbit {
+  border: max(1px, 2 * var(--u)) solid var(--orbit);
+  border-radius: 50%;
+  height: calc(var(--h) * var(--u));
+}
+
+.meren-text {
+  font-size: calc(var(--fs) * var(--u));
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  white-space: pre;
+}
+
+.meren-text--display {
+  font-family: var(--font-nauryz), var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 0.93;
+}
+
+.meren-text--title {
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.87;
+}
+
+.meren-text--label {
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.meren-text--light {
+  color: var(--color-meren-paper);
+}
+
+.meren-text--center {
+  text-align: center;
+}
+
+.meren-pill {
+  background: var(--color-meren-ink);
+  border-radius: 999px;
+  color: var(--color-white);
+  font-size: calc(23 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  padding: calc(9 * var(--u)) calc(18 * var(--u));
+  white-space: nowrap;
+  width: auto;
+}
+
+.meren-pill--yellow {
+  background: var(--color-meren-yellow);
+  color: var(--color-meren-ink);
+}
+
+.meren-pill--white {
+  background: var(--color-white);
+  color: var(--color-meren-ink);
+}
+
+.meren-pill--loose {
+  translate: -50% -50%;
+}
+
+.meren-edge {
+  background: var(--color-white);
+  box-shadow: 0 calc(4 * var(--u)) calc(6 * var(--u)) var(--color-line);
+  height: calc(var(--h) * var(--u));
+}
+
+.meren-ground {
+  background: var(--color-meren-ground);
+  height: 1px;
+}
+
+.meren-swatches {
+  display: flex;
+  height: calc(var(--h) * var(--u));
+  justify-content: space-between;
+}
+
+.meren-swatches i {
+  aspect-ratio: 1;
+  background: var(--color-meren-yellow);
+  border-radius: 50%;
+  height: 100%;
+}
+
+.meren-swatches i:nth-child(2) {
+  background: var(--color-black);
+}
+
+.meren-swatches i:nth-child(3) {
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.meren-swatches i:nth-child(4) {
+  background: var(--color-meren-blush);
+}
+
+@media (max-width: 760px) {
+  .meren-board {
+    --mox: 0;
+    --moy: 0;
+    --u: calc(100cqw / 375);
+  }
+
+  .meren-block,
+  .meren-panel,
+  .meren-orbit,
+  .meren-edge,
+  .meren-swatches {
+    height: calc(var(--mh) * var(--u));
+  }
+
+  .meren-item {
+    left: calc((var(--mx) - var(--mox)) * var(--u));
+    rotate: var(--mturn, var(--turn, 0deg));
+    top: calc((var(--my) - var(--moy)) * var(--u));
+    width: calc(var(--mw) * var(--u));
+  }
+
+  .meren-panel {
+    border-radius: calc(min(var(--r), 28) * var(--u));
+  }
+
+  .meren-orbit {
+    border-width: 1px;
+  }
+
+  .meren-text {
+    font-size: calc(var(--mfs) * var(--u));
+  }
+
+  .meren-text--body {
+    white-space: normal;
+  }
+
+  .meren-text--display {
+    white-space: pre-line;
+  }
+
+  .meren-pill {
+    font-size: calc(14 * var(--u));
+    padding: calc(7 * var(--u)) calc(12 * var(--u));
+    width: auto;
+  }
+
+  .meren-ground {
+    height: 1px;
+  }
+}

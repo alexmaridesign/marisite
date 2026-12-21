@@ -110,10 +110,25 @@ test("merch card for pinhead-tee links to the exact address", async ({ page }) =
   await expect(page.locator('a.case-card[href="/?from=merch#case/pinhead-tee"]')).toHaveCount(1);
 });
 
-test("apps card opens the Meren Coffee app case and returns to /apps", async ({ page }) => {
+test("apps card opens the Meren Coffee case page, and the way back leads to /apps", async ({ page }) => {
   await page.goto("/apps");
-  await page.locator('a.case-card[href="/?from=apps#case/meren-coffee-app"]').click();
-  await expect(page.locator("[data-case-reader-heading]")).toHaveText("МеренКофе: приложение");
-  await page.locator("[data-case-dialog-close]").click();
+  await page.locator("a.case-card", { hasText: "МеренКофе" }).click();
+  await page.waitForURL("**/meren-coffee-app");
+  await expect(page.getByRole("heading", { level: 1, name: "Meren Coffee" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Первый вход" })).toBeVisible();
+  await page.getByRole("link", { name: "Приложения" }).click();
   await page.waitForURL("**/apps");
+});
+
+test("the case address with a page of its own leads to that page", async ({ page }) => {
+  await page.goto("/#case/meren-coffee-app");
+  await page.waitForURL("**/meren-coffee-app");
+  await expect(page.getByRole("heading", { level: 1, name: "Meren Coffee" })).toBeVisible();
+});
+
+test("stepping to a case with a page of its own opens that page", async ({ page }) => {
+  await page.goto("/#case/sofacinic");
+  await expect(dialog(page)).toBeVisible();
+  await dialog(page).locator(".case-dialog-nav-button--next").click();
+  await page.waitForURL("**/meren-coffee-app");
 });

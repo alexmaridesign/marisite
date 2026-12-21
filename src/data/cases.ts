@@ -5,8 +5,7 @@ import { typograph } from "@/lib/typograph";
 // every case is also shown on «Все кейсы» (/cases).
 export type CaseCategory = "identity" | "merch" | "illustrations" | "apps" | "social";
 
-// crop "screen": a tall phone screen. Galleries of screens go three in a row, two on a phone.
-export type CaseMedia = { src: string; alt: string; caption?: string; crop?: "placeholder" | "screen" };
+export type CaseMedia = { src: string; alt: string; caption?: string; crop?: "placeholder" };
 
 // Approved case content goes in story without changing the reader layout.
 // Empty sections show their placeholder text, as before.
@@ -32,6 +31,8 @@ export type CaseItem = {
   short: string;
   copy: string;
   story?: CaseStory;
+  /** A case with a page of its own: every way into it leads there instead of the case reader. */
+  page?: string;
 };
 
 const rawCases: CaseItem[] = [
@@ -96,7 +97,9 @@ const rawCases: CaseItem[] = [
     categories: ["apps"],
     count: "1 приложение",
     companyImage: "/assets/company-meren-coffee.webp",
+    caseImage: "/assets/meren-app/cover.webp",
     companyArtwork: true,
+    page: "/meren-coffee-app",
     title: "МеренКофе: приложение",
     short: "МеренКофе",
     copy: "Дизайн приложения МеренКофе.",
