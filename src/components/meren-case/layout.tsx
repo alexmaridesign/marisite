@@ -27,7 +27,7 @@ export function Block({ y, h, mh, children }: { y: number; h: number; mh: number
   );
 }
 
-export type Tone = "blue" | "pink" | "sand" | "lilac" | "ink" | "yellow" | "grey" | "paper";
+export type Tone = "blue" | "pink" | "lilac" | "ink" | "yellow" | "grey" | "paper";
 
 // A rounded colored panel; what is inside is cut by its corners.
 export function Panel({ d, m, tone, radius, children }: Place & { tone: Tone; radius: number; children?: ReactNode }) {

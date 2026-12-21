@@ -74,10 +74,6 @@
   background: var(--color-meren-yellow);
 }
 
-.meren-panel--sand {
-  background: var(--color-meren-sand);
-}
-
 .meren-panel--ink {
   background: var(--color-meren-ink);
 }

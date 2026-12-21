@@ -102,7 +102,7 @@ export function MerenCase() {
           </Panel>
         </Block>
 
-        <Block y={1250} h={892} mh={1036}>
+        <Block y={1250} h={892} mh={543}>
           <Panel d={[16, 1250, 594, 878]} m={[8, 0, 359, 531]} tone="pink" radius={46}>
             <Orbits
               center={[316, 1880]}
@@ -136,30 +136,6 @@ export function MerenCase() {
           <Text as="h2" look="display" size={[80, 46]} d={[48, 1367]} m={[22, 62]}>
             {"На экране\nтелефона"}
           </Text>
-          <Panel d={[624, 1250, 800, 878]} m={[8, 539, 359, 485]} tone="sand" radius={46} />
-          <Text as="h2" look="display" size={[61, 40]} d={[659, 1284]} m={[24, 558]}>
-            Установка
-          </Text>
-          <Pill d={[796, 1395]} m={[78, 620]}>
-            iOS
-          </Pill>
-          <Pill d={[1155, 1395]} m={[244, 620]}>
-            Android
-          </Pill>
-          <Art
-            name="phone-install-ios.webp"
-            size={[674, 1357]}
-            alt="Инструкция: как установить приложение на iPhone"
-            d={[667.4, 1444.2, 337]}
-            m={[15, 660, 170]}
-          />
-          <Art
-            name="phone-install-android.webp"
-            size={[674, 1357]}
-            alt="Инструкция: как установить приложение на Android"
-            d={[1049.4, 1444.2, 337]}
-            m={[190, 660, 170]}
-          />
         </Block>
 
         <Block y={2142} h={1008} mh={948}>
