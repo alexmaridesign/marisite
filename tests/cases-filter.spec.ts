@@ -71,12 +71,12 @@ test("a case opened from a filter closes back to the same filter", async ({ page
   await expect(cards(page)).toHaveCount(4);
 });
 
-test("the Matter and Me card opens the notebook, and the way back leads to /illustrations", async ({ page }) => {
+test("the Mater And Me card opens the notebook, and the way back leads to /illustrations", async ({ page }) => {
   await page.goto("/cases?type=illustrations");
   await expect(cards(page)).toHaveCount(2);
-  await cards(page).filter({ hasText: "Matter and Me" }).click();
-  await page.waitForURL("**/matter-and-me");
-  await expect(page.getByRole("heading", { level: 1, name: "Matter and Me" })).toBeVisible();
+  await cards(page).filter({ hasText: "Mater And Me" }).click();
+  await page.waitForURL("**/mater-and-me");
+  await expect(page.getByRole("heading", { level: 1, name: "Mater And Me" })).toBeVisible();
   await page.locator("[data-book-next]").click();
   await expect(page.locator("[data-book-counter]")).toHaveText("1 / 11", { timeout: 5000 });
   await page.getByRole("link", { name: "Иллюстрации" }).click();
@@ -84,8 +84,8 @@ test("the Matter and Me card opens the notebook, and the way back leads to /illu
   await expect(cards(page)).toHaveCount(2);
 });
 
-test("the old address of the Matter and Me case leads to the notebook", async ({ page }) => {
-  await page.goto("/#case/matter-and-me");
-  await page.waitForURL("**/matter-and-me");
+test("the old address of the Mater And Me case leads to the notebook", async ({ page }) => {
+  await page.goto("/#case/mater-and-me");
+  await page.waitForURL("**/mater-and-me");
   await expect(page.locator("[data-book-counter]")).toBeVisible();
 });

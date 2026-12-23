@@ -203,8 +203,8 @@ const rawCases: CaseItem[] = [
     copy: "Стаканы и\u00a0упаковка для нео бистро «Край».",
   },
   {
-    slug: "matter-and-me",
-    company: "Matter and Me",
+    slug: "mater-and-me",
+    company: "Mater And Me",
     label: "блокнот",
     type: "иллюстрация",
     categories: ["illustrations"],
@@ -212,10 +212,10 @@ const rawCases: CaseItem[] = [
     companyImage: "/assets/company-matter-and-me.webp",
     caseImage: "/assets/case-matter-and-me.webp",
     companyArtwork: true,
-    page: "/matter-and-me",
-    title: "Matter and Me",
-    short: "Matter and Me",
-    copy: "Блокнот Matter and Me с\u00a0иллюстрациями.",
+    page: "/mater-and-me",
+    title: "Mater And Me",
+    short: "Mater And Me",
+    copy: "Блокнот Mater And Me с\u00a0иллюстрациями.",
   },
 ];
 
