@@ -251,3 +251,6 @@ export const cases: CaseItem[] = rawCases.map((item) => ({
   short: typograph(item.short),
   copy: typograph(item.copy),
 }));
+
+export const casesIn = (category: CaseCategory | "all") =>
+  category === "all" ? cases : cases.filter((item) => item.categories.includes(category));

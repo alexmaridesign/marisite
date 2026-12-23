@@ -5,8 +5,6 @@
   --color-ink: #171614;
   --color-line: rgba(23, 22, 20, 0.13);
   --color-glass: rgba(255, 255, 255, 0.58);
-  /* Lighter glass for menus that float over the page: more of it shows through. */
-  --color-glass-popover: rgba(248, 249, 255, 0.42);
   --color-violet: #8794eb;
   --color-accent: #828ac4;
   --color-accent-text: #626daa;
@@ -161,6 +159,8 @@
   /* Springs: how long they look and how much they overshoot (0 is none). Scripts read them. */
   --motion-sheet-spring: 450ms;
   --motion-sheet-bounce: 0.18;
+  --motion-filter-spring: 420ms;
+  --motion-filter-bounce: 0.12;
   --motion-orbit-spring: 560ms;
   --motion-orbit-bounce: 0.2;
   --motion-enter-spring: 800ms;

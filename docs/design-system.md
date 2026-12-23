@@ -29,7 +29,6 @@
 | `--color-hairline` | `#dfe1ef` | Тонкие линии |
 | `--color-line` | `rgba(23, 22, 20, 0.13)` | Линии на странице |
 | `--color-glass` | `rgba(255, 255, 255, 0.58)` | Стекло: панели, меню |
-| `--color-glass-popover` | `rgba(248, 249, 255, 0.42)` | Стекло плавающих меню |
 | `--color-field-border` | `rgba(130, 138, 196, 0.34)` | Рамка полей брифа |
 | `--color-violet` | `#8794eb` | Яркий акцент |
 | `--color-accent` | `#828ac4` | Основной акцент |
@@ -164,6 +163,7 @@
 | `--motion-exit-ease` | `cubic-bezier(0.4, 0, 1, 1)` | Уход элементов |
 | `--motion-sheet-ease` | `cubic-bezier(0.32, 0.72, 0, 1)` | Шторки, раскрытие услуги, плашка. Скрипт читает токен |
 | `--motion-sheet-spring`, `--motion-sheet-bounce` | 450 мс, 0.18 | Пружина плашки «Сайт в разработке» после перетаскивания: возврат с отскоком, а при закрытии тот же срок без отскока. Скрипт читает токены |
+| `--motion-filter-spring`, `--motion-filter-bounce` | 420 мс, 0.12 | Пружина карточек на «Кейсах»: после выбора фильтра оставшиеся переезжают на новые места. Скрипт читает токены |
 | `--motion-orbit-spring`, `--motion-orbit-bounce` | 560 мс, 0.2 | Пружина орбиты: доводка до кейса после свайпа, броска колесом, клика и стрелок. Скрипт читает токены |
 | `--motion-page-ease` | `cubic-bezier(0.45, 0.05, 0.2, 1)` | Страницы скетчбука |
 
@@ -203,7 +203,7 @@
 | `theme.css` | Токены | Все |
 | `base.css` | Сброс, шрифты, заголовки, абзацы, фон страницы | Все |
 | `case-dialog.css` | Окно кейса | `case-dialog` |
-| `home-hero.css` | Первый экран, карусель-орбита, центральная карточка, линза | `home/Hero`, `Carousel`, `CasesMenu`, `LiquidFilter` |
+| `home-hero.css` | Первый экран, карусель-орбита, центральная карточка, линза | `home/Hero`, `Carousel`, `LiquidFilter` |
 | `home-pricing.css` | Услуги и цены | `home/Pricing` |
 | `home-process.css` | Процесс: стопка карточек и брелоки | `home/ProcessSection`, `ProcessSteps` |
 | `home-contact.css` | Контакты | `home/Contact` |
@@ -212,7 +212,7 @@
 | `utilities.css` | `prefers-reduced-motion`, область нажатия 44 px | Все |
 | `dev-notice.css` | Плашка и полоска «Сайт в разработке» | `dev-notice` |
 | `brief.css` | Окно брифа | `brief` |
-| `subpage.css` | Шапка подстраниц, сетка кейсов, переключатель разделов | `subpage-header`, `case-grid`, `case-nav` |
+| `subpage.css` | Шапка подстраниц, сетка кейсов, переключатель разделов | `subpage-header`, `case-browser`, `case-grid`, `case-nav` |
 | `sketchbook.css` | Скетчбук | `sketchbook` |
 | `privacy.css` | Политика | страница `/privacy`, подключается в `src/app/privacy/page.tsx` |
 
@@ -230,7 +230,7 @@ CSS-переходы и анимации (токены `--motion-*`):
 
 Motion (`motion/react`, `motion`, `motion/mini`):
 
-- `CasesMenu.tsx`: меню «Кейсы», `--motion-ui` на открытие и `--motion-fast` на закрытие;
+- `CaseBrowser.tsx`: фильтры «Кейсов». Оставшиеся карточки переезжают на пружине `--motion-filter-*`, лишние гаснут, новые проявляются за `--motion-ui`. При «уменьшить движение» карточки не ездят, остаётся проявление;
 - `PageBehavior.tsx`: появление блоков, `--motion-reveal`. Класс `motion-ready`, который прячет блоки до появления, ставит инлайн-скрипт в `src/app/page.tsx` до первой отрисовки, иначе первый экран мигает;
 - `src/lib/ui-motion.ts` (`playUiMotion`): короткие анимации от явной начальной позы к конечной. Новая анимация на элементе отменяет прежнюю по тем же свойствам, поэтому их можно прервать; анимации других свойств идут дальше. По окончании и при отмене inline-свойства возвращаются к тому, что было до анимации, как у Web Animations без `fill`. `keepEnd` держит конечную позу до `cancel()`;
 - через `playUiMotion`: смена кейса, просмотр картинки и закрытие окна кейса (`CaseDialog.tsx`, токены `--motion-case-*`, `--motion-fast`, `--motion-close-*`), смена услуги в карточке и складка услуги (`pricing-behavior.ts`, `--motion-swap-*`, `--motion-fold`, `--motion-sheet-ease`).
@@ -261,9 +261,10 @@ Reduced motion:
 
 | Папка `src/components/` | Что внутри |
 |---|---|
-| `home/` | Главная: первый экран, орбита, меню кейсов, услуги, процесс, контакты, линза (`liquid-glass-lens.ts`), расчёт орбиты (`orbit-math.ts`, `orbit-nodes.ts`, `orbital-picker.ts`), поведение цен (`pricing-behavior.ts`), лупа контактов, JSON-LD |
+| `home/` | Главная: первый экран, орбита, услуги, процесс, контакты, линза (`liquid-glass-lens.ts`), расчёт орбиты (`orbit-math.ts`, `orbit-nodes.ts`, `orbital-picker.ts`), поведение цен (`pricing-behavior.ts`), лупа контактов, JSON-LD |
 | `case-dialog/` | Окно кейса: чтение, соседние кейсы, переходы |
 | `case-nav/` | Переключатель разделов кейсов (`/cases`, `/identity`, `/merch`, `/illustrations`, `/apps`, `/social`) |
+| `case-browser/` | Страница «Кейсы» (`/cases`): все работы и фильтры на месте. Фильтр хранится в адресе (`?type=merch`), поэтому «Назад», перезагрузка и закрытие кейса возвращают к нему. Без скриптов и в новой вкладке фильтр открывает страницу раздела |
 | `case-grid/` | Сетка карточек кейсов на страницах разделов |
 | `brief/` | Окно брифа |
 | `dev-notice/` | Полоска и плашка «Сайт в разработке» |

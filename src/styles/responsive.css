@@ -104,10 +104,10 @@
   .screen-nav {
     min-height: 52px;
     padding: 0 8px;
+    width: min(400px, calc(100vw - 48px));
   }
 
-  .screen-nav a,
-  .screen-nav button {
+  .screen-nav a {
     font-size: 10.5px;
   }
 
@@ -116,25 +116,6 @@
     line-height: 1.2;
     max-width: 360px;
     white-space: normal;
-  }
-
-  .nav-menu {
-    width: min(400px, calc(100vw - 48px));
-  }
-
-  .cases-popover {
-    border-radius: 24px;
-    padding: 23px 27px;
-    top: calc(100% + 10px);
-    width: min(204px, calc(100vw - 36px));
-  }
-
-  .cases-popover ul {
-    gap: 18px;
-  }
-
-  .cases-popover li {
-    font-size: 13px;
   }
 
   .center-logo {
@@ -262,11 +243,9 @@
   .screen-nav {
     min-height: 48px;
     padding: 0 5px;
-    width: 100%;
   }
 
-  .screen-nav a,
-  .screen-nav button {
+  .screen-nav a {
     font-size: clamp(9px, 2.65vw, 10.5px);
   }
 
@@ -286,20 +265,6 @@
   .brand-subtitle {
     font-size: 10px;
     max-width: 300px;
-  }
-
-  .cases-popover {
-    border-radius: 21px;
-    padding: 20px 22px;
-    width: min(188px, calc(100vw - 36px));
-  }
-
-  .cases-popover ul {
-    gap: 16px;
-  }
-
-  .cases-popover li {
-    font-size: 12px;
   }
 
   .center-logo {
@@ -419,23 +384,15 @@
     white-space: nowrap;
   }
 
-  .nav-menu {
-    width: min(400px, calc(100vw - 48px));
-  }
-
   .screen-nav {
     min-height: 40px;
     padding: 0 6px;
+    width: min(400px, calc(100vw - 48px));
   }
 
-  .screen-nav a,
-  .screen-nav button {
+  .screen-nav a {
     font-size: 8.5px;
     min-height: 36px;
-  }
-
-  .cases-popover {
-    top: calc(100% + 8px);
   }
 
   .center-logo {

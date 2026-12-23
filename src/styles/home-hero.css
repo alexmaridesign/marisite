@@ -87,11 +87,10 @@
   min-height: 52px;
   padding: 0 10px;
   pointer-events: auto;
-  width: 100%;
+  width: min(460px, calc(100vw - 48px));
 }
 
-.screen-nav a,
-.screen-nav button {
+.screen-nav a {
   align-items: center;
   background: transparent;
   color: var(--color-accent-text);
@@ -108,69 +107,12 @@
 }
 
 .screen-nav a:hover,
-.screen-nav a:focus-visible,
-.screen-nav button:hover,
-.screen-nav button:focus-visible,
-.screen-nav button[aria-expanded="true"] {
+.screen-nav a:focus-visible {
   color: var(--color-accent-text);
 }
 
-.screen-nav a:focus-visible,
-.screen-nav button:focus-visible {
+.screen-nav a:focus-visible {
   outline: 2px solid rgba(130, 138, 196, 0.52);
-  outline-offset: 4px;
-}
-
-/* Opened and closed by Motion (CasesMenu.tsx). */
-.cases-popover {
-  background: var(--color-glass-popover);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
-  border: 1px solid var(--color-white-70);
-  border-radius: 25px;
-  box-shadow:
-    0 24px 52px rgba(67, 75, 130, 0.18),
-    inset 0 1px 0 var(--color-white-92);
-  color: var(--color-accent-text);
-  left: 0;
-  padding: 24px 28px;
-  pointer-events: auto;
-  position: absolute;
-  top: calc(100% + 12px);
-  width: min(204px, calc(100vw - 48px));
-  z-index: 36;
-}
-
-.cases-popover ul {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.cases-popover li {
-  font-size: clamp(13px, 1.25vw, 15px);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.cases-popover a {
-  border-radius: 8px;
-  display: block;
-  text-decoration: none;
-  transition: color var(--motion-ui) var(--motion-ease);
-}
-
-.cases-popover a:hover {
-  color: var(--color-accent-hover);
-}
-
-.cases-popover a:focus-visible {
-  outline: 2px solid var(--color-accent-text);
   outline-offset: 4px;
 }
 

@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { CasesMenu } from "./CasesMenu";
 import { Carousel } from "./Carousel";
 
 const delay = (value: string) => ({ "--reveal-delay": value }) as CSSProperties;
@@ -15,7 +14,12 @@ export function Hero() {
           <p className="brand-subtitle">бренд-дизайнер, иллюстратор</p>
         </div>
 
-        <CasesMenu />
+        <nav className="screen-nav" aria-label="Основная навигация">
+          <a href="/cases">Кейсы</a>
+          <a href="#pricing">Цены</a>
+          <a href="#process">Процесс работы</a>
+          <a href="#contact">Контакты</a>
+        </nav>
       </header>
 
       <div className="center-logo reveal" style={delay("100ms")} aria-hidden="true">

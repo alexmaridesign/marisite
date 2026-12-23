@@ -2,8 +2,13 @@
 // share one source of durations and curves.
 type Bezier = [number, number, number, number];
 
-const token = (name: string, element: Element = document.documentElement) =>
-  getComputedStyle(element).getPropertyValue(name).trim();
+// Empty while pages are rendered to HTML, so callers get their fallback there.
+const token = (name: string, element?: Element) =>
+  typeof document === "undefined"
+    ? ""
+    : getComputedStyle(element ?? document.documentElement)
+        .getPropertyValue(name)
+        .trim();
 
 /** A --motion-* duration in seconds (Motion's unit). Minifiers may write 620ms as .62s. */
 export function motionSeconds(name: string, fallbackMs: number, element?: Element): number {

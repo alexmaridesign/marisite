@@ -105,7 +105,7 @@
   background: var(--color-hairline);
 }
 
-.case-nav a[aria-current="page"] {
+.case-nav a[aria-current] {
   background: var(--color-accent-text);
   color: var(--color-white);
 }
@@ -121,8 +121,19 @@
    (logo, company, what they are) and one line about the work. No card box around it. */
 .case-grid {
   display: grid;
+  position: relative;
   gap: clamp(28px, 3vw, 40px) clamp(14px, 2vw, 24px);
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* On «Кейсы» a filter moves the cells; the grid stretches a cell, and the cell its card. */
+.case-grid-cell {
+  display: grid;
+  min-width: 0;
+}
+
+.case-browser-sketchbook {
+  margin-bottom: clamp(18px, 3vw, 36px);
 }
 
 .case-card {
