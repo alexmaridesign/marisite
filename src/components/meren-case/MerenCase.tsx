@@ -1,5 +1,5 @@
 import { MerenMotion } from "./MerenMotion";
-import { Art, Block, Orbits, Panel, Pill, Shape, Text, Ticker } from "./layout";
+import { Art, Block, Orbits, Panel, Pill, Shape, Spot, Text, Ticker } from "./layout";
 
 const MOODS = [
   { name: "Задумался", file: "mascot-thinking.svg", size: [201, 257], d: [94.5, 8369.4, 201], m: [43, 92, 118] },
@@ -599,6 +599,50 @@ export function MerenCase() {
         <Block y={9260} h={305} mh={118}>
           <Panel d={[16, 9260, 1408, 287]} m={[8, 0, 359, 110]} tone="yellow" radius={43} />
           <Art name="wordmark.svg" enter="rise" size={[1337, 135]} d={[55, 9331, 1328]} m={[28, 39, 319]} />
+        </Block>
+
+        <Block y={0} h={634} mh={600}>
+          <Panel d={[16, 0, 1408, 616]} m={[8, 0, 359, 590]} tone="blue" radius={46}>
+            <Orbits
+              center={[330, 400]}
+              phoneCenter={[188, 460]}
+              sizes={[
+                [560, 560],
+                [740, 740],
+                [920, 920],
+                [1100, 1100],
+                [1280, 1280],
+              ]}
+            />
+          </Panel>
+          <Art
+            name="mascot-wave.svg"
+            enter="left"
+            loop="sway"
+            size={[355, 368]}
+            d={[118, 128, 420]}
+            m={[72, 336, 232]}
+          />
+          <Art
+            name="spark.svg"
+            enter="pop"
+            step={5}
+            loop="glint"
+            size={[78, 81]}
+            d={[520, 96, 84]}
+            m={[292, 318, 40]}
+          />
+          <Text as="h2" look="display" size={[84, 38]} d={[640, 122]} m={[22, 32]}>
+            {"Обсудим ваше\nприложение?"}
+          </Text>
+          <Text size={[26, 17]} d={[645, 326]} m={[24, 126, 327]}>
+            {"Расскажите о\u00a0нём в\u00a0брифе. Это займёт пару минут,\nа\u00a0мне поможет понять задачу."}
+          </Text>
+          <Spot d={[644, 440, 360]} m={[22, 238, 331]}>
+            <button className="meren-cta" type="button" data-brief-open="" data-brief-service="Приложение">
+              Хочу так&nbsp;же
+            </button>
+          </Spot>
         </Block>
       </div>
     </article>

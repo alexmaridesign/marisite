@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { CaseCta } from "@/components/case-cta/CaseCta";
 import { motionMs } from "@/lib/motion-tokens";
 import { caseIndexBySlug, cases } from "@/data/cases";
 import type { CaseItem, CaseMedia } from "@/data/cases";
@@ -1040,6 +1041,8 @@ export function CaseDialog() {
                   <Gallery media={story.media.filter((media) => media.src)} onOpen={openViewer} />
                 </div>
               </section>
+
+              <CaseCta key={item!.slug} item={item!} />
 
               <nav className="case-dialog-navigation" aria-label="Другие кейсы">
                 <button

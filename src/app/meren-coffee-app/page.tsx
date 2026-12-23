@@ -1,3 +1,4 @@
+import { BriefDialog } from "@/components/brief/BriefDialog";
 import { MerenCase } from "@/components/meren-case/MerenCase";
 import { SiteFooter } from "@/components/site-footer/SiteFooter";
 import { SubpageHeader } from "@/components/subpage-header/SubpageHeader";
@@ -18,6 +19,7 @@ export default function Page() {
         <MerenCase />
       </main>
       <SiteFooter />
+      <BriefDialog />
     </div>
   );
 }

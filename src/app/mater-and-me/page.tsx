@@ -1,7 +1,10 @@
 import { preload } from "react-dom";
+import { BriefDialog } from "@/components/brief/BriefDialog";
+import { CaseCta } from "@/components/case-cta/CaseCta";
 import { Sketchbook } from "@/components/sketchbook/Sketchbook";
 import { SiteFooter } from "@/components/site-footer/SiteFooter";
 import { SubpageHeader } from "@/components/subpage-header/SubpageHeader";
+import { caseIndexBySlug, cases } from "@/data/cases";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -24,8 +27,10 @@ export default function Page() {
           </header>
           <Sketchbook />
         </section>
+        <CaseCta item={cases[caseIndexBySlug("mater-and-me")]!} />
       </main>
       <SiteFooter />
+      <BriefDialog />
     </div>
   );
 }
