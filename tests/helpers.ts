@@ -13,7 +13,7 @@ export const PAGES = [
     title: "Приложение Meren Coffee — Мари",
     canonical: ["https://alexmaridesign.ru/meren-coffee-app"],
   },
-  { path: "/matter-and-me", title: "Matter and Me — Мари", canonical: ["https://alexmaridesign.ru/matter-and-me"] },
+  { path: "/mater-and-me", title: "Mater And Me — Мари", canonical: ["https://alexmaridesign.ru/mater-and-me"] },
   { path: "/social", title: "Соцсети — Мари", canonical: ["https://alexmaridesign.ru/social"] },
   { path: "/privacy", title: "Политика конфиденциальности — Мари", canonical: ["https://alexmaridesign.ru/privacy"] },
 ] as const;

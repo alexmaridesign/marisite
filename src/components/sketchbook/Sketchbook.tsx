@@ -32,6 +32,7 @@ const SKETCHBOOK_STUFFING = [
   "/assets/sketchbook/sketch-10-pink-outfit.webp",
 ];
 
+// Shown at once on arrival; the other drawings load when the notebook is first opened.
 const PRELOAD_LEAVES = 3;
 const SIDE = -1; // Fore-edge view: before the cover.
 const STACK_SHEETS = 8;
@@ -118,7 +119,10 @@ const tornOutline = (
     const y = rightStart + (rightEnd - rightStart) * t;
     const inBite = bite && Math.abs(y - biteAt) < biteSize;
     const depth = inBite ? Math.cos(((y - biteAt) / biteSize) * (Math.PI / 2)) * (4 + rand() * 3) * biteDepth : 0;
-    points.push([100 - jitter() - rightWave(t) - depth, y]);
+    const x = 100 - jitter() - rightWave(t) - depth;
+    // At a whole corner the top or bottom edge already has the point: a second one would cross it in a loop.
+    if ((i === 0 && !top) || (i === steps && !bottom)) continue;
+    points.push([x, y]);
   }
   if (bottom) points.push(...cornerPoints([100, rightEnd], [bottomEnd, 100], dogEar === "bottom"));
   for (let i = 0; i <= steps; i += 1) {
@@ -193,7 +197,9 @@ const creaseLayers = (rand: Rand, creases: number, blotches = 0) => {
   return layers.join(", ");
 };
 
-const buildStack = (stack: HTMLElement, seed: number) => {
+// side: where the sheets lie; on the left everything is mirrored, the spine is on their right.
+const buildStack = (stack: HTMLElement, seed: number, side: "left" | "right") => {
+  const mirror = side === "left";
   const rand = seeded(seed);
   const sheets = Array.from({ length: STACK_SHEETS }, (_, index) => {
     const sheet = element("i", "book-sheet");
@@ -202,7 +208,7 @@ const buildStack = (stack: HTMLElement, seed: number) => {
       rough: 1 + rand() * 1.6,
       corner: cornerRoll < 0.25 ? "top" : cornerRoll < 0.5 ? "bottom" : null,
     });
-    sheet.style.setProperty("--sheet-clip", clipPath(outline.points));
+    sheet.style.setProperty("--sheet-clip", clipPath(outline.points, mirror));
     sheet.style.setProperty("--sheet-color", SKETCHBOOK_SHEETS[(index + seed) % SKETCHBOOK_SHEETS.length] ?? "");
     // Every other sheet is a drawing; a random patch of it shows where it sticks out.
     if (index % 2 === 0) {
@@ -214,9 +220,9 @@ const buildStack = (stack: HTMLElement, seed: number) => {
     // Drawings stick out further than plain paper, so a plain sheet never hides them.
     const reach = index % 2 === 0 ? 1 : 0.45;
     sheet.style.setProperty("--sheet-top", `${(-1.5 - (2 + rand() * 5) * reach).toFixed(2)}%`);
-    sheet.style.setProperty("--sheet-right", `${(-1 - (1.5 + rand() * 5) * reach).toFixed(2)}%`);
+    sheet.style.setProperty(`--sheet-${side}`, `${(-1 - (1.5 + rand() * 5) * reach).toFixed(2)}%`);
     sheet.style.setProperty("--sheet-bottom", `${(-1.2 - (1.5 + rand() * 4) * reach).toFixed(2)}%`);
-    sheet.style.setProperty("--sheet-tilt", `${((rand() - 0.5) * 2.6).toFixed(2)}deg`);
+    sheet.style.setProperty("--sheet-tilt", `${((rand() - 0.5) * (mirror ? -2.6 : 2.6)).toFixed(2)}deg`);
     return sheet;
   });
   stack.replaceChildren(...sheets);
@@ -327,11 +333,15 @@ export function Sketchbook() {
       }
     };
 
-    const loadNearbyImages = () => {
+    // The edges of buried pages stick out from under the open one, so a drawing that loads during
+    // a turn flashes there. Hence all of them load as soon as the notebook starts to open.
+    const loadImages = () => {
       leaves.forEach((leaf, index) => {
-        if (Math.abs(index - flipped) > PRELOAD_LEAVES) return;
+        if (flipped === SIDE && index > PRELOAD_LEAVES) return;
         leaf.querySelectorAll<HTMLImageElement>("img[data-src]").forEach((image) => {
           image.src = image.dataset.src ?? "";
+          const show = () => image.classList.add("is-ready");
+          image.decode().then(show, show);
           delete image.dataset.src;
         });
       });
@@ -346,14 +356,6 @@ export function Sketchbook() {
       leaf.style.zIndex = String(10 + 2 * (index < flipped ? index : leaves.length - index));
     };
 
-    // Loose sheets stick out only where pages lie. On the first spread only the cover is on the left,
-    // on the last one only the last page is on the right (on the back cover): nothing sticks out there.
-    // The sheets fade in and out with the turn (CSS transitions on .book-sheet).
-    const syncStacks = () => {
-      stackLeft.classList.toggle("is-hidden", flipped < 2);
-      stackRight.classList.toggle("is-hidden", flipped >= maxFlipped);
-    };
-
     const sync = (movedIndex = -1) => {
       const serial = ++liftSerial;
       leaves.forEach((leaf, index) => {
@@ -361,10 +363,14 @@ export function Sketchbook() {
         if (index === movedIndex) {
           // Keep the turning leaf above both stacks until it lands.
           leaf.style.zIndex = String(1000 + (serial % 1000));
+          // The loose sheets on the left turn over together with the first page, right under it.
+          const carriesSheets = index === 1;
+          if (carriesSheets) stackLeft.classList.add("is-lifted");
           const land = () => {
             if (leaf.dataset.lift !== String(serial)) return;
             delete leaf.dataset.lift;
             settle(leaf, index);
+            if (carriesSheets) stackLeft.classList.remove("is-lifted");
           };
           leaf.dataset.lift = String(serial);
           if (reduceMotion) land();
@@ -375,14 +381,14 @@ export function Sketchbook() {
         // Faces of buried leaves stay out of the tab order and the accessibility tree.
         leaf.inert = index !== flipped && index !== flipped - 1;
       });
+      stackLeft.classList.toggle("is-flipped", flipped > 1);
       book.classList.toggle("is-side", flipped === SIDE);
       book.classList.toggle("is-closed", flipped <= 0);
       book.classList.toggle("is-open", flipped > 0);
       prevButton.disabled = flipped === SIDE;
       nextButton.disabled = flipped === maxFlipped;
       counter.textContent = flipped === SIDE ? "Блокнот" : flipped === 0 ? "Обложка" : `${flipped} / ${maxFlipped}`;
-      syncStacks();
-      loadNearbyImages();
+      loadImages();
     };
 
     // Turning the notebook between its fore-edge and its cover.
@@ -452,8 +458,8 @@ export function Sketchbook() {
         return leaf;
       });
       leavesRoot.replaceChildren(...leaves);
-      buildStack(stackRight, 3);
-      buildStack(stackLeft, 5);
+      buildStack(stackRight, 3, "right");
+      buildStack(stackLeft, 5, "left");
       openSerial += 1;
       flipped = SIDE;
       maxFlipped = leaves.length - 1;

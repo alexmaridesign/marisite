@@ -20,7 +20,7 @@ test.describe("out/ is ready for GitHub Pages", () => {
     "illustrations.html",
     "apps.html",
     "meren-coffee-app.html",
-    "matter-and-me.html",
+    "mater-and-me.html",
     "social.html",
     "privacy.html",
     "sitemap.xml",

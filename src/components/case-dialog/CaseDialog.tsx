@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { motionMs } from "@/lib/motion-tokens";
-import { cases } from "@/data/cases";
+import { caseIndexBySlug, cases } from "@/data/cases";
 import type { CaseItem, CaseMedia } from "@/data/cases";
 import { caseBridge } from "@/lib/case-bridge";
 import { onReducedMotionChange, prefersReducedMotion } from "@/lib/reduced-motion";
@@ -301,7 +301,7 @@ export function CaseDialog() {
       } catch {
         return -1;
       }
-      return cases.findIndex((entry) => entry.slug === slug);
+      return caseIndexBySlug(slug);
     }
 
     function syncHash(requested: number) {

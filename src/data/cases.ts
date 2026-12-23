@@ -19,6 +19,8 @@ type CaseStory = {
 
 export type CaseItem = {
   slug: string;
+  /** The slug before a rename: links to it are already out there. */
+  formerSlug?: string;
   company: string;
   label: string;
   type: string;
@@ -203,8 +205,9 @@ const rawCases: CaseItem[] = [
     copy: "Стаканы и\u00a0упаковка для нео бистро «Край».",
   },
   {
-    slug: "matter-and-me",
-    company: "Matter and Me",
+    slug: "mater-and-me",
+    formerSlug: "matter-and-me",
+    company: "Mater And Me",
     label: "блокнот",
     type: "иллюстрация",
     categories: ["illustrations"],
@@ -212,10 +215,10 @@ const rawCases: CaseItem[] = [
     companyImage: "/assets/company-matter-and-me.webp",
     caseImage: "/assets/case-matter-and-me.webp",
     companyArtwork: true,
-    page: "/matter-and-me",
-    title: "Matter and Me",
-    short: "Matter and Me",
-    copy: "Блокнот Matter and Me с\u00a0иллюстрациями.",
+    page: "/mater-and-me",
+    title: "Mater And Me",
+    short: "Mater And Me",
+    copy: "Блокнот Mater And Me с\u00a0иллюстрациями.",
   },
 ];
 
@@ -252,6 +255,10 @@ export const cases: CaseItem[] = rawCases.map((item) => ({
   short: typograph(item.short),
   copy: typograph(item.copy),
 }));
+
+/** Index of a case by its slug, current or former; -1 when there is none. */
+export const caseIndexBySlug = (slug: string) =>
+  cases.findIndex((item) => item.slug === slug || item.formerSlug === slug);
 
 export const casesIn = (category: CaseCategory | "all") =>
   category === "all" ? cases : cases.filter((item) => item.categories.includes(category));

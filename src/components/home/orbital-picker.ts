@@ -54,6 +54,7 @@ type LaneRuntime = {
   frame: LensLaneFrame | null;
   position: PositionOptions;
   baseSize: number;
+  decorationSize: number;
 };
 
 type PickerOptions = {
@@ -114,6 +115,7 @@ export class OrbitalPicker {
       frame: null,
       position: {},
       baseSize: 0,
+      decorationSize: 0,
     }));
     this.lens = lens;
     this.onChange = onChange;
@@ -569,6 +571,7 @@ export class OrbitalPicker {
       const sizes = { laneWidth: rect.width, laneHeight: rect.height };
       runtime.frame = frame;
       runtime.baseSize = runtime.nodes[0]?.offsetHeight || 0;
+      runtime.decorationSize = runtime.decorations[0]?.node.offsetHeight || 0;
       runtime.position = frame
         ? {
             centerDrop:
@@ -593,7 +596,7 @@ export class OrbitalPicker {
     }
     this.runtimes.forEach((runtime) => this.updateRing(runtime));
 
-    this.runtimes.forEach(({ lane, nodes, lensNodes, decorations, frame, position, baseSize }) => {
+    this.runtimes.forEach(({ lane, nodes, lensNodes, decorations, frame, position, baseSize, decorationSize }) => {
       nodes.forEach((node, index) => {
         const orbitAngle = lane.mirror ? Math.PI - (this.angle + index * this.step) : this.angle + index * this.step;
         const isActive = index === nextVisualIndex;
@@ -611,6 +614,7 @@ export class OrbitalPicker {
         const decorationAngle = this.angle + offset;
         const orbitAngle = lane.mirror ? Math.PI - decorationAngle : decorationAngle;
         const state = setNodePosition(node, orbitAngle, lane.id, position);
+        this.lens.maskSourceNode(node, state, frame, decorationSize);
         this.lens.syncNode(lensNode, state, frame, false);
       });
     });
