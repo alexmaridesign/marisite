@@ -17,7 +17,7 @@
 
 ## Устройство
 
-- `src/app/` — страницы. Адреса: `/`, `/cases`, `/identity`, `/merch`, `/illustrations`, `/apps`, `/meren-coffee-app`, `/social`, `/privacy`; каждая собирается в `<имя>.html`.
+- `src/app/` — страницы. Адреса: `/`, `/cases`, `/identity`, `/merch`, `/illustrations`, `/apps`, `/meren-coffee-app`, `/matter-and-me`, `/social`, `/privacy`; каждая собирается в `<имя>.html`.
 - `src/components/` — компоненты по папкам. Главная — `home/`, окно кейса — `case-dialog/`, бриф — `brief/`, плашка «Сайт в разработке» — `dev-notice/`, скетчбук — `sketchbook/`.
 - `src/data/cases.ts` — все кейсы: карусель главной, окно кейса и страницы разделов читают один список.
 - `src/lib/` — типограф, метаданные, шрифты, помощники движения, связка карусели с окном кейса (`case-bridge.ts`).

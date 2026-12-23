@@ -13,7 +13,7 @@
 
 Также на сайте есть услуги и стоимость, процесс работы, инструменты дизайнера и контакты для обсуждения проекта.
 
-У каждого направления своя страница с кейсами — их открывает меню «Кейсы»: [все кейсы](https://alexmaridesign.ru/cases), [айдентика](https://alexmaridesign.ru/identity), [мерч](https://alexmaridesign.ru/merch), [иллюстрации](https://alexmaridesign.ru/illustrations) (там же листается скетчбук), [приложения](https://alexmaridesign.ru/apps) и [соцсети](https://alexmaridesign.ru/social).
+У каждого направления своя страница с кейсами — их показывают фильтры на странице «Кейсы»: [все кейсы](https://alexmaridesign.ru/cases), [айдентика](https://alexmaridesign.ru/identity), [мерч](https://alexmaridesign.ru/merch), [иллюстрации](https://alexmaridesign.ru/illustrations) (блокнот листается в кейсе [Matter and Me](https://alexmaridesign.ru/matter-and-me)), [приложения](https://alexmaridesign.ru/apps) и [соцсети](https://alexmaridesign.ru/social).
 
 ## Направления работы
 
