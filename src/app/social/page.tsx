@@ -12,14 +12,14 @@ export const metadata = pageMetadata({
 
 export default function Page() {
   return (
-    <div className="site subpage">
+    <div className="site subpage case-page">
       <SubpageHeader wide />
       <main>
-        <section className="panel case-panel" aria-labelledby="page-heading">
-          <CaseNav current="social" />
+        <section className="case-section" aria-labelledby="page-heading">
           <header className="page-heading">
             <h1 id="page-heading">Соцсети</h1>
           </header>
+          <CaseNav current="social" />
           <CaseGrid category="social" />
         </section>
       </main>

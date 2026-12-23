@@ -104,12 +104,14 @@
 
   --text-body: 15px;
   --text-caption: 13px;
+  --text-label: 14px;
   --heading-letter-spacing: 0.02em;
 
   --radius-panel: clamp(28px, 3.2vw, 44px);
   --radius-card: 28px;
   --radius-row: 16px;
   --radius-thumb: 12px;
+  --radius-cover: 6px;
 
   --row-marker-inset: 6px;
   --tap-target: 44px;

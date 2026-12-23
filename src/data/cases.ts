@@ -5,6 +5,15 @@ import { typograph } from "@/lib/typograph";
 // every case is also shown on «Все кейсы» (/cases).
 export type CaseCategory = "identity" | "merch" | "illustrations" | "apps" | "social";
 
+/** Section names: the filters and the last line of a card. */
+export const caseCategoryLabels: Record<CaseCategory, string> = {
+  identity: "Айдентика",
+  merch: "Мерч",
+  illustrations: "Иллюстрации",
+  apps: "Приложения",
+  social: "Соцсети",
+};
+
 export type CaseMedia = { src: string; alt: string; caption?: string; crop?: "placeholder" };
 
 // Approved case content goes in story without changing the reader layout.
@@ -32,6 +41,8 @@ export type CaseItem = {
   title: string;
   short: string;
   copy: string;
+  /** The project name on a card, when copy is too long for one. The case itself shows copy. */
+  cardTitle?: string;
   story?: CaseStory;
   /** A case with a page of its own: every way into it leads there instead of the case reader. */
   page?: string;
@@ -51,6 +62,7 @@ const rawCases: CaseItem[] = [
     title: "МеренКофе",
     short: "МеренКофе",
     copy: "Я\u00a0собираю знак, упаковку, визуалы и\u00a0правила кампании.",
+    cardTitle: "Айдентика и упаковка",
   },
   {
     slug: "mirai",
@@ -90,6 +102,7 @@ const rawCases: CaseItem[] = [
     title: "Sofacinic",
     short: "Sofacinic",
     copy: "Я\u00a0проектирую визуальный язык, лендинг и\u00a0digital-носители.",
+    cardTitle: "Визуальный язык и лендинг",
   },
   {
     slug: "meren-coffee-app",
@@ -105,6 +118,7 @@ const rawCases: CaseItem[] = [
     title: "МеренКофе: приложение",
     short: "МеренКофе",
     copy: "Дизайн приложения МеренКофе.",
+    cardTitle: "Дизайн приложения",
   },
   {
     slug: "pinhead-tee",
@@ -119,6 +133,7 @@ const rawCases: CaseItem[] = [
     title: "Pinhead",
     short: "Pinhead",
     copy: "Футболка с\u00a0принтом Forever Sexy Forever Busy.",
+    cardTitle: "Футболка Forever Sexy Forever Busy",
   },
   {
     slug: "pinhead-shoes",
@@ -161,6 +176,7 @@ const rawCases: CaseItem[] = [
     title: "МеренКофе",
     short: "МеренКофе",
     copy: "Иллюстрация для кофейного бренда МеренКофе.",
+    cardTitle: "Иллюстрация для бренда",
   },
   {
     slug: "drug-award",
@@ -203,6 +219,7 @@ const rawCases: CaseItem[] = [
     title: "Край",
     short: "Край",
     copy: "Стаканы и\u00a0упаковка для нео бистро «Край».",
+    cardTitle: "Стаканы и упаковка",
   },
   {
     slug: "mater-and-me",
@@ -219,6 +236,7 @@ const rawCases: CaseItem[] = [
     title: "Mater And Me",
     short: "Mater And Me",
     copy: "Блокнот Mater And Me с\u00a0иллюстрациями.",
+    cardTitle: "Блокнот с иллюстрациями",
   },
 ];
 
@@ -254,6 +272,7 @@ export const cases: CaseItem[] = rawCases.map((item) => ({
   title: typograph(item.title),
   short: typograph(item.short),
   copy: typograph(item.copy),
+  cardTitle: item.cardTitle && typograph(item.cardTitle),
 }));
 
 /** Index of a case by its slug, current or former; -1 when there is none. */

@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useSearchParams } from "next/navigation";
-import type { ReactNode } from "react";
 import { CaseCard } from "@/components/case-grid/CaseCard";
 import { CaseGridEmpty } from "@/components/case-grid/CaseGridEmpty";
 import { caseSectionId, CaseNav, type CaseSectionId } from "@/components/case-nav/CaseNav";
@@ -11,7 +10,7 @@ import { motionSeconds, motionSpring } from "@/lib/motion-tokens";
 
 // Every case with filters in place. The filter lives in the address (?type=merch), so Back, reload
 // and closing a case all return to it.
-export function CaseBrowser({ heading }: { heading: ReactNode }) {
+export function CaseBrowser() {
   const current = caseSectionId(useSearchParams().get("type"));
   const items = casesIn(current === "cases" ? "all" : current);
 
@@ -30,7 +29,6 @@ export function CaseBrowser({ heading }: { heading: ReactNode }) {
       }}
     >
       <CaseNav current={current} onSelect={select} />
-      {heading}
       <div className="case-grid">
         <AnimatePresence initial={false} mode="popLayout">
           {items.map((item) => (

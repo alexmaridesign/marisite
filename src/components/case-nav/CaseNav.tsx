@@ -1,12 +1,13 @@
 import type { MouseEvent } from "react";
+import { caseCategoryLabels } from "@/data/cases";
 
 const sections = [
   { id: "cases", href: "/cases", label: "Все" },
-  { id: "identity", href: "/identity", label: "Айдентика" },
-  { id: "merch", href: "/merch", label: "Мерч" },
-  { id: "illustrations", href: "/illustrations", label: "Иллюстрации" },
-  { id: "apps", href: "/apps", label: "Приложения" },
-  { id: "social", href: "/social", label: "Соцсети" },
+  { id: "identity", href: "/identity", label: caseCategoryLabels.identity },
+  { id: "merch", href: "/merch", label: caseCategoryLabels.merch },
+  { id: "illustrations", href: "/illustrations", label: caseCategoryLabels.illustrations },
+  { id: "apps", href: "/apps", label: caseCategoryLabels.apps },
+  { id: "social", href: "/social", label: caseCategoryLabels.social },
 ] as const;
 
 export type CaseSectionId = (typeof sections)[number]["id"];
@@ -29,10 +30,7 @@ export function CaseNav({ current, onSelect }: CaseNavProps) {
   };
 
   return (
-    <nav className="case-nav" aria-labelledby="case-nav-label">
-      <span className="case-nav-label" id="case-nav-label">
-        Фильтры
-      </span>
+    <nav className="case-nav" aria-label="Фильтры">
       {sections.map(({ id, href, label }) => (
         <a
           key={id}
