@@ -17,15 +17,6 @@ type CaseStory = {
   cover?: CaseMedia;
 };
 
-/** The invitation at the end of a case; its look is in case-cta.css under the slug of the case. */
-type CaseInvitation = {
-  title: string;
-  text: string;
-  /** The service the brief opens with. */
-  service: "Айдентика" | "Мерч" | "Упаковка" | "Полиграфия" | "Иллюстрации";
-  image: string;
-};
-
 export type CaseItem = {
   slug: string;
   /** The slug before a rename: links to it are already out there. */
@@ -42,8 +33,6 @@ export type CaseItem = {
   short: string;
   copy: string;
   story?: CaseStory;
-  /** Every case has one; the Meren Coffee app draws its own on its page. */
-  cta?: CaseInvitation;
   /** A case with a page of its own: every way into it leads there instead of the case reader. */
   page?: string;
 };
@@ -62,12 +51,6 @@ const rawCases: CaseItem[] = [
     title: "МеренКофе",
     short: "МеренКофе",
     copy: "Я\u00a0собираю знак, упаковку, визуалы и\u00a0правила кампании.",
-    cta: {
-      title: "Соберём бренд вашей кофейни?",
-      text: "От знака до стаканчика, который хочется сфотографировать.",
-      service: "Айдентика",
-      image: "/assets/case-meren-coffee.webp",
-    },
   },
   {
     slug: "mirai",
@@ -81,12 +64,6 @@ const rawCases: CaseItem[] = [
     title: "Mirai",
     short: "Mirai",
     copy: "Логотип Mirai.",
-    cta: {
-      title: "Зажжём ваш логотип?",
-      text: "Найду знак, который видно издалека, даже без неона.",
-      service: "Айдентика",
-      image: "/assets/company-mirai.webp",
-    },
   },
   {
     slug: "round",
@@ -100,12 +77,6 @@ const rawCases: CaseItem[] = [
     title: "Round",
     short: "Round",
     copy: "Логотип Round.",
-    cta: {
-      title: "Закруглим идею в логотип?",
-      text: "Расскажите о бренде, а форму я найду.",
-      service: "Айдентика",
-      image: "/assets/company-round.webp",
-    },
   },
   {
     slug: "sofacinic",
@@ -119,12 +90,6 @@ const rawCases: CaseItem[] = [
     title: "Sofacinic",
     short: "Sofacinic",
     copy: "Я\u00a0проектирую визуальный язык, лендинг и\u00a0digital-носители.",
-    cta: {
-      title: "Позаботимся о вашем бренде?",
-      text: "Продумаю визуальный язык, лендинг и всё, что вокруг них.",
-      service: "Айдентика",
-      image: "/assets/company-sofacinic.webp",
-    },
   },
   {
     slug: "meren-coffee-app",
@@ -154,12 +119,6 @@ const rawCases: CaseItem[] = [
     title: "Pinhead",
     short: "Pinhead",
     copy: "Футболка с\u00a0принтом Forever Sexy Forever Busy.",
-    cta: {
-      title: "Что напишем на вашей футболке?",
-      text: "Придумаю принт, с которым не страшно и в воду.",
-      service: "Мерч",
-      image: "/assets/case-pinhead.webp",
-    },
   },
   {
     slug: "pinhead-shoes",
@@ -174,12 +133,6 @@ const rawCases: CaseItem[] = [
     title: "Pinhead",
     short: "Pinhead",
     copy: "Обувь Pinhead.",
-    cta: {
-      title: "Обуем вашу команду?",
-      text: "Сделаю мерч, в котором захочется уйти в горы.",
-      service: "Мерч",
-      image: "/assets/case-pinhead-shoe.webp",
-    },
   },
   {
     slug: "drug-shirt",
@@ -194,12 +147,6 @@ const rawCases: CaseItem[] = [
     title: "Друг",
     short: "Друг",
     copy: "Футболка «Друг».",
-    cta: {
-      title: "Теперь ваша подача",
-      text: "Расскажите о клубе или команде, а форму я возьму на себя.",
-      service: "Мерч",
-      image: "/assets/case-drug-tennis-shirt.webp",
-    },
   },
   {
     slug: "meren-coffee-mascot",
@@ -214,12 +161,6 @@ const rawCases: CaseItem[] = [
     title: "МеренКофе",
     short: "МеренКофе",
     copy: "Иллюстрация для кофейного бренда МеренКофе.",
-    cta: {
-      title: "Придумаем вам маскота?",
-      text: "Нарисую героя, которого гости запомнят раньше названия.",
-      service: "Иллюстрации",
-      image: "/assets/case-meren-coffee-mascot.webp",
-    },
   },
   {
     slug: "drug-award",
@@ -234,12 +175,6 @@ const rawCases: CaseItem[] = [
     title: "Друг",
     short: "Друг",
     copy: "Печатные материалы «Друг».",
-    cta: {
-      title: "Наградим ваших победителей?",
-      text: "Оформлю сертификаты, афиши и всё, что\u00a0останется на память.",
-      service: "Полиграфия",
-      image: "/assets/company-drug-chair.webp",
-    },
   },
   {
     slug: "pinhead-posters",
@@ -254,12 +189,6 @@ const rawCases: CaseItem[] = [
     title: "Pinhead",
     short: "Pinhead",
     copy: "Постеры Pinhead.",
-    cta: {
-      title: "Здесь может быть ваш постер",
-      text: "Расскажите, что\u00a0на нём должно быть, и место занято.",
-      service: "Полиграфия",
-      image: "/assets/case-pinhead-posters.webp",
-    },
   },
   {
     slug: "krai",
@@ -274,12 +203,6 @@ const rawCases: CaseItem[] = [
     title: "Край",
     short: "Край",
     copy: "Стаканы и\u00a0упаковка для нео бистро «Край».",
-    cta: {
-      title: "Упакуем ваше бистро?",
-      text: "Стаканы, пакеты и наклейки, которые унесут с собой.",
-      service: "Упаковка",
-      image: "/assets/case-krai.webp",
-    },
   },
   {
     slug: "mater-and-me",
@@ -296,12 +219,6 @@ const rawCases: CaseItem[] = [
     title: "Mater And Me",
     short: "Mater And Me",
     copy: "Блокнот Mater And Me с\u00a0иллюстрациями.",
-    cta: {
-      title: "Нарисуем вашу историю?",
-      text: "Для блокнота, книги, открытки или\u00a0целого бренда.",
-      service: "Иллюстрации",
-      image: "/assets/case-matter-and-me.webp",
-    },
   },
 ];
 
@@ -330,7 +247,6 @@ const typographStory = (story: CaseStory): CaseStory => ({
 export const cases: CaseItem[] = rawCases.map((item) => ({
   ...item,
   story: item.story && typographStory(item.story),
-  cta: item.cta && { ...item.cta, title: typograph(item.cta.title), text: typograph(item.cta.text) },
   company: typograph(item.company),
   label: typograph(item.label),
   type: typograph(item.type),

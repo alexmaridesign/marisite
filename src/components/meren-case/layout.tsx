@@ -3,9 +3,9 @@ import type { CSSProperties, ReactNode } from "react";
 // The case is an artboard: every item keeps the coordinates of the Figma frame
 // «Meren Coffee · история проекта» (d, 1440 wide) and has its own place on a phone (m, 375 wide).
 // Desktop y counts from the top of the whole frame, phone y — from the top of the block.
-type Coords = readonly [x: number, y: number, width?: number, height?: number];
+type Spot = readonly [x: number, y: number, width?: number, height?: number];
 type Size = readonly [desktop: number, phone: number];
-type Place = { d: Coords; m: Coords };
+type Place = { d: Spot; m: Spot };
 
 // How an item moves. The item itself keeps its place from the layout; the motion runs on the layer
 // inside it, so at rest the page is the Figma frame. See MerenMotion.tsx and meren-case.css.
@@ -47,15 +47,6 @@ export function Block({ y, h, mh, children }: { y: number; h: number; mh: number
     <section className="meren-block" style={css({ "--oy": y, "--h": h, "--mh": mh })}>
       {children}
     </section>
-  );
-}
-
-// A place from the layout for anything that is not a picture or a text.
-export function Spot({ d, m, children }: Place & { children: ReactNode }) {
-  return (
-    <div className="meren-item" style={css(placeVars({ d, m }))}>
-      {children}
-    </div>
   );
 }
 
