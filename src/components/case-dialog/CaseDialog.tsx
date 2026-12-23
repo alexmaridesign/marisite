@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { CaseCta } from "@/components/case-cta/CaseCta";
+import { CaseContact } from "@/components/case-contact/CaseContact";
 import { motionMs } from "@/lib/motion-tokens";
 import { caseIndexBySlug, cases } from "@/data/cases";
 import type { CaseItem, CaseMedia } from "@/data/cases";
@@ -1042,7 +1042,7 @@ export function CaseDialog() {
                 </div>
               </section>
 
-              <CaseCta key={item!.slug} item={item!} />
+              <CaseContact />
 
               <nav className="case-dialog-navigation" aria-label="Другие кейсы">
                 <button
