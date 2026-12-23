@@ -12,29 +12,25 @@ export const metadata = pageMetadata({
   path: "/cases",
 });
 
-const heading = (
-  <header className="page-heading">
-    <h1 id="page-heading">Кейсы</h1>
-  </header>
-);
-
 export default function Page() {
   return (
-    <div className="site subpage">
+    <div className="site subpage case-page">
       <SubpageHeader wide />
       <main>
-        <section className="panel case-panel" aria-labelledby="page-heading">
+        <section className="case-section" aria-labelledby="page-heading">
+          <header className="page-heading">
+            <h1 id="page-heading">Кейсы</h1>
+          </header>
           {/* The fallback is the static HTML: every case, readable without scripts. */}
           <Suspense
             fallback={
               <>
                 <CaseNav current="cases" />
-                {heading}
                 <CaseGrid category="all" />
               </>
             }
           >
-            <CaseBrowser heading={heading} />
+            <CaseBrowser />
           </Suspense>
         </section>
       </main>

@@ -5,6 +5,15 @@ import { typograph } from "@/lib/typograph";
 // every case is also shown on «Все кейсы» (/cases).
 export type CaseCategory = "identity" | "merch" | "illustrations" | "apps" | "social";
 
+/** Section names: the filters and the last line of a card. */
+export const caseCategoryLabels: Record<CaseCategory, string> = {
+  identity: "Айдентика",
+  merch: "Мерч",
+  illustrations: "Иллюстрации",
+  apps: "Приложения",
+  social: "Соцсети",
+};
+
 export type CaseMedia = { src: string; alt: string; caption?: string; crop?: "placeholder" };
 
 // Approved case content goes in story without changing the reader layout.
@@ -41,6 +50,8 @@ export type CaseItem = {
   title: string;
   short: string;
   copy: string;
+  /** The project name on a card, when copy is too long for one. The case itself shows copy. */
+  cardTitle?: string;
   story?: CaseStory;
   /** Every case has one; the Meren Coffee app draws its own on its page. */
   cta?: CaseInvitation;
@@ -62,6 +73,7 @@ const rawCases: CaseItem[] = [
     title: "МеренКофе",
     short: "МеренКофе",
     copy: "Я\u00a0собираю знак, упаковку, визуалы и\u00a0правила кампании.",
+    cardTitle: "Айдентика и упаковка",
     cta: {
       title: "Соберём бренд вашей кофейни?",
       text: "От знака до стаканчика, который хочется сфотографировать.",
@@ -119,6 +131,7 @@ const rawCases: CaseItem[] = [
     title: "Sofacinic",
     short: "Sofacinic",
     copy: "Я\u00a0проектирую визуальный язык, лендинг и\u00a0digital-носители.",
+    cardTitle: "Визуальный язык и лендинг",
     cta: {
       title: "Позаботимся о вашем бренде?",
       text: "Продумаю визуальный язык, лендинг и всё, что вокруг них.",
@@ -140,6 +153,7 @@ const rawCases: CaseItem[] = [
     title: "МеренКофе: приложение",
     short: "МеренКофе",
     copy: "Дизайн приложения МеренКофе.",
+    cardTitle: "Дизайн приложения",
   },
   {
     slug: "pinhead-tee",
@@ -154,6 +168,7 @@ const rawCases: CaseItem[] = [
     title: "Pinhead",
     short: "Pinhead",
     copy: "Футболка с\u00a0принтом Forever Sexy Forever Busy.",
+    cardTitle: "Футболка Forever Sexy Forever Busy",
     cta: {
       title: "Что напишем на вашей футболке?",
       text: "Придумаю принт, с которым не страшно и в воду.",
@@ -214,6 +229,7 @@ const rawCases: CaseItem[] = [
     title: "МеренКофе",
     short: "МеренКофе",
     copy: "Иллюстрация для кофейного бренда МеренКофе.",
+    cardTitle: "Иллюстрация для бренда",
     cta: {
       title: "Придумаем вам маскота?",
       text: "Нарисую героя, которого гости запомнят раньше названия.",
@@ -274,6 +290,7 @@ const rawCases: CaseItem[] = [
     title: "Край",
     short: "Край",
     copy: "Стаканы и\u00a0упаковка для нео бистро «Край».",
+    cardTitle: "Стаканы и упаковка",
     cta: {
       title: "Упакуем ваше бистро?",
       text: "Стаканы, пакеты и наклейки, которые унесут с собой.",
@@ -296,6 +313,7 @@ const rawCases: CaseItem[] = [
     title: "Mater And Me",
     short: "Mater And Me",
     copy: "Блокнот Mater And Me с\u00a0иллюстрациями.",
+    cardTitle: "Блокнот с иллюстрациями",
     cta: {
       title: "Нарисуем вашу историю?",
       text: "Для блокнота, книги, открытки или\u00a0целого бренда.",
@@ -338,6 +356,7 @@ export const cases: CaseItem[] = rawCases.map((item) => ({
   title: typograph(item.title),
   short: typograph(item.short),
   copy: typograph(item.copy),
+  cardTitle: item.cardTitle && typograph(item.cardTitle),
 }));
 
 /** Index of a case by its slug, current or former; -1 when there is none. */

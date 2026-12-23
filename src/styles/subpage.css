@@ -67,64 +67,98 @@
   text-underline-offset: 3px;
 }
 
-/* Case filters: a label and a pill for each section. */
-.case-nav {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 clamp(22px, 3vw, 36px);
+/* Case pages: no panel. The way back, the title, the filters, the grid and the footer share one left edge,
+   and the only large color on the page is the work itself. */
+.case-page {
+  background: var(--color-section-paper);
+  padding-inline: max(var(--site-gutter), 18px);
+}
+
+.case-page .subpage-header {
+  padding: 0 0 clamp(12px, 2vw, 24px);
+}
+
+.case-page .subpage-back {
+  background: none;
+  border-radius: var(--radius-cover);
+  font-weight: 500;
   padding: 0;
 }
 
-.case-nav-label {
-  color: var(--color-text-muted);
-  font-size: var(--text-body);
-  font-weight: 600;
-  margin-right: 8px;
+.case-page .subpage-back:hover {
+  color: var(--color-ink-violet);
+}
+
+.case-page .site-footer {
+  margin-top: clamp(48px, 6vw, 88px);
+  padding-inline: 0;
+}
+
+.case-page .page-heading {
+  margin-bottom: clamp(10px, 1.2vw, 16px);
+}
+
+.case-page .page-heading h1 {
+  font-size: clamp(30px, 3vw, 42px);
+}
+
+.case-section {
+  margin-inline: auto;
+  max-width: 1380px;
+}
+
+/* Case filters: plain words, the current one is darker and underlined. */
+.case-nav {
+  column-gap: clamp(20px, 2vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: clamp(16px, 1.8vw, 24px);
 }
 
 .case-nav a {
   align-items: center;
-  background: var(--color-chip-surface);
-  border-radius: 999px;
-  color: var(--color-accent-text);
+  color: var(--color-text-muted);
   display: inline-flex;
-  font-size: var(--text-caption);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-size: var(--text-label);
   min-height: var(--tap-target);
-  padding: 0 18px;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition:
-    background var(--motion-ui) var(--motion-ease),
-    color var(--motion-ui) var(--motion-ease);
+  position: relative;
+  transition: color var(--motion-ui) var(--motion-ease);
 }
 
-.case-nav a:hover {
-  background: var(--color-hairline);
+.case-nav a::after {
+  background: var(--color-accent-text);
+  bottom: 8px;
+  content: "";
+  height: 1.5px;
+  inset-inline: 0;
+  position: absolute;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-ui) var(--motion-ease);
 }
 
 .case-nav a[aria-current] {
-  background: var(--color-accent-text);
-  color: var(--color-white);
+  color: var(--color-ink-violet);
+}
+
+.case-nav a[aria-current]::after {
+  transform: scaleX(1);
 }
 
 .case-nav a:focus-visible,
-.case-card:focus-visible {
-  border-radius: var(--radius-card);
+.case-card:focus-visible,
+.case-grid-link:focus-visible {
+  border-radius: var(--radius-cover);
   outline: 2px solid var(--color-accent-text);
   outline-offset: 4px;
 }
 
-/* Case cards, portfolio-feed style: the picture with our card radius, then a byline
-   (logo, company, what they are) and one line about the work. No card box around it. */
+/* Case cards: the cover, the brand, the project, its category. Nothing is drawn around them. */
 .case-grid {
   display: grid;
+  gap: clamp(32px, 3vw, 44px) clamp(20px, 1.7vw, 24px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   position: relative;
-  gap: clamp(28px, 3vw, 40px) clamp(14px, 2vw, 24px);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 /* On «Кейсы» a filter moves the cells; the grid stretches a cell, and the cell its card. */
@@ -134,26 +168,27 @@
 }
 
 .case-card {
+  align-content: start;
   color: var(--color-ink-violet);
   display: grid;
-  gap: 14px;
-  grid-template-rows: auto auto auto;
+  gap: 10px;
   min-width: 0;
-  text-decoration: none;
 }
 
 .case-card-media {
   aspect-ratio: 5 / 4;
   background: var(--color-surface-tint);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-cover);
   display: block;
   overflow: hidden;
 }
 
+/* The cover files have large rounded corners cut into them: the zoom keeps those outside the frame. */
 .case-card-media img {
   display: block;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.04);
   transition: transform var(--motion-panel) var(--motion-ease);
   width: 100%;
 }
@@ -161,54 +196,50 @@
 .case-card-author {
   align-items: center;
   display: flex;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
 }
 
 .case-card-avatar {
-  border-radius: var(--radius-thumb);
+  border-radius: var(--radius-cover);
   flex: none;
-  height: 40px;
+  height: 32px;
   object-fit: cover;
-  width: 40px;
-}
-
-.case-card-who {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
+  width: 32px;
 }
 
 .case-card-company {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.case-card-meta {
-  color: var(--color-text-subtle);
-  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
   line-height: 1.3;
 }
 
-.case-card-company,
-.case-card-meta,
-.case-card-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.case-card-text {
+  display: grid;
+  gap: 3px;
 }
 
 .case-card-title {
-  font-size: 18px;
+  font-size: var(--text-body);
   font-weight: 500;
   line-height: 1.35;
-  margin-top: -2px;
+  text-wrap: pretty;
+  transition: color var(--motion-ui) var(--motion-ease);
+}
+
+.case-card-category {
+  color: var(--color-text-subtle);
+  font-size: var(--text-caption);
+  line-height: 1.35;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .case-nav a:hover {
+    color: var(--color-ink-violet);
+  }
+
   .case-card:hover .case-card-media img {
-    transform: scale(1.03);
+    transform: scale(1.07);
   }
 
   .case-card:hover .case-card-title {
@@ -217,19 +248,25 @@
 }
 
 .case-grid-empty {
-  background: var(--color-surface-tint);
-  grid-column: 1 / -1;
-  border-radius: var(--radius-card);
+  color: var(--color-text-muted);
   display: grid;
-  gap: 16px;
+  font-size: var(--text-body);
+  gap: 4px;
+  grid-column: 1 / -1;
   justify-items: start;
-  padding: clamp(24px, 4vw, 44px);
 }
 
 .case-grid-empty p {
-  color: var(--color-text-muted);
-  font-size: var(--text-body);
   margin: 0;
+}
+
+.case-grid-link {
+  align-items: center;
+  color: var(--color-accent-text);
+  display: inline-flex;
+  min-height: var(--tap-target);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .case-panel {
@@ -245,19 +282,23 @@
   max-width: 1380px;
 }
 
+@media (max-width: 1100px) {
+  .case-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
+  .case-page .subpage-header {
+    padding-top: 12px;
+  }
+
   .case-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 520px) {
-  /* On a phone the label takes its own line above the pills. */
-  .case-nav-label {
-    flex-basis: 100%;
-    margin-right: 0;
-  }
-
   .case-grid {
     grid-template-columns: 1fr;
   }
