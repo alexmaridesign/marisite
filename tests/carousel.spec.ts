@@ -4,6 +4,8 @@ import { suppressDevNotice } from "./helpers";
 test("an icon inside the glass lens shows only its magnified copy", async ({ page }) => {
   await suppressDevNotice(page);
   await page.goto("/");
+  // The carousel builds its cards and icons after the page has loaded.
+  await expect(page.locator(".orbit-lane .orbit-decoration")).toHaveCount(3);
   // Both icons sit between the third and the second case from the end: turn the carousel back and forth there.
   // Its own slow turn is no use here, it depends on the frame rate.
   const visible = await page.evaluate(async () => {
