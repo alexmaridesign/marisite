@@ -15,7 +15,6 @@ export const metadata = pageMetadata({
 const heading = (
   <header className="page-heading">
     <h1 id="page-heading">Кейсы</h1>
-    <p>Все работы Мари: айдентика, мерч, иллюстрации, приложения и&nbsp;соцсети.</p>
   </header>
 );
 

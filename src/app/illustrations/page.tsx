@@ -19,7 +19,6 @@ export default function Page() {
           <CaseNav current="illustrations" />
           <header className="page-heading">
             <h1 id="page-heading">Иллюстрации</h1>
-            <p>Персонажи, маскоты и&nbsp;блокнот с&nbsp;рисунками для&nbsp;брендов.</p>
           </header>
           <CaseGrid category="illustrations" />
         </section>

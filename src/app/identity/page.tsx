@@ -19,7 +19,6 @@ export default function Page() {
           <CaseNav current="identity" />
           <header className="page-heading">
             <h1 id="page-heading">Айдентика</h1>
-            <p>Логотипы, фирменный стиль и&nbsp;упаковка для&nbsp;брендов.</p>
           </header>
           <CaseGrid category="identity" />
         </section>

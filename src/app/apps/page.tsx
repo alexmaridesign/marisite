@@ -19,7 +19,6 @@ export default function Page() {
           <CaseNav current="apps" />
           <header className="page-heading">
             <h1 id="page-heading">Приложения</h1>
-            <p>Дизайн мобильных приложений для&nbsp;брендов.</p>
           </header>
           <CaseGrid category="apps" />
         </section>
