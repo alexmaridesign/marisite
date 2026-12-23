@@ -133,37 +133,32 @@
   z-index: 1;
 }
 
-/* Mirrored to the left. It belongs to the turned pages, which lie on the inside of the cover:
-   so it sits above the cover leaf (z-index 10) and below the turned pages (12 and up).
-   Its middle, where the pages lie, is cut out: only the torn edges past the pages ever show,
-   and the note inside the cover is never covered, even while the first page turns over. */
+/* The left stack belongs to the turned pages and lies on the inside of the cover: above the cover
+   leaf (z-index 10) and below the turned pages (12 and up). It turns over with the first page, as if
+   its back: until halfway it faces away and is hidden, so the sheets never appear out of nowhere. */
 .book-stack--left {
-  clip-path: polygon(
-    evenodd,
-    -30% -30%,
-    130% -30%,
-    130% 130%,
-    -30% 130%,
-    -30% -30%,
-    0% 2%,
-    94% 2%,
-    94% 98%,
-    0% 98%,
-    0% 2%
-  );
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   left: calc(-100% + var(--page-inset-x));
   right: 100%;
-  transform: scaleX(-1);
+  transform: perspective(var(--book-perspective)) rotateY(180deg);
+  transform-origin: right center;
+  transition: transform var(--motion-page) var(--motion-page-ease);
+  will-change: transform;
   z-index: 11;
 }
 
-/* A stack with no pages over it (left on the first spread, right on the last) hides its sheets:
-   they fade in over the second half of a turn, as the page comes down on them,
-   and fade out as soon as the page lifts off. The stack itself only hides while the book is shut. */
-.book-stack.is-hidden .book-sheet {
-  opacity: 0;
-  transition-delay: var(--motion-instant);
-  transition-duration: calc(var(--motion-page) * 0.4);
+.book-stack--left.is-flipped {
+  transform: perspective(var(--book-perspective)) rotateY(0deg);
+}
+
+/* While the first page is in the air: above everything but the page itself. */
+.book-stack--left.is-lifted {
+  z-index: 999;
+}
+
+.book-stack--left .book-sheet {
+  transform-origin: right center;
 }
 
 .book.is-closed .book-stack {
@@ -177,11 +172,10 @@
     var(--sheet-image, none) var(--sheet-focus, center) / 170% no-repeat,
     var(--sheet-color, var(--color-paper));
   clip-path: var(--sheet-clip);
-  inset: var(--sheet-top, 0%) var(--sheet-right, 0%) var(--sheet-bottom, 0%) 0;
+  inset: var(--sheet-top, 0%) var(--sheet-right, 0%) var(--sheet-bottom, 0%) var(--sheet-left, 0%);
   position: absolute;
   transform: rotate(var(--sheet-tilt, 0deg));
   transform-origin: left center;
-  transition: opacity calc(var(--motion-page) * 0.5) var(--motion-ease) calc(var(--motion-page) * 0.5);
 }
 
 /* The bookmark: a worn satin ribbon, not a tidy one. It twists and narrows as it hangs,
@@ -291,7 +285,14 @@
   display: block;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--motion-ui) var(--motion-ease);
   width: 100%;
+}
+
+/* A drawing that arrives late settles onto the paper softly. */
+.book-face img.is-ready {
+  opacity: 1;
 }
 
 .book-face img[data-fit="contain"] {
