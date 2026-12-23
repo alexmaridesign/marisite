@@ -212,6 +212,7 @@ const rawCases: CaseItem[] = [
     companyImage: "/assets/company-matter-and-me.webp",
     caseImage: "/assets/case-matter-and-me.webp",
     companyArtwork: true,
+    page: "/matter-and-me",
     title: "Matter and Me",
     short: "Matter and Me",
     copy: "Блокнот Matter and Me с\u00a0иллюстрациями.",

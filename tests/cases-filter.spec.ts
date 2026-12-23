@@ -3,7 +3,7 @@ import type { Page } from "@playwright/test";
 import { suppressDevNotice } from "./helpers";
 
 const filter = (page: Page, name: string) =>
-  page.getByRole("navigation", { name: "Разделы кейсов" }).getByRole("link", { name, exact: true });
+  page.getByRole("navigation", { name: "Фильтры" }).getByRole("link", { name, exact: true });
 const cards = (page: Page) => page.locator("a.case-card");
 const query = (page: Page) => page.evaluate(() => location.pathname + location.search);
 
@@ -71,10 +71,21 @@ test("a case opened from a filter closes back to the same filter", async ({ page
   await expect(cards(page)).toHaveCount(4);
 });
 
-test("the Иллюстрации filter leads to the sketchbook", async ({ page }) => {
+test("the Matter and Me card opens the notebook, and the way back leads to /illustrations", async ({ page }) => {
   await page.goto("/cases?type=illustrations");
   await expect(cards(page)).toHaveCount(2);
-  await page.getByRole("link", { name: "Открыть скетчбук" }).click();
+  await cards(page).filter({ hasText: "Matter and Me" }).click();
+  await page.waitForURL("**/matter-and-me");
+  await expect(page.getByRole("heading", { level: 1, name: "Matter and Me" })).toBeVisible();
+  await page.locator("[data-book-next]").click();
+  await expect(page.locator("[data-book-counter]")).toHaveText("1 / 11", { timeout: 5000 });
+  await page.getByRole("link", { name: "Иллюстрации" }).click();
   await page.waitForURL("**/illustrations");
+  await expect(cards(page)).toHaveCount(2);
+});
+
+test("the old address of the Matter and Me case leads to the notebook", async ({ page }) => {
+  await page.goto("/#case/matter-and-me");
+  await page.waitForURL("**/matter-and-me");
   await expect(page.locator("[data-book-counter]")).toBeVisible();
 });

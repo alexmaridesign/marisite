@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("a turning leaf stays lifted for the whole turn", async ({ page }) => {
-  await page.goto("/illustrations");
+  await page.goto("/matter-and-me");
   await page.locator("[data-book-next]").click();
   await expect(page.locator("[data-book-counter]")).toHaveText("1 / 11", { timeout: 5000 });
   await page.waitForTimeout(1200);

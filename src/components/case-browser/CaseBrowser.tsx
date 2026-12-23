@@ -31,11 +31,6 @@ export function CaseBrowser({ heading }: { heading: ReactNode }) {
     >
       <CaseNav current={current} onSelect={select} />
       {heading}
-      {current === "illustrations" && (
-        <a className="subpage-back case-browser-sketchbook" href="/illustrations">
-          Открыть скетчбук
-        </a>
-      )}
       <div className="case-grid">
         <AnimatePresence initial={false} mode="popLayout">
           {items.map((item) => (
