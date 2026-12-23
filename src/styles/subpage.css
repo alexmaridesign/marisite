@@ -80,7 +80,7 @@
 
 .case-page .subpage-back {
   background: none;
-  border-radius: var(--radius-cover);
+  border-radius: var(--radius-focus);
   font-weight: 500;
   padding: 0;
 }
@@ -148,7 +148,7 @@
 .case-nav a:focus-visible,
 .case-card:focus-visible,
 .case-grid-link:focus-visible {
-  border-radius: var(--radius-cover);
+  border-radius: var(--radius-focus);
   outline: 2px solid var(--color-accent-text);
   outline-offset: 4px;
 }
@@ -177,10 +177,59 @@
 
 .case-card-media {
   aspect-ratio: 5 / 4;
+  --corner: var(--corner-cover);
   background: var(--color-surface-tint);
-  border-radius: var(--radius-cover);
   display: block;
   overflow: hidden;
+}
+
+/* The corner of Apple interfaces: it eases out of the straight edge instead of starting as an arc.
+   The numbers are the iOS continuous-corner curve in radii. Browsers without shape() get a plain radius. */
+.case-card-media,
+.case-card-avatar {
+  border-radius: var(--corner);
+}
+
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .case-card-media,
+  .case-card-avatar {
+    border-radius: 0;
+    clip-path: shape(
+      from calc(100% - var(--corner) * 1.5287) 0px,
+      curve to calc(100% - var(--corner) * 0.6699) calc(var(--corner) * 0.0655) with calc(100% - var(--corner) * 1.0885)
+        0px / calc(100% - var(--corner) * 0.8684) 0px,
+      line to calc(100% - var(--corner) * 0.6315) calc(var(--corner) * 0.0749),
+      curve to calc(100% - var(--corner) * 0.0749) calc(var(--corner) * 0.6315) with calc(100% - var(--corner) * 0.3728)
+        calc(var(--corner) * 0.1691) / calc(100% - var(--corner) * 0.1691) calc(var(--corner) * 0.3728),
+      curve to 100% calc(var(--corner) * 1.5287) with 100% calc(var(--corner) * 0.8684) / 100%
+        calc(var(--corner) * 1.0885),
+      line to 100% calc(100% - var(--corner) * 1.5287),
+      curve to calc(100% - var(--corner) * 0.0655) calc(100% - var(--corner) * 0.6699) with 100%
+        calc(100% - var(--corner) * 1.0885) / 100% calc(100% - var(--corner) * 0.8684),
+      line to calc(100% - var(--corner) * 0.0749) calc(100% - var(--corner) * 0.6315),
+      curve to calc(100% - var(--corner) * 0.6315) calc(100% - var(--corner) * 0.0749) with
+        calc(100% - var(--corner) * 0.1691) calc(100% - var(--corner) * 0.3728) / calc(100% - var(--corner) * 0.3728)
+        calc(100% - var(--corner) * 0.1691),
+      curve to calc(100% - var(--corner) * 1.5287) 100% with calc(100% - var(--corner) * 0.8684) 100% /
+        calc(100% - var(--corner) * 1.0885) 100%,
+      line to calc(var(--corner) * 1.5287) 100%,
+      curve to calc(var(--corner) * 0.6699) calc(100% - var(--corner) * 0.0655) with calc(var(--corner) * 1.0885) 100% /
+        calc(var(--corner) * 0.8684) 100%,
+      line to calc(var(--corner) * 0.6315) calc(100% - var(--corner) * 0.0749),
+      curve to calc(var(--corner) * 0.0749) calc(100% - var(--corner) * 0.6315) with calc(var(--corner) * 0.3728)
+        calc(100% - var(--corner) * 0.1691) / calc(var(--corner) * 0.1691) calc(100% - var(--corner) * 0.3728),
+      curve to 0px calc(100% - var(--corner) * 1.5287) with 0px calc(100% - var(--corner) * 0.8684) / 0px
+        calc(100% - var(--corner) * 1.0885),
+      line to 0px calc(var(--corner) * 1.5287),
+      curve to calc(var(--corner) * 0.0655) calc(var(--corner) * 0.6699) with 0px calc(var(--corner) * 1.0885) / 0px
+        calc(var(--corner) * 0.8684),
+      line to calc(var(--corner) * 0.0749) calc(var(--corner) * 0.6315),
+      curve to calc(var(--corner) * 0.6315) calc(var(--corner) * 0.0749) with calc(var(--corner) * 0.1691)
+        calc(var(--corner) * 0.3728) / calc(var(--corner) * 0.3728) calc(var(--corner) * 0.1691),
+      curve to calc(var(--corner) * 1.5287) 0px with calc(var(--corner) * 0.8684) 0px / calc(var(--corner) * 1.0885) 0px,
+      close
+    );
+  }
 }
 
 /* The cover files have large rounded corners cut into them: the zoom keeps those outside the frame. */
@@ -201,7 +250,7 @@
 }
 
 .case-card-avatar {
-  border-radius: var(--radius-cover);
+  --corner: var(--corner-icon);
   flex: none;
   height: 32px;
   object-fit: cover;

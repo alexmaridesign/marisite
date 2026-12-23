@@ -111,7 +111,9 @@
   --radius-card: 28px;
   --radius-row: 16px;
   --radius-thumb: 12px;
-  --radius-cover: 6px;
+  --radius-focus: 6px;
+  --corner-cover: 16px;
+  --corner-icon: 7px;
 
   --row-marker-inset: 6px;
   --tap-target: 44px;
