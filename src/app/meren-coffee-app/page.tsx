@@ -1,3 +1,5 @@
+import { BriefDialog } from "@/components/brief/BriefDialog";
+import { CaseContact } from "@/components/case-contact/CaseContact";
 import { MerenCase } from "@/components/meren-case/MerenCase";
 import { SiteFooter } from "@/components/site-footer/SiteFooter";
 import { SubpageHeader } from "@/components/subpage-header/SubpageHeader";
@@ -16,8 +18,10 @@ export default function Page() {
       <SubpageHeader wide back={{ href: "/apps", label: "Приложения" }} />
       <main>
         <MerenCase />
+        <CaseContact />
       </main>
       <SiteFooter />
+      <BriefDialog />
     </div>
   );
 }

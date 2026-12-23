@@ -19,7 +19,6 @@ export default function Page() {
           <CaseNav current="merch" />
           <header className="page-heading">
             <h1 id="page-heading">Мерч</h1>
-            <p>Футболки, обувь и&nbsp;другие вещи с&nbsp;принтами для&nbsp;брендов.</p>
           </header>
           <CaseGrid category="merch" />
         </section>

@@ -19,7 +19,6 @@ export default function Page() {
           <CaseNav current="social" />
           <header className="page-heading">
             <h1 id="page-heading">Соцсети</h1>
-            <p>Оформление и&nbsp;контент для&nbsp;соцсетей брендов.</p>
           </header>
           <CaseGrid category="social" />
         </section>

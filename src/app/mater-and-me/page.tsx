@@ -1,4 +1,6 @@
 import { preload } from "react-dom";
+import { BriefDialog } from "@/components/brief/BriefDialog";
+import { CaseContact } from "@/components/case-contact/CaseContact";
 import { Sketchbook } from "@/components/sketchbook/Sketchbook";
 import { SiteFooter } from "@/components/site-footer/SiteFooter";
 import { SubpageHeader } from "@/components/subpage-header/SubpageHeader";
@@ -24,8 +26,10 @@ export default function Page() {
           </header>
           <Sketchbook />
         </section>
+        <CaseContact />
       </main>
       <SiteFooter />
+      <BriefDialog />
     </div>
   );
 }
