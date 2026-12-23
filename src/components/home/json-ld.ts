@@ -32,7 +32,7 @@ export const jsonLd = {
         priceCurrency: "RUB",
         priceSpecification: {
           "@type": "PriceSpecification",
-          minPrice: 120000,
+          minPrice: 150000,
           priceCurrency: "RUB",
         },
       },
@@ -45,7 +45,7 @@ export const jsonLd = {
         priceCurrency: "RUB",
         priceSpecification: {
           "@type": "PriceSpecification",
-          minPrice: 16000,
+          minPrice: 20000,
           priceCurrency: "RUB",
         },
       },
@@ -58,7 +58,7 @@ export const jsonLd = {
         priceCurrency: "RUB",
         priceSpecification: {
           "@type": "PriceSpecification",
-          minPrice: 35000,
+          minPrice: 45000,
           priceCurrency: "RUB",
         },
       },
@@ -71,7 +71,7 @@ export const jsonLd = {
         priceCurrency: "RUB",
         priceSpecification: {
           "@type": "PriceSpecification",
-          minPrice: 15000,
+          minPrice: 20000,
           priceCurrency: "RUB",
         },
       },
@@ -84,7 +84,7 @@ export const jsonLd = {
         priceCurrency: "RUB",
         priceSpecification: {
           "@type": "PriceSpecification",
-          minPrice: 35000,
+          minPrice: 45000,
           priceCurrency: "RUB",
         },
       },
@@ -110,7 +110,7 @@ export const jsonLd = {
         priceCurrency: "RUB",
         priceSpecification: {
           "@type": "PriceSpecification",
-          minPrice: 7000,
+          minPrice: 10000,
           priceCurrency: "RUB",
         },
       },
@@ -136,7 +136,7 @@ export const jsonLd = {
         priceCurrency: "RUB",
         priceSpecification: {
           "@type": "PriceSpecification",
-          minPrice: 10000,
+          minPrice: 15000,
           priceCurrency: "RUB",
         },
       },
