@@ -166,6 +166,13 @@
   transition: opacity var(--motion-instant) linear var(--motion-page);
 }
 
+/* The sheets finish their turn even when the notebook closes right after the first page. */
+.book.is-closed .book-stack--left {
+  transition:
+    transform var(--motion-page) var(--motion-page-ease),
+    opacity var(--motion-instant) linear var(--motion-page);
+}
+
 .book-sheet {
   background:
     var(--paper-grain),

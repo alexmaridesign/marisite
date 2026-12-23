@@ -84,8 +84,10 @@ test("the Mater And Me card opens the notebook, and the way back leads to /illus
   await expect(cards(page)).toHaveCount(2);
 });
 
-test("the old address of the Mater And Me case leads to the notebook", async ({ page }) => {
-  await page.goto("/#case/mater-and-me");
-  await page.waitForURL("**/mater-and-me");
-  await expect(page.locator("[data-book-counter]")).toBeVisible();
-});
+for (const slug of ["mater-and-me", "matter-and-me"]) {
+  test(`the case address #case/${slug} leads to the notebook`, async ({ page }) => {
+    await page.goto(`/#case/${slug}`);
+    await page.waitForURL((url) => url.pathname === "/mater-and-me");
+    await expect(page.locator("[data-book-counter]")).toBeVisible();
+  });
+}

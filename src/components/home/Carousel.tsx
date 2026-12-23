@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { cases } from "@/data/cases";
+import { caseIndexBySlug, cases } from "@/data/cases";
 import { caseBridge } from "@/lib/case-bridge";
 import { onReducedMotionChange } from "@/lib/reduced-motion";
 import { LiquidGlassLens } from "./liquid-glass-lens";
@@ -17,7 +17,7 @@ function caseIndexFromHash(): number {
   if (!location.hash.startsWith(CASE_HASH_PREFIX)) return -1;
   try {
     const slug = decodeURIComponent(location.hash.slice(CASE_HASH_PREFIX.length));
-    return cases.findIndex((item) => item.slug === slug);
+    return caseIndexBySlug(slug);
   } catch {
     return -1;
   }

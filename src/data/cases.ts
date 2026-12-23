@@ -19,6 +19,8 @@ type CaseStory = {
 
 export type CaseItem = {
   slug: string;
+  /** The slug before a rename: links to it are already out there. */
+  formerSlug?: string;
   company: string;
   label: string;
   type: string;
@@ -204,6 +206,7 @@ const rawCases: CaseItem[] = [
   },
   {
     slug: "mater-and-me",
+    formerSlug: "matter-and-me",
     company: "Mater And Me",
     label: "блокнот",
     type: "иллюстрация",
@@ -252,6 +255,10 @@ export const cases: CaseItem[] = rawCases.map((item) => ({
   short: typograph(item.short),
   copy: typograph(item.copy),
 }));
+
+/** Index of a case by its slug, current or former; -1 when there is none. */
+export const caseIndexBySlug = (slug: string) =>
+  cases.findIndex((item) => item.slug === slug || item.formerSlug === slug);
 
 export const casesIn = (category: CaseCategory | "all") =>
   category === "all" ? cases : cases.filter((item) => item.categories.includes(category));

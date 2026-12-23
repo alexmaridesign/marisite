@@ -50,3 +50,23 @@ test("every drawing is loaded by the first spread, so page edges never change wh
   await expect(page.locator(".book-face img")).toHaveCount(19);
   await expect(page.locator(".book-face img.is-ready")).toHaveCount(19);
 });
+
+test("closing in a hurry still turns the loose sheets over with the first page", async ({ page }) => {
+  await page.goto("/mater-and-me");
+  await page.locator("[data-book-next]").click();
+  await expect(page.locator("[data-book-counter]")).toHaveText("1 / 11", { timeout: 5000 });
+  await page.locator("[data-book-next]").click();
+  await expect(page.locator(".book-leaf[data-lift]")).toHaveCount(0, { timeout: 5000 });
+  const turning = await page.evaluate(() => {
+    const prev = document.querySelector<HTMLElement>("[data-book-prev]")!;
+    const stack = document.querySelector('[data-book-stack="left"]')!;
+    prev.click();
+    stack.getBoundingClientRect(); // The turn starts before the notebook closes.
+    prev.click();
+    return stack
+      .getAnimations()
+      .some((animation) => animation instanceof CSSTransition && animation.transitionProperty === "transform");
+  });
+  await expect(page.locator("[data-book-counter]")).toHaveText("Обложка");
+  expect(turning).toBe(true);
+});
