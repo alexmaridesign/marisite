@@ -74,13 +74,21 @@
   text-underline-offset: 3px;
 }
 
-/* Case sections: the same five links as the «Кейсы» menu, as pills. */
+/* Case filters: a label and a pill for each section. */
 .case-nav {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin: 0 0 clamp(22px, 3vw, 36px);
   padding: 0;
+}
+
+.case-nav-label {
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+  font-weight: 600;
+  margin-right: 8px;
 }
 
 .case-nav a {
@@ -130,10 +138,6 @@
 .case-grid-cell {
   display: grid;
   min-width: 0;
-}
-
-.case-browser-sketchbook {
-  margin-bottom: clamp(18px, 3vw, 36px);
 }
 
 .case-card {
@@ -235,16 +239,6 @@
   margin: 0;
 }
 
-/* Below the sketchbook the illustration cases get their own heading. */
-.case-section-title {
-  color: var(--color-accent);
-  font-family: var(--font-display);
-  font-size: clamp(24px, 2.8vw, 36px);
-  font-weight: 400;
-  letter-spacing: var(--heading-letter-spacing);
-  margin: 0 0 clamp(16px, 2vw, 24px);
-}
-
 .case-panel {
   background: var(--color-section-paper);
 }
@@ -265,6 +259,12 @@
 }
 
 @media (max-width: 520px) {
+  /* On a phone the label takes its own line above the pills. */
+  .case-nav-label {
+    flex-basis: 100%;
+    margin-right: 0;
+  }
+
   .case-grid {
     grid-template-columns: 1fr;
   }

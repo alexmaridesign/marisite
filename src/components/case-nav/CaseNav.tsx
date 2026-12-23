@@ -29,7 +29,10 @@ export function CaseNav({ current, onSelect }: CaseNavProps) {
   };
 
   return (
-    <nav className="case-nav" aria-label="Разделы кейсов">
+    <nav className="case-nav" aria-labelledby="case-nav-label">
+      <span className="case-nav-label" id="case-nav-label">
+        Фильтры
+      </span>
       {sections.map(({ id, href, label }) => (
         <a
           key={id}
