@@ -70,11 +70,6 @@
   background: var(--color-meren-blue);
 }
 
-.meren-panel--pink {
-  --orbit: var(--color-white-70);
-  background: var(--color-meren-pink);
-}
-
 .meren-panel--lilac {
   --orbit: var(--color-meren-orbit-lilac);
   background: var(--color-meren-lilac);
@@ -90,6 +85,7 @@
 }
 
 .meren-panel--grey {
+  --orbit: var(--color-white-70);
   background: var(--color-meren-grey);
 }
 
@@ -106,7 +102,7 @@
 .meren-text {
   font-size: calc(var(--fs) * var(--u));
   letter-spacing: -0.02em;
-  line-height: 1.3;
+  line-height: 1.16;
   white-space: pre;
 }
 
@@ -151,6 +147,11 @@
 
 .meren-pill--yellow {
   background: var(--color-meren-yellow);
+  color: var(--color-meren-ink);
+}
+
+.meren-pill--sky {
+  background: var(--color-meren-sky);
   color: var(--color-meren-ink);
 }
 
@@ -357,6 +358,7 @@
   }
 
   .meren-text--body {
+    line-height: 1.3;
     white-space: normal;
   }
 
