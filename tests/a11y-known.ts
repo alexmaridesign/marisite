@@ -12,5 +12,8 @@ export const knownA11y: { id: string; selector: string }[] = [
   { id: "color-contrast", selector: ".is-compact" },
   { id: "color-contrast", selector: "h1" },
   { id: "color-contrast", selector: "strong" },
+  // The two pills on the Meren Coffee cover: white on blue is the designer's choice.
+  { id: "color-contrast", selector: ".meren-item:nth-child(2) > .meren-pill--sky.meren-pill.meren-layer" },
+  { id: "color-contrast", selector: ".meren-item:nth-child(3) > .meren-pill--sky.meren-pill.meren-layer" },
   { id: "label-content-name-mismatch", selector: 'a[href$="#top"]' },
 ];

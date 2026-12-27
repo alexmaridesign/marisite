@@ -1,6 +1,19 @@
 import { MerenMotion } from "./MerenMotion";
 import { Art, Block, Orbits, Panel, Pill, Shape, Text, Ticker } from "./layout";
 
+const ICONS = [
+  { name: "Стандартная", file: "icon-default.webp", d: [756, 1424, 219.9], m: [36, 555, 140] },
+  { name: "Тёмная тема", file: "icon-dark.webp", d: [1049, 1424, 219.9], m: [199, 555, 140] },
+  { name: "8 марта", file: "icon-spring.webp", d: [756, 1719.8, 219.9], m: [36, 743, 140] },
+  { name: "Новый год", file: "icon-new-year.webp", d: [1049, 1719.8, 219.9], m: [199, 743, 140] },
+] as const;
+const ICON_LABELS = [
+  { d: [756, 1660, 219.9], m: [36, 704, 140] },
+  { d: [1049, 1660, 219.9], m: [199, 704, 140] },
+  { d: [756, 1956, 219.9], m: [36, 892, 140] },
+  { d: [1049, 1956, 219.9], m: [199, 892, 140] },
+] as const;
+
 const MOODS = [
   { name: "Задумался", file: "mascot-thinking.svg", size: [201, 257], d: [94.5, 8369.4, 201], m: [43, 92, 118] },
   { name: "Отдыхает", file: "mascot-resting.svg", size: [246, 244], d: [421, 8382.6, 246], m: [208, 104, 140] },
@@ -37,10 +50,10 @@ export function MerenCase() {
               ]}
             />
           </Panel>
-          <Pill d={[50, 45]} m={[22, 16]}>
+          <Pill d={[50, 45]} m={[22, 16]} tone="sky">
             Дизайн приложения
           </Pill>
-          <Pill d={[1260, 45]} m={[300, 16]} tone="yellow">
+          <Pill d={[1300, 45]} m={[300, 16]} tone="sky">
             PWA
           </Pill>
           <h1 className="meren-heading">
@@ -86,13 +99,13 @@ export function MerenCase() {
           <Pill intro="pop" step={6} loop="float" d={[1171.5, 350.5]} m={[76, 124]} tone="white" turn={-7}>
             Кофе с собой
           </Pill>
-          <Pill intro="pop" step={8} loop="float" d={[1171, 452]} m={[56, 160]} tone="white" turn={13}>
+          <Pill intro="pop" step={8} loop="float" d={[1134, 459]} m={[56, 160]} tone="white" turn={13}>
             Акции
           </Pill>
-          <Pill intro="pop" step={10} loop="float" d={[1218, 562.6]} m={[82, 198]} tone="white" turn={-10}>
+          <Pill intro="pop" step={10} loop="float" d={[1235.4, 559.4]} m={[82, 198]} tone="white" turn={-10}>
             Личный кабинет
           </Pill>
-          <Pill intro="pop" step={12} loop="float" d={[1114, 690.6]} m={[70, 236]} tone="white" turn={-10}>
+          <Pill intro="pop" step={12} loop="float" d={[1115.7, 690.3]} m={[70, 236]} tone="white" turn={-10}>
             Мерч и дрипы
           </Pill>
           <Art
@@ -107,7 +120,7 @@ export function MerenCase() {
           <Text as="h2" look="display" size={[79, 44]} d={[47, 911]} m={[24, 540]}>
             {"Кофейня\nв\u00a0кармане"}
           </Text>
-          <Text size={[25, 17]} d={[968, 937]} m={[24, 634, 327]}>
+          <Text size={[25, 17]} d={[968, 940]} m={[24, 634, 327]}>
             {"В\u00a0Meren Coffee можно выбрать\nкофейню, собрать напиток\nи\u00a0оплатить заказ до\u00a0прихода."}
           </Text>
           <Panel d={[0, 1119, 1440, 104]} m={[0, 728, 375, 60]} tone="ink" radius={0}>
@@ -115,8 +128,19 @@ export function MerenCase() {
           </Panel>
         </Block>
 
-        <Block y={1250} h={892} mh={543}>
-          <Panel d={[16, 1250, 594, 878]} m={[8, 0, 359, 531]} tone="pink" radius={46}>
+        <Block y={1250} h={892} mh={940}>
+          <Art name="curls.svg" size={[206, 878]} d={[1218, 1250, 206]} m={[277, 540, 98]} />
+          <Art
+            name="spark.svg"
+            enter="pop"
+            step={5}
+            loop="glint"
+            size={[78, 81]}
+            d={[1261, 1940.4, 142.7]}
+            m={[318, 868, 46]}
+            turn={[-11, -11]}
+          />
+          <Panel d={[16, 1250, 594, 878]} m={[8, 0, 359, 531]} tone="grey" radius={46}>
             <Orbits
               center={[316, 1880]}
               phoneCenter={[188, 380]}
@@ -150,9 +174,25 @@ export function MerenCase() {
           <Pill d={[52, 1283]} m={[22, 16]}>
             Иконка приложения
           </Pill>
-          <Text as="h2" look="display" size={[80, 46]} d={[48, 1367]} m={[22, 62]}>
+          <Text as="h2" look="display" size={[79, 46]} d={[48, 1367]} m={[22, 62]}>
             {"На экране\nтелефона"}
           </Text>
+          {ICONS.map((icon, index) => (
+            <span className="meren-heading" key={icon.name}>
+              <Art
+                name={icon.file}
+                size={[660, 660]}
+                alt={`Иконка приложения: ${icon.name}`}
+                enter="pop"
+                step={index * 2}
+                d={icon.d}
+                m={icon.m}
+              />
+              <Text as="span" look="label" center size={[18, 14]} {...ICON_LABELS[index]!}>
+                {icon.name}
+              </Text>
+            </span>
+          ))}
         </Block>
 
         <Block y={2142} h={1008} mh={948}>
@@ -174,30 +214,10 @@ export function MerenCase() {
           <Pill d={[52, 2174]} m={[22, 16]} tone="white">
             Регистрация
           </Pill>
-          <Art name="mark.svg" size={[69, 48]} d={[1306, 2180, 69]} m={[310, 20, 40]} />
-          <Text as="h2" look="display" size={[91, 42]} d={[51, 2264]} m={[22, 62]}>
+          <Art name="mark-white.svg" size={[38, 26]} d={[1337, 2191, 38]} m={[329, 23, 24]} />
+          <Text as="h2" look="display" size={[90, 42]} d={[51, 2271.7]} m={[22, 62]}>
             Первый вход
           </Text>
-          <Art
-            name="spark.svg"
-            enter="pop"
-            step={4}
-            loop="glint"
-            drift={-90}
-            size={[78, 81]}
-            d={[956, 2228, 114]}
-            m={[270, 200, 54]}
-          />
-          <Art
-            name="spark.svg"
-            enter="pop"
-            step={6}
-            loop="glint"
-            drift={60}
-            size={[78, 81]}
-            d={[444, 2479, 43]}
-            m={[60, 512, 30]}
-          />
           <Art
             name="phone-login.webp"
             enter="rise"
@@ -234,11 +254,11 @@ export function MerenCase() {
             turn={[0, 40]}
           />
           <Art
-            name="arrow.svg"
+            name="arrow-loop.svg"
             enter="draw"
             step={10}
-            size={[119, 44]}
-            d={[893.8, 2716.2, 118.4]}
+            size={[119, 67]}
+            d={[893.8, 2693.2, 118.4]}
             m={[222, 738, 62]}
             turn={[0, 140]}
           />
@@ -259,8 +279,8 @@ export function MerenCase() {
           <Pill d={[52, 3182]} m={[22, 16]} tone="white">
             Меню
           </Pill>
-          <Art name="mark.svg" size={[69, 48]} d={[1306, 3187.9, 69]} m={[310, 20, 40]} />
-          <Text as="h2" look="display" size={[87, 47]} d={[54, 3277]} m={[22, 62, 320]}>
+          <Art name="mark-white.svg" size={[38, 26]} d={[1337, 3199, 38]} m={[329, 23, 24]} />
+          <Text as="h2" look="display" size={[90, 47]} d={[54, 3281]} m={[22, 62, 320]}>
             {"Собрать свой\u00a0кофе"}
           </Text>
           <Art
@@ -328,13 +348,14 @@ export function MerenCase() {
 
         <Block y={4224} h={961} mh={820}>
           <Panel d={[16, 4224, 1408, 947]} m={[8, 0, 359, 808]} tone="ink" radius={48} />
+          <Art name="mark-white.svg" size={[38, 26]} d={[1337, 4273, 38]} m={[329, 23, 24]} />
           <Pill d={[54, 4256]} m={[22, 16]} tone="yellow">
             {"Заказ с\u00a0собой"}
           </Pill>
-          <Text as="h2" look="display" light size={[113, 58]} d={[57, 4413]} m={[22, 66]}>
+          <Text as="h2" look="display" light size={[90, 58]} d={[57, 4493.7]} m={[22, 66]}>
             {"На\u00a0баре"}
           </Text>
-          <Text light size={[28, 17]} d={[64, 4569]} m={[24, 136, 327]}>
+          <Text light size={[26, 17]} d={[64, 4584]} m={[24, 136, 327]}>
             {"После оплаты гость видит\nномер заказа, адрес кофейни\nи\u00a0время ожидания."}
           </Text>
           <Art
@@ -342,7 +363,7 @@ export function MerenCase() {
             enter="left"
             loop="sway"
             size={[310, 286]}
-            d={[107, 4802, 310]}
+            d={[107, 4748, 310]}
             m={[20, 236, 150]}
           />
           <Art
@@ -364,15 +385,18 @@ export function MerenCase() {
           />
         </Block>
 
-        <Block y={5185} h={878} mh={960}>
-          <Panel d={[16, 5185, 1408, 864]} m={[8, 0, 359, 948]} tone="lilac" radius={46} />
+        <Block y={5185} h={878} mh={908}>
+          <Panel d={[16, 5185, 1408, 864]} m={[8, 0, 359, 896]} tone="lilac" radius={46}>
+            <Art name="mark-lilac.svg" size={[1471, 1006]} d={[-13, 5139, 1471]} m={[-190, 150, 900]} />
+          </Panel>
+          <Art name="mark-white.svg" size={[38, 26]} d={[1337, 5234, 38]} m={[329, 23, 24]} />
           <Pill d={[52, 5218]} m={[22, 16]}>
             Личный кабинет
           </Pill>
-          <Text as="h2" look="display" size={[90, 54]} d={[52, 5336]} m={[22, 66]}>
+          <Text as="h2" look="display" size={[90, 54]} d={[52, 5419]} m={[22, 66]}>
             {"мне как\nобычно"}
           </Text>
-          <Text size={[26, 17]} d={[57, 5563]} m={[24, 182, 327]}>
+          <Text size={[26, 17]} d={[57, 5601]} m={[24, 182, 327]}>
             {"В\u00a0истории можно найти прошлый заказ,\nпроверить состав и\u00a0повторить его."}
           </Text>
           <Art
@@ -381,34 +405,25 @@ export function MerenCase() {
             step={3}
             size={[767, 1413]}
             alt="Прошлый заказ с составом и кнопкой повтора"
-            d={[1011.8, 5312.8, 383]}
-            m={[166, 562, 196]}
+            d={[1011.8, 5326.3, 383]}
+            m={[166, 510, 196]}
           />
           <Art
             name="phone-account.webp"
             enter="rise"
             size={[774, 1458]}
             alt="Личный кабинет: аватар с маскотом и история заказов"
-            d={[628.1, 5216.6, 386.9]}
-            m={[10, 432, 206]}
+            d={[628.1, 5230.1, 386.9]}
+            m={[10, 380, 206]}
           />
           <Art
             name="repeat-card.webp"
             enter="left"
             step={2}
-            size={[1080, 310]}
+            size={[1076, 247]}
             alt="Карточка из истории: латте малиновый пирог, 329 ₽, кнопка «Повторить»"
-            d={[43.2, 5712.7, 539.6]}
+            d={[44.1, 5701.6, 537.7]}
             m={[20, 274, 330]}
-          />
-          <Art
-            name="mascot-happy.svg"
-            enter="drop"
-            step={5}
-            drift={-50}
-            size={[253, 251]}
-            d={[443, 5829, 209]}
-            m={[230, 352, 118]}
           />
         </Block>
 
@@ -426,13 +441,13 @@ export function MerenCase() {
             />
           </Panel>
           <Pill d={[50, 6095]} m={[22, 16]}>
-            Ошибка 404
+            {"Без сети"}
           </Pill>
           <Art
-            name="phone-404.webp"
+            name="phone-offline.webp"
             enter="rise"
             size={[794, 1371]}
-            alt="Экран ошибки 404 с маскотом"
+            alt="Экран «Нет интернета» с маскотом и кнопкой «Попробовать снова»"
             d={[168, 6155.2, 396.7]}
             m={[92, 40, 212]}
           />
@@ -445,41 +460,34 @@ export function MerenCase() {
             m={[24, 236, 118]}
           />
           <Panel d={[728, 6063, 696, 797]} m={[8, 418, 359, 408]} tone="lilac" radius={45} />
-          <Text as="h2" look="display" center size={[72, 44]} d={[728, 6134, 696]} m={[8, 440, 359]}>
+          <Text as="h2" look="display" center size={[72, 44]} d={[728, 6140, 696]} m={[8, 440, 359]}>
             {"На\u00a0связи"}
           </Text>
-          <Text center size={[26, 16]} d={[728, 6212, 696]} m={[24, 494, 327]}>
-            {"Связаться с\u00a0кофейней можно через\nTelegram, ВКонтакте или\u00a0почту."}
+          <Text center size={[26, 16]} d={[728, 6216, 696]} m={[24, 494, 327]}>
+            {"Уточнить статус заказа можно\nв\u00a0чате с\u00a0поддержкой."}
           </Text>
           <Art
-            name="phone-contact.webp"
+            name="phone-support.webp"
             enter="rise"
             size={[1228, 984]}
-            alt="Обратная связь: Telegram, ВКонтакте и почта"
+            alt="Чат поддержки: гость спрашивает про заказ, кофейня отвечает, что капучино уже на баре"
             d={[769, 6343, 614]}
             m={[29, 560, 317]}
           />
           <Shape name="edge" d={[755, 6343, 647, 2]} m={[22, 560, 331, 2]} />
         </Block>
 
-        <Block y={6874} h={576} mh={621}>
-          <Art
-            name="cups.webp"
-            enter="rise"
-            size={[1692, 1120]}
-            alt="Чёрные и жёлтые бумажные стаканы с логотипом Meren Coffee"
-            d={[16, 6874, 846]}
-            m={[8, 0, 359]}
-          />
-          <Art
-            name="cup-sakura.webp"
-            enter="rise"
-            step={2}
-            size={[1096, 1120]}
-            alt="Розовый сезонный стакан среди цветущей сакуры"
-            d={[876, 6874, 548]}
-            m={[8, 246, 359]}
-          />
+        <Block y={6874} h={576} mh={262}>
+          <Panel d={[16, 6874, 1408, 560]} m={[8, 0, 359, 250]} tone="ink" radius={40}>
+            <Art
+              name="cups.webp"
+              enter="rise"
+              size={[2112, 955]}
+              alt="Чёрные и жёлтые бумажные стаканы с логотипом Meren Coffee"
+              d={[16, 6837, 1408]}
+              m={[-92, 0, 560]}
+            />
+          </Panel>
         </Block>
 
         <Block y={7450} h={724} mh={742}>
@@ -487,7 +495,7 @@ export function MerenCase() {
           <Pill d={[50, 7483]} m={[22, 16]}>
             Разработка маскота
           </Pill>
-          <Text as="h2" look="display" size={[85, 50]} d={[50, 7567]} m={[22, 62]}>
+          <Text as="h2" look="display" size={[90, 50]} d={[50, 7575]} m={[22, 62]}>
             {"От\u00a0цветка\nк\u00a0маскоту"}
           </Text>
           <Text size={[23, 17]} d={[56, 7771]} m={[24, 172, 327]}>
@@ -495,8 +503,8 @@ export function MerenCase() {
               "Маскота разработали для\u00a0приложения\nMeren Coffee. За\u00a0основу взяли цветок\nвесеннего спешла и\u00a0фирменный\nжёлтый цвет кофейни."
             }
           </Text>
-          <Art name="flower.svg" enter="pop" size={[106, 98]} d={[71, 7965, 106]} m={[44, 296, 72]} />
-          <Text as="span" look="label" size={[46, 34]} d={[210, 7975]} m={[150, 312]}>
+          <Art name="flower.svg" enter="pop" size={[106, 98]} d={[80, 7948, 106]} m={[44, 296, 72]} />
+          <Text as="span" size={[46, 34]} d={[213, 7975]} m={[150, 312]}>
             +
           </Text>
           <Art
@@ -504,29 +512,29 @@ export function MerenCase() {
             enter="pop"
             step={3}
             size={[148, 115]}
-            d={[273, 7961, 148]}
+            d={[271, 7944, 148]}
             m={[206, 290, 100]}
           />
-          <Text as="span" look="label" size={[49, 34]} d={[459, 7969]} m={[324, 312]}>
+          <Text as="span" size={[49, 34]} d={[446, 7969]} m={[324, 312]}>
             →
           </Text>
-          <Text as="span" look="label" size={[19, 14]} d={[57, 8082]} m={[24, 378]}>
+          <Text as="span" look="label" size={[19, 14]} d={[57, 8065]} m={[24, 378]}>
             Весенний спешл
           </Text>
-          <Text as="span" look="label" size={[19, 14]} d={[268, 8082]} m={[202, 378]}>
+          <Text as="span" look="label" size={[19, 14]} d={[271, 8065]} m={[202, 378]}>
             Графика бренда
           </Text>
-          <Panel d={[526, 7476, 872, 658]} m={[18, 418, 339, 288]} tone="paper" radius={30} />
+          <Panel d={[552, 7476, 846, 658]} m={[18, 418, 339, 288]} tone="paper" radius={30} />
           <Art
             name="mascot-sketch.webp"
             enter="rise"
             step={2}
             size={[1724, 1150]}
             alt="Карандашные наброски маскота: анфас, повороты, глаза и жест рукой"
-            d={[531, 7506, 862]}
+            d={[575, 7544, 782]}
             m={[21, 430, 333]}
           />
-          <Shape name="swatches" d={[1238, 8081, 116, 23]} m={[266, 678, 70, 14]}>
+          <Shape name="swatches" d={[1264, 8081, 116, 23]} m={[266, 678, 70, 14]}>
             <i />
             <i />
             <i />
@@ -535,7 +543,7 @@ export function MerenCase() {
         </Block>
 
         <Block y={8174} h={574} mh={530}>
-          <Text as="h2" look="display" size={[65, 36]} d={[38, 8196]} m={[22, 6]}>
+          <Text as="h2" look="display" size={[65, 36]} d={[47, 8203.3]} m={[22, 6]}>
             {"мимика и\u00a0жесты"}
           </Text>
           <Shape name="ground" d={[40, 8626, 1358, 1]} m={[24, 243, 327, 1]} />
@@ -551,11 +559,13 @@ export function MerenCase() {
         </Block>
 
         <Block y={8748} h={512} mh={672}>
-          <Panel d={[16, 8748, 1408, 496]} m={[8, 0, 359, 660]} tone="ink" radius={45} />
-          <Text as="h2" look="display" light size={[55, 40]} d={[53, 8879]} m={[22, 24]}>
+          <Panel d={[16, 8748, 1408, 496]} m={[8, 0, 359, 660]} tone="ink" radius={45}>
+            <Art name="mark-ink.svg" size={[1042, 934]} d={[444.3, 8529.1, 1041.5]} m={[-160, 110, 700]} />
+          </Panel>
+          <Text as="h2" look="display" light size={[55, 40]} d={[49, 8882]} m={[22, 24]}>
             {"В\u00a0приложении"}
           </Text>
-          <Text light size={[26, 17]} d={[57, 8936]} m={[24, 76, 327]}>
+          <Text light size={[26, 17]} d={[53, 8936]} m={[24, 76, 327]}>
             {
               "Герой встречает гостя на\u00a0заставке.\nВ\u00a0личном кабинете можно выбрать\nего портрет для\u00a0своего профиля."
             }
@@ -567,7 +577,7 @@ export function MerenCase() {
               size={[152, 152]}
               enter="pop"
               step={index}
-              d={[67 + index * 90, 9093, 75]}
+              d={[49 + index * 121, 9091, 78.9]}
               m={[24 + index * 64, 184, 52]}
             />
           ))}
@@ -576,10 +586,10 @@ export function MerenCase() {
             enter="rise"
             size={[439, 883]}
             alt="Заставка: логотип и маскот на жёлтом фоне"
-            d={[623.3, 8768.7, 219.1]}
+            d={[623.3, 8764.7, 219.1]}
             m={[18, 262, 168]}
           />
-          <Text as="span" look="label" light center size={[18, 14]} d={[631, 9210, 200]} m={[18, 612, 168]}>
+          <Text as="span" look="label" light center size={[18, 14]} d={[631, 9206, 200]} m={[18, 612, 168]}>
             Заставка
           </Text>
           <Art
@@ -588,10 +598,10 @@ export function MerenCase() {
             step={3}
             size={[439, 883]}
             alt="Личный кабинет с портретом маскота"
-            d={[1027.3, 8768.7, 219.1]}
+            d={[1027.3, 8764.7, 219.1]}
             m={[189, 262, 168]}
           />
-          <Text as="span" look="label" light center size={[18, 14]} d={[1035, 9210, 200]} m={[189, 612, 168]}>
+          <Text as="span" look="label" light center size={[18, 14]} d={[1035, 9206, 200]} m={[189, 612, 168]}>
             Личный кабинет
           </Text>
         </Block>
