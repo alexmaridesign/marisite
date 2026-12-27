@@ -6,15 +6,19 @@ const delay = (value: string) => ({ "--reveal-delay": value }) as CSSProperties;
 export function Hero() {
   return (
     <section className="screen" id="top" aria-label="Портфолио Мари">
-      <header className="screen-header reveal">
-        <div className="brand-small">
-          <h1 className="brand-title">Мари</h1>
-          <p className="brand-subtitle">бренд-дизайнер, иллюстратор</p>
-        </div>
-      </header>
+      <div className="hero-intro">
+        <div className="hero-intro-area">
+          <header className="screen-header reveal">
+            <div className="brand-small">
+              <h1 className="brand-title">Мари</h1>
+              <p className="brand-subtitle">бренд-дизайнер, иллюстратор</p>
+            </div>
+          </header>
 
-      <div className="center-logo reveal" style={delay("100ms")} aria-hidden="true">
-        <img src="/assets/mari-logo.svg" alt="" />
+          <div className="center-logo reveal" style={delay("100ms")} aria-hidden="true">
+            <img src="/assets/mari-logo.svg" alt="" />
+          </div>
+        </div>
       </div>
 
       <Carousel />

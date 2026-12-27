@@ -1,5 +1,7 @@
 .screen {
   --hero-stage-half: 430px;
+  --lens-height: clamp(132px, 15.2vw, 190px);
+  --lens-top: 57%;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -17,18 +19,32 @@
   clip-path: inset(-100vh -100vw calc(-1 * var(--section-gap)));
 }
 
-.screen-header {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
+/* The same box as .paired-carousel; its only row ends at the top edge of the lens.
+   No z-index here: the title stays above the orbit, the logo below it. */
+.hero-intro {
+  bottom: calc(50% - min(var(--hero-stage-half), 50%));
+  display: grid;
+  grid-template-rows: calc(var(--lens-top) - var(--lens-height) / 2);
   left: 0;
-  /* Under the menu (site-header.css). */
-  padding: calc(var(--site-header-space) + clamp(12px, 2vw, 24px)) clamp(18px, 3.2vw, 48px) 0;
-  /* Let orbit cards receive input through the empty header area. */
+  /* Let orbit cards receive input through the empty area. */
   pointer-events: none;
   position: absolute;
   right: 0;
   top: calc(50% - min(var(--hero-stage-half), 50%));
+}
+
+.hero-intro-area {
+  display: flex;
+  flex-direction: column;
+}
+
+.screen-header {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  /* Under the menu (site-header.css). */
+  padding: calc(var(--site-header-space) + clamp(12px, 2vw, 24px)) clamp(18px, 3.2vw, 48px) 0;
+  position: relative;
   z-index: 32;
 }
 
@@ -78,15 +94,14 @@
   z-index: 30;
 }
 
+/* Halfway between the subtitle and the lens. */
 .center-logo {
   align-items: center;
+  align-self: center;
   display: flex;
-  justify-content: center;
-  left: 50%;
+  flex: 1;
   opacity: 0.94;
-  position: absolute;
-  top: calc(50% - min(var(--hero-stage-half), 50%) + clamp(228px, 22vw, 256px));
-  transform: translateX(-50%);
+  position: relative;
   width: clamp(134px, 14vw, 160px);
   z-index: 9;
 }
@@ -100,9 +115,7 @@
 
 .paired-carousel {
   --active-offset: clamp(180px, 18vw, 222px);
-  --lens-height: clamp(132px, 15.2vw, 190px);
   --orbit-size: clamp(1040px, 74vw, 1280px);
-  --lens-top: 57%;
   --lens-width: min(720px, 70vw);
   background: transparent;
   bottom: calc(50% - min(var(--hero-stage-half), 50%));
