@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer/SiteFooter";
-import { SubpageHeader } from "@/components/subpage-header/SubpageHeader";
 
 export const metadata: Metadata = {
   title: "Страница не найдена — Мари",
@@ -10,7 +9,6 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="site subpage">
-      <SubpageHeader wide />
       <main>
         <section className="panel case-panel" aria-labelledby="page-heading">
           <header className="page-heading">

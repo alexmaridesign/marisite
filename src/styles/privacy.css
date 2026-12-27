@@ -1,3 +1,7 @@
+.privacy-site {
+  padding-top: calc(var(--site-header-space) + clamp(12px, 2vw, 24px));
+}
+
 .privacy-document {
   margin-inline: auto;
   max-width: 1080px;
@@ -84,14 +88,27 @@
   margin-top: 10px;
 }
 
-.privacy-document a:not(.subpage-back) {
+.privacy-document a:not(.privacy-contact) {
   color: var(--color-heading-muted);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.subpage-back--bottom {
+.privacy-contact {
+  align-items: center;
+  background: var(--color-surface-tint);
+  border-radius: 999px;
+  color: var(--color-heading-muted);
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: var(--tap-target);
+  padding: 12px 20px;
   margin-top: 36px;
+}
+
+.privacy-contact:hover {
+  background: var(--color-hover-tint);
 }
 
 .privacy-site .site-footer {

@@ -5,10 +5,6 @@
   padding-inline: 0;
 }
 
-.meren-site .subpage-header {
-  padding-inline: clamp(20px, 3.4vw, 50px);
-}
-
 .meren-case {
   container-type: inline-size;
   margin-inline: auto;

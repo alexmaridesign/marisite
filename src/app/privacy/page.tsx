@@ -1,6 +1,5 @@
 import "@/styles/privacy.css";
 import { SiteFooter } from "@/components/site-footer/SiteFooter";
-import { SubpageHeader } from "@/components/subpage-header/SubpageHeader";
 import { pageMetadata } from "@/lib/metadata";
 
 const base = pageMetadata({
@@ -14,7 +13,6 @@ export const metadata = { ...base, openGraph: { ...base.openGraph, type: "articl
 export default function Page() {
   return (
     <div className="site privacy-site">
-      <SubpageHeader />
       <main className="privacy-document" id="policy" aria-labelledby="privacy-heading">
         <header className="privacy-intro">
           <p className="privacy-eyebrow">Документы сайта</p>
@@ -212,7 +210,7 @@ export default function Page() {
           </p>
         </section>
 
-        <a className="subpage-back subpage-back--bottom" href="/#contact">
+        <a className="privacy-contact" href="/#contact">
           Вернуться к&nbsp;контактам ↗
         </a>
       </main>

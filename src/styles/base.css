@@ -2,9 +2,7 @@
   box-sizing: border-box;
 }
 
-/* No rubber-band pull past the top or bottom: the page stays pinned to the window edge.
-   Only on the root: body is a scroll box of its own (overflow-x), and overscroll-behavior on
-   it would stop every swipe and wheel from reaching the page. */
+/* No rubber-band pull past the top or bottom: the page stays pinned to the window edge. */
 html {
   overscroll-behavior-y: none;
 }
@@ -21,7 +19,8 @@ body {
   background: var(--color-page);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes body a scroll box and the menu would not stick. */
+  overflow-x: clip;
 }
 
 h1,

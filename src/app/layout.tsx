@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { DevNotice } from "@/components/dev-notice/DevNotice";
+import { SiteHeader } from "@/components/site-header/SiteHeader";
 import { fontVariables } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/metadata";
 import "@/styles/globals.css";
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ru" className={fontVariables} suppressHydrationWarning>
       <body>
+        <SiteHeader />
         {children}
         <DevNotice />
       </body>

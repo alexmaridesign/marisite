@@ -71,7 +71,7 @@ test("a case opened from a filter closes back to the same filter", async ({ page
   await expect(cards(page)).toHaveCount(4);
 });
 
-test("the Mater And Me card opens the notebook, and the way back leads to /illustrations", async ({ page }) => {
+test("the Mater And Me card opens the notebook, and the menu leads back to /cases", async ({ page }) => {
   await page.goto("/cases?type=illustrations");
   await expect(cards(page)).toHaveCount(2);
   await cards(page).filter({ hasText: "Mater And Me" }).click();
@@ -79,9 +79,8 @@ test("the Mater And Me card opens the notebook, and the way back leads to /illus
   await expect(page.getByRole("heading", { level: 1, name: "Mater And Me" })).toBeVisible();
   await page.locator("[data-book-next]").click();
   await expect(page.locator("[data-book-counter]")).toHaveText("1 / 11", { timeout: 5000 });
-  await page.getByRole("link", { name: "Иллюстрации" }).click();
-  await page.waitForURL("**/illustrations");
-  await expect(cards(page)).toHaveCount(2);
+  await page.getByRole("banner").getByRole("link", { name: "Кейсы" }).click();
+  await page.waitForURL("**/cases");
 });
 
 for (const slug of ["mater-and-me", "matter-and-me"]) {
