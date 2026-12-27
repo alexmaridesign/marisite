@@ -1,4 +1,5 @@
 import { preload } from "react-dom";
+import { Breadcrumbs } from "@/components/breadcrumbs/Breadcrumbs";
 import { BriefDialog } from "@/components/brief/BriefDialog";
 import { CaseContact } from "@/components/case-contact/CaseContact";
 import { Sketchbook } from "@/components/sketchbook/Sketchbook";
@@ -17,6 +18,7 @@ export default function Page() {
   return (
     <div className="site subpage">
       <main>
+        <Breadcrumbs path="/mater-and-me" />
         <section className="panel sketchbook" aria-labelledby="page-heading">
           <header className="page-heading">
             <h1 id="page-heading">Mater And&nbsp;Me</h1>
