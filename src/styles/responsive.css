@@ -97,18 +97,7 @@
   }
 
   .screen-header {
-    gap: 19px;
-    padding: 24px 18px 0;
-  }
-
-  .screen-nav {
-    min-height: 52px;
-    padding: 0 8px;
-    width: min(400px, calc(100vw - 48px));
-  }
-
-  .screen-nav a {
-    font-size: 10.5px;
+    padding: calc(var(--site-header-space) + 16px) 18px 0;
   }
 
   .brand-subtitle {
@@ -240,18 +229,8 @@
     min-height: max(735px, 100svh);
   }
 
-  .screen-nav {
-    min-height: 48px;
-    padding: 0 5px;
-  }
-
-  .screen-nav a {
-    font-size: clamp(9px, 2.65vw, 10.5px);
-  }
-
   .screen-header {
-    gap: 16px;
-    padding-top: 20px;
+    padding-top: calc(var(--site-header-space) + 16px);
   }
 
   .brand-small {
@@ -361,9 +340,8 @@
   .screen-header {
     align-items: center;
     flex-direction: column;
-    gap: 8px;
     justify-content: flex-start;
-    padding: 8px 18px 0;
+    padding: var(--site-header-space) 18px 0;
   }
 
   .brand-small {
@@ -384,20 +362,9 @@
     white-space: nowrap;
   }
 
-  .screen-nav {
-    min-height: 40px;
-    padding: 0 6px;
-    width: min(400px, calc(100vw - 48px));
-  }
-
-  .screen-nav a {
-    font-size: 8.5px;
-    min-height: 36px;
-  }
-
+  /* No room for the big mark: the menu has it. */
   .center-logo {
-    top: 108px;
-    width: 72px;
+    display: none;
   }
 
   .paired-carousel {

@@ -8,18 +8,9 @@ export function Hero() {
     <section className="screen" id="top" aria-label="Портфолио Мари">
       <header className="screen-header reveal">
         <div className="brand-small">
-          <a href="#top" aria-label="Главный экран">
-            <h1 className="brand-title">Мари</h1>
-          </a>
+          <h1 className="brand-title">Мари</h1>
           <p className="brand-subtitle">бренд-дизайнер, иллюстратор</p>
         </div>
-
-        <nav className="screen-nav" aria-label="Основная навигация">
-          <a href="/cases">Кейсы</a>
-          <a href="#pricing">Цены</a>
-          <a href="#process">Процесс работы</a>
-          <a href="#contact">Контакты</a>
-        </nav>
       </header>
 
       <div className="center-logo reveal" style={delay("100ms")} aria-hidden="true">

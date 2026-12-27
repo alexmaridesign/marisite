@@ -21,9 +21,9 @@
   align-items: center;
   display: flex;
   flex-direction: column;
-  gap: clamp(19px, 1.8vw, 24px);
   left: 0;
-  padding: clamp(28px, 4.2vh, 40px) clamp(18px, 3.2vw, 48px) 0;
+  /* Under the menu (site-header.css). */
+  padding: calc(var(--site-header-space) + clamp(12px, 2vw, 24px)) clamp(18px, 3.2vw, 48px) 0;
   /* Let orbit cards receive input through the empty header area. */
   pointer-events: none;
   position: absolute;
@@ -40,11 +40,6 @@
   justify-content: center;
   max-width: calc(100vw - 36px);
   text-align: center;
-}
-
-.brand-small > a {
-  display: block;
-  pointer-events: auto;
 }
 
 .brand-title {
@@ -67,53 +62,6 @@
   margin: 0;
   white-space: nowrap;
   -webkit-text-stroke: 0.12px var(--color-page);
-}
-
-.nav-menu {
-  position: relative;
-  width: min(460px, calc(100vw - 48px));
-}
-
-.screen-nav {
-  align-items: center;
-  background: var(--color-white-72);
-  -webkit-backdrop-filter: blur(22px) saturate(1.12);
-  backdrop-filter: blur(22px) saturate(1.12);
-  border: 1px solid var(--color-white-88);
-  border-radius: 999px;
-  box-shadow: 0 16px 42px rgba(80, 89, 146, 0.1);
-  display: grid;
-  grid-template-columns: 0.8fr 0.65fr 1.5fr 1fr;
-  min-height: 52px;
-  padding: 0 10px;
-  pointer-events: auto;
-  width: min(460px, calc(100vw - 48px));
-}
-
-.screen-nav a {
-  align-items: center;
-  background: transparent;
-  color: var(--color-accent-text);
-  display: inline-flex;
-  font-size: clamp(10.5px, 1.05vw, 13px);
-  font-weight: 500;
-  justify-content: center;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  min-height: 44px;
-  text-align: center;
-  text-transform: uppercase;
-  transition: color var(--motion-ui) var(--motion-ease);
-}
-
-.screen-nav a:hover,
-.screen-nav a:focus-visible {
-  color: var(--color-accent-text);
-}
-
-.screen-nav a:focus-visible {
-  outline: 2px solid rgba(130, 138, 196, 0.52);
-  outline-offset: 4px;
 }
 
 .side {

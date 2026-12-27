@@ -1,35 +1,6 @@
-/* Subpages: the way back on the left. */
-.subpage-header {
-  align-items: center;
-  display: flex;
-  margin-inline: auto;
-  max-width: 1080px;
-  padding: clamp(14px, 3vw, 32px) 4px clamp(26px, 4vw, 48px);
-}
-
-.subpage-header--wide {
-  max-width: 1380px;
-}
-
-.subpage-back {
-  align-items: center;
-  background: var(--color-back-surface);
-  border-radius: 999px;
-  color: var(--color-heading-muted);
-  display: inline-flex;
-  font-size: 14px;
-  font-weight: 600;
-  min-height: var(--tap-target);
-  padding: 12px 20px;
-}
-
-.subpage-back:hover {
-  background: var(--color-back-hover);
-}
-
-.subpage-back:focus-visible {
-  outline: 3px solid var(--color-accent-text);
-  outline-offset: 5px;
+/* Room for the menu pill (site-header.css). */
+.subpage {
+  padding-top: calc(var(--site-header-space) + clamp(12px, 2vw, 24px));
 }
 
 /* Page heading on subpages: display title on the left, a short intro on the right. */
@@ -72,21 +43,6 @@
 .case-page {
   background: var(--color-section-paper);
   padding-inline: max(var(--site-gutter), 18px);
-}
-
-.case-page .subpage-header {
-  padding: 0 0 clamp(12px, 2vw, 24px);
-}
-
-.case-page .subpage-back {
-  background: none;
-  border-radius: var(--radius-focus);
-  font-weight: 500;
-  padding: 0;
-}
-
-.case-page .subpage-back:hover {
-  color: var(--color-ink-violet);
 }
 
 .case-page .site-footer {
@@ -338,10 +294,6 @@
 }
 
 @media (max-width: 900px) {
-  .case-page .subpage-header {
-    padding-top: 12px;
-  }
-
   .case-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

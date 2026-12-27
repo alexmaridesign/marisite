@@ -58,7 +58,6 @@
 | `--color-process-active` | `#e3e6f8` | Нажатие на контурную кнопку и активный шаг «Процесса» |
 | `--color-step-text`, `--color-step-text-active` | `#74736d`, `#e0e1f3` | Текст шага «Процесса» |
 | `--color-step-link`, `--color-step-link-hover` | `#dedfff`, `#e8e9ff` | Ссылка шага на бриф |
-| `--color-back-surface`, `--color-back-hover` | `#e3e5fb`, `#d8dcf6` | Кнопка «назад» подстраниц |
 | `--color-dev-dot` | `#ffd84d` | Точка в полоске «Сайт в разработке» |
 | `--color-paper`, `--color-paper-edge`, `--color-paper-ink` | `#f6f1e3`, `#e4dcc6`, `#3d3a33` | Бумага скетчбука |
 | `--color-book-cover`, `--color-book-ribbon`, `--color-book-elastic` | `#b397bc`, `#bc88ce`, `#a47bd6` | Обложка, закладка и резинка скетчбука |
@@ -216,7 +215,8 @@
 | `utilities.css` | `prefers-reduced-motion`, область нажатия 44 px | Все |
 | `dev-notice.css` | Плашка и полоска «Сайт в разработке» | `dev-notice` |
 | `brief.css` | Окно брифа | `brief` |
-| `subpage.css` | Шапка подстраниц, сетка кейсов, переключатель разделов | `subpage-header`, `case-browser`, `case-grid`, `case-nav` |
+| `site-header.css` | Шапка сайта | `site-header` |
+| `subpage.css` | Подстраницы: отступ под шапку, сетка кейсов, переключатель разделов | `case-browser`, `case-grid`, `case-nav` |
 | `sketchbook.css` | Скетчбук | `sketchbook` |
 | `case-contact.css` | «Связаться со мной» в конце кейса | `case-contact` |
 | `privacy.css` | Политика | страница `/privacy`, подключается в `src/app/privacy/page.tsx` |
@@ -274,7 +274,7 @@ Reduced motion:
 | `brief/` | Окно брифа |
 | `dev-notice/` | Полоска и плашка «Сайт в разработке» |
 | `site-footer/` | Подвал |
-| `subpage-header/` | Шапка подстраниц: только кнопка «назад», слева. Названия «Мари» в ней нет |
+| `site-header/` | Шапка: одна на всех страницах, стоит в `layout.tsx`, при прокрутке остаётся сверху. Знак, меню, «Заполнить бриф» (на телефоне скрыта). На страницах кейсов отмечены «Кейсы». Высоты не занимает: верхний отступ страницы — от `--site-header-space`. Кнопок «назад» на страницах нет |
 | `case-contact/` | Блок «Связаться со мной» в конце каждого кейса, одинаковый у всех. На странице с ним должен стоять `BriefDialog` |
 | `contact-actions/` | Кнопки «Заполнить бриф», «Почта», «Телеграм»: в контактах главной и в конце кейса |
 | `sketchbook/` | Блокнот кейса Mater And Me (`/mater-and-me`): страницы (`pages.ts`) и поведение |

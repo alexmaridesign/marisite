@@ -3,7 +3,6 @@ import { BriefDialog } from "@/components/brief/BriefDialog";
 import { CaseContact } from "@/components/case-contact/CaseContact";
 import { Sketchbook } from "@/components/sketchbook/Sketchbook";
 import { SiteFooter } from "@/components/site-footer/SiteFooter";
-import { SubpageHeader } from "@/components/subpage-header/SubpageHeader";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -17,7 +16,6 @@ export default function Page() {
   preload("/assets/sketchbook/book-side.webp", { as: "image" });
   return (
     <div className="site subpage">
-      <SubpageHeader wide back={{ href: "/illustrations", label: "Иллюстрации" }} />
       <main>
         <section className="panel sketchbook" aria-labelledby="page-heading">
           <header className="page-heading">

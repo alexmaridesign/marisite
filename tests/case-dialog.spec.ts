@@ -110,14 +110,14 @@ test("merch card for pinhead-tee links to the exact address", async ({ page }) =
   await expect(page.locator('a.case-card[href="/?from=merch#case/pinhead-tee"]')).toHaveCount(1);
 });
 
-test("apps card opens the Meren Coffee case page, and the way back leads to /apps", async ({ page }) => {
+test("apps card opens the Meren Coffee case page, and the menu leads back to /cases", async ({ page }) => {
   await page.goto("/apps");
   await page.locator("a.case-card", { hasText: "МеренКофе" }).click();
   await page.waitForURL("**/meren-coffee-app");
   await expect(page.getByRole("heading", { level: 1, name: "Meren Coffee" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Первый вход" })).toBeVisible();
-  await page.getByRole("link", { name: "Приложения" }).click();
-  await page.waitForURL("**/apps");
+  await page.getByRole("banner").getByRole("link", { name: "Кейсы" }).click();
+  await page.waitForURL("**/cases");
 });
 
 test("the case address with a page of its own leads to that page", async ({ page }) => {

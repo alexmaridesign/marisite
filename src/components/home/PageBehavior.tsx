@@ -102,7 +102,9 @@ export function PageBehavior() {
           target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
         }
         target.focus({ preventScroll: true });
-        scrollWithMotion(document.scrollingElement, target.getBoundingClientRect().top + window.scrollY);
+        // The menu stays at the top: stop below it, where the browser itself stops (scroll-padding-top).
+        const menuSpace = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+        scrollWithMotion(document.scrollingElement, target.getBoundingClientRect().top + window.scrollY - menuSpace);
       },
       { signal },
     );
