@@ -35,10 +35,9 @@ html {
   box-shadow: 0 12px 32px var(--color-indigo-10);
   display: flex;
   flex: none;
-  gap: 8px;
   height: var(--site-header-height);
   margin-top: var(--site-header-offset);
-  padding: 0 6px 0 18px;
+  padding-inline: 8px;
   pointer-events: auto;
   position: relative;
 }
@@ -76,6 +75,10 @@ html {
   width: 20px;
 }
 
+.site-header a.site-header-logo {
+  padding-inline: 10px 4px;
+}
+
 .site-header-logo img {
   height: 24px;
   width: 32px;
@@ -85,7 +88,7 @@ html {
   display: flex;
 }
 
-.site-header-nav a {
+.site-header-link {
   color: var(--color-accent-hover);
   font-size: 13px;
   font-weight: 500;
@@ -96,7 +99,7 @@ html {
   transition: color var(--motion-ui) var(--motion-ease);
 }
 
-.site-header-nav a::after {
+.site-header-link::after {
   background: currentColor;
   border-radius: 999px;
   bottom: 9px;
@@ -109,39 +112,34 @@ html {
   transition: scale var(--motion-ui) var(--motion-ease);
 }
 
-.site-header-nav a[aria-current] {
+/* The divider between two menu items. */
+.site-header-nav .site-header-link + .site-header-link::before,
+.site-header-brief::before {
+  background: currentColor;
+  content: "";
+  height: 14px;
+  left: 0;
+  opacity: 0.35;
+  position: absolute;
+  top: calc(50% - 7px);
+  width: 1px;
+}
+
+.site-header-link[aria-current] {
   color: var(--color-ink-violet);
 }
 
-.site-header-nav a[aria-current]::after {
+.site-header-link[aria-current]::after {
   scale: 1;
 }
 
-.site-header a.site-header-brief {
-  background: var(--color-accent-text);
-  color: var(--color-white);
-  font-size: 14px;
-  font-weight: 600;
-  min-height: calc(var(--site-header-height) - 14px);
-  padding-inline: 18px;
-  transition: background var(--motion-ui) var(--motion-ease);
-}
-
-.site-header a.site-header-brief:focus-visible {
-  outline-offset: 2px;
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .site-header-nav a:hover {
+  .site-header-link:hover {
     color: var(--color-ink-violet);
   }
 
   .site-header a.site-header-back:hover {
     background: var(--color-surface-tint);
-  }
-
-  .site-header a.site-header-brief:hover {
-    background: var(--color-accent-hover);
   }
 }
 
@@ -155,16 +153,15 @@ html {
 /* On a phone the brief button goes: the contacts block at the end of the page has it. */
 @media (max-width: 640px) {
   .site-header-bar {
-    gap: 2px;
-    padding-inline: 14px 6px;
+    padding-inline: 6px;
   }
 
-  .site-header-nav a {
+  .site-header-link {
     font-size: 12px;
     padding-inline: 10px;
   }
 
-  .site-header-nav a::after {
+  .site-header-link::after {
     left: 10px;
     right: 10px;
   }
@@ -175,7 +172,7 @@ html {
 }
 
 @media (max-width: 340px) {
-  .site-header-nav a {
+  .site-header-link {
     font-size: 11px;
     padding-inline: 7px;
   }

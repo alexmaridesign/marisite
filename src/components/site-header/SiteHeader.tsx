@@ -23,18 +23,26 @@ export function SiteHeader() {
             </svg>
           </a>
         )}
-        <a className="site-header-logo" href={isHome ? "#top" : "/"} aria-label="Мари — на главную">
-          <img src="/assets/mari-logo.svg" alt="" width="32" height="24" />
-        </a>
+        {!isHome && (
+          <a className="site-header-logo" href="/" aria-label="Мари — на главную">
+            <img src="/assets/mari-logo.svg" alt="" width="32" height="24" />
+          </a>
+        )}
         <nav className="site-header-nav" aria-label="Основная навигация">
-          <a href="/cases" aria-current={currentCases}>
+          <a className="site-header-link" href="/cases" aria-current={currentCases}>
             Кейсы
           </a>
-          <a href={section("pricing")}>Цены</a>
-          <a href={section("process")}>Процесс</a>
-          <a href={section("contact")}>Контакты</a>
+          <a className="site-header-link" href={section("pricing")}>
+            Цены
+          </a>
+          <a className="site-header-link" href={section("process")}>
+            Процесс
+          </a>
+          <a className="site-header-link" href={section("contact")}>
+            Контакты
+          </a>
         </nav>
-        <a className="site-header-brief" href="/#brief" data-brief-open="">
+        <a className="site-header-link site-header-brief" href="/#brief" data-brief-open="">
           Заполнить бриф
         </a>
       </div>
