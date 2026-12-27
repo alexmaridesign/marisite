@@ -31,6 +31,8 @@
   max-width: 1380px;
 }
 
+/* The Meren panels: 1408 of the 1440 artboard, centered on a wider screen. */
 .meren-site .case-contact {
-  margin-inline: max(8px, 1.1vw);
+  max-width: 1408px;
+  width: calc(100% - 2 * max(8px, 1.1vw));
 }
