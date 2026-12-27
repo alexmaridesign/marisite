@@ -40,6 +40,7 @@ html {
   margin-top: var(--site-header-offset);
   padding: 0 6px 0 18px;
   pointer-events: auto;
+  position: relative;
 }
 
 .site-header a {
@@ -52,6 +53,27 @@ html {
 .site-header a:focus-visible {
   outline: 2px solid var(--color-accent-text);
   outline-offset: -2px;
+}
+
+/* On a case page: a round button beside the pill, so the menu itself stays where it is on every page. */
+.site-header a.site-header-back {
+  background: var(--color-white-92);
+  border: 1px solid var(--color-white-88);
+  box-shadow: 0 12px 32px var(--color-indigo-10);
+  color: var(--color-accent-hover);
+  height: var(--site-header-height);
+  justify-content: center;
+  margin-right: 8px;
+  position: absolute;
+  right: 100%;
+  top: -1px;
+  transition: background var(--motion-ui) var(--motion-ease);
+  width: var(--site-header-height);
+}
+
+.site-header-back svg {
+  height: 20px;
+  width: 20px;
 }
 
 .site-header-logo img {
@@ -114,8 +136,19 @@ html {
     color: var(--color-ink-violet);
   }
 
+  .site-header a.site-header-back:hover {
+    background: var(--color-surface-tint);
+  }
+
   .site-header a.site-header-brief:hover {
     background: var(--color-accent-hover);
+  }
+}
+
+/* No room beside the pill: the breadcrumbs above the case lead back. */
+@media (max-width: 760px) {
+  .site-header a.site-header-back {
+    display: none;
   }
 }
 

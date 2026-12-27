@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/breadcrumbs/Breadcrumbs";
 import { BriefDialog } from "@/components/brief/BriefDialog";
 import { CaseContact } from "@/components/case-contact/CaseContact";
 import { MerenCase } from "@/components/meren-case/MerenCase";
@@ -15,6 +16,7 @@ export default function Page() {
   return (
     <div className={`site subpage meren-site ${nauryz.variable}`}>
       <main>
+        <Breadcrumbs path="/meren-coffee-app" />
         <MerenCase />
         <CaseContact />
       </main>
