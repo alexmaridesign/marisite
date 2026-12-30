@@ -94,6 +94,7 @@ export function DevNotice() {
     const foldNotice = () => {
       if (notice.hidden) return;
       stopSettle();
+      drag = null;
       position = 0;
       clearTimeout(foldTimer);
       cancelAnimationFrame(openFrame);
@@ -171,16 +172,28 @@ export function DevNotice() {
     };
     const onPointerMove = (event: PointerEvent) => {
       if (!drag || event.pointerId !== drag.id) return;
+      // Back over the page with nothing pressed: the release happened outside the window.
+      if (event.buttons === 0) {
+        releaseDrag(event.timeStamp);
+        return;
+      }
       place(event.clientY - drag.startY);
       const dt = Math.max(1, event.timeStamp - drag.lastT);
       drag.speed = (drag.lastY - event.clientY) / dt;
       drag.lastY = event.clientY;
       drag.lastT = event.timeStamp;
+      // Fully past the edge there is nothing left to hold, and the release may never come.
+      if (-position >= notice.offsetHeight) releaseDrag(event.timeStamp);
     };
     const endDrag = (event: PointerEvent) => {
-      if (!drag || event.pointerId !== drag.id) return;
-      const dy = event.clientY - drag.startY;
-      const speed = event.timeStamp - drag.lastT > STILL_MS ? 0 : drag.speed;
+      if (event.pointerId === drag?.id) releaseDrag(event.timeStamp);
+    };
+    const onWindowBlur = (event: FocusEvent) => releaseDrag(event.timeStamp);
+    // Judged by the last move: a cancelled or lost pointer carries no usable coordinates.
+    const releaseDrag = (time: number) => {
+      if (!drag) return;
+      const dy = drag.lastY - drag.startY;
+      const speed = time - drag.lastT > STILL_MS ? 0 : drag.speed;
       const flick = speed > FLICK_SPEED && dy < -10;
       drag = null;
       const closing = flick || -dy > notice.offsetHeight * DRAG_CLOSE_SHARE;
@@ -225,9 +238,12 @@ export function DevNotice() {
     backdrop.addEventListener("click", foldNotice);
     document.addEventListener("keydown", onKeydown);
     notice.addEventListener("pointerdown", onPointerDown);
-    notice.addEventListener("pointermove", onPointerMove);
-    notice.addEventListener("pointerup", endDrag);
-    notice.addEventListener("pointercancel", endDrag);
+    notice.addEventListener("lostpointercapture", endDrag);
+    // On window: a release outside the sheet, or outside the browser, must still end the drag.
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    window.addEventListener("blur", onWindowBlur);
 
     // Once per visit, and not over a case opened from a section page or an open dialog.
     if (!readSeen() && !document.documentElement.classList.contains("case-from-section")) {
@@ -249,6 +265,10 @@ export function DevNotice() {
       clearTimeout(startTimer);
       cancelAnimationFrame(openFrame);
       document.removeEventListener("keydown", onKeydown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", endDrag);
+      window.removeEventListener("pointercancel", endDrag);
+      window.removeEventListener("blur", onWindowBlur);
       document.documentElement.classList.remove("dev-notice-open");
       setHosts(null);
       strip.remove();
