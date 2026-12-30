@@ -290,7 +290,8 @@
   }
 
   .contact h2 {
-    font-size: clamp(28px, 8.8vw, 34px);
+    /* «который хочется» is the widest line, about 10.75 of the font size: it fills the block (36px of padding). */
+    font-size: min(calc((100vw - 36px) / 10.75), 34px);
     line-height: 1.08;
   }
 

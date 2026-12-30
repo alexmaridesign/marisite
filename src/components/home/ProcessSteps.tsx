@@ -10,7 +10,12 @@ import {
   type ReactNode,
 } from "react";
 
-type Step = { title: string; copy: ReactNode };
+type Step = {
+  title: string;
+  /** The second line of a long title, shown only while the card is open. */
+  titleRest?: string;
+  copy: ReactNode;
+};
 
 const steps: Step[] = [
   {
@@ -38,7 +43,8 @@ const steps: Step[] = [
     copy: "Разрабатываю дизайн и представляю первый вариант. После обсуждения вносим первую итерацию правок.",
   },
   {
-    title: "Финальные правки",
+    title: "Финальные",
+    titleRest: "правки",
     copy: "При необходимости проводим дополнительный созвон и вносим вторую итерацию правок, чтобы довести проект до финального результата.",
   },
   {
@@ -164,7 +170,17 @@ export function ProcessSteps() {
                   onKeyDown={(event) => onKeyDown(event, index)}
                 >
                   <span className="step-number">{number}</span>
-                  <span className="step-title">{step.title}</span>
+                  <span className="step-title">
+                    {step.title}
+                    {step.titleRest && (
+                      <>
+                        {" "}
+                        <span className="step-title-rest">
+                          <span>{step.titleRest}</span>
+                        </span>
+                      </>
+                    )}
+                  </span>
                   {isFinal && (
                     <span id="process-step-final-hint" hidden>
                       свернуть предыдущие этапы

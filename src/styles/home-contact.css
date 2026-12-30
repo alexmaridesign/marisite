@@ -35,8 +35,25 @@
   margin: 0 0 clamp(20px, 2.2vw, 30px);
 }
 
-.contact h2 > span {
-  display: block;
+/* Two lines on a wide screen: «Соберу бренд, который / хочется рассматривать.»
+   Three on a phone: «Соберу бренд, / который хочется / рассматривать.»
+   Up to 900px the column beside the photo is too narrow for the two long lines, so it takes three as well. */
+.contact-break-phone {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .contact-break-phone {
+    display: inline;
+  }
+
+  .contact-break-wide {
+    display: none;
+  }
+
+  .contact-title-pair {
+    white-space: nowrap;
+  }
 }
 
 .contact-letter-anchor {
