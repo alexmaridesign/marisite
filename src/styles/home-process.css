@@ -389,6 +389,31 @@
   line-height: 1.08;
 }
 
+/* The second line of a long title shows only on the open card, so the closed ones keep one even step.
+   It stays in the text for screen readers. */
+.step-title-rest {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+/* clip-path, not overflow: the tail of «р» hangs below the line and must stay whole. */
+.step-title-rest > span {
+  clip-path: inset(0 0 -0.3em);
+  min-height: 0;
+}
+
+.step-stack.is-ready .step:not(.is-active) .step-title-rest {
+  grid-template-rows: 0fr;
+}
+
+.step-stack.is-ready .step:not(.is-active) .step-title-rest > span {
+  clip-path: inset(0);
+}
+
+.step-stack.is-animated .step-title-rest {
+  transition: grid-template-rows var(--motion-rows) cubic-bezier(0.22, 0.68, 0, 1);
+}
+
 .step-panel-clip {
   min-height: 0;
   overflow: hidden;
