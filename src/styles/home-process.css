@@ -654,6 +654,11 @@
     --keychain-width: clamp(92px, 28vw, 104px);
   }
 
+  /* Two lines of the heading are as tall as the space the keychain leaves above the cards. */
+  .process .panel-heading h2 {
+    font-size: calc((var(--cards-top) - 32px - 16px) / 2.16);
+  }
+
   .process-keychain {
     right: 4%;
   }
