@@ -113,6 +113,8 @@
 | `--corner-cover` | `16px` | Обложки кейсов, плавный угол Apple |
 | `--corner-icon` | `7px` | Иконки брендов на карточках, плавный угол Apple |
 
+Рамка фокуса есть только у того, что нажимают: ссылки, кнопки, поля. Раздел или заголовок, куда фокус перевёл скрипт (`tabindex="-1"`, переход по меню), рамки не получает: правило в `base.css`. Без него Safari на iPhone обводит весь раздел синим.
+
 ### Размеры и отступы
 
 `--tap-target` (44px), `--section-gap`, `--brief-width`, `--brief-aside-width`, `--pricing-card-head`, `--pricing-price-size`, `--pricing-cta-h`, `--pricing-footer-gap`, `--accordion-gap`, `--accordion-row-h`, `--row-marker-inset`.

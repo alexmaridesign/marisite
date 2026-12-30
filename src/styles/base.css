@@ -58,6 +58,12 @@ button {
   padding: 0;
 }
 
+/* A script moves the focus to a whole section or heading so that Tab and screen readers go on from
+   there. It is not a control, and iOS Safari would draw its blue ring around the block. */
+:where(main, section, footer, h1, h2, h3)[tabindex="-1"]:focus {
+  outline: none;
+}
+
 img,
 svg {
   display: block;
