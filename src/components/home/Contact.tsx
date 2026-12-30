@@ -26,34 +26,36 @@ export function Contact() {
 
       <div className="contact-content">
         <h2>
-          <span>Соберу бренд, который</span>{" "}
-          <span className="contact-title-line">
-            хочется{" "}
-            <span className="contact-decorated-word">
-              ра
-              <span className="contact-letter-anchor contact-eyes-anchor">
-                сс
-                <img
-                  className="contact-title-decor contact-eyes"
-                  src="/assets/contact-eyes.svg"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                />
-              </span>
-              матрив
-              <span className="contact-letter-anchor contact-loupe-anchor">
-                ат
-                <img
-                  className="contact-title-decor contact-loupe"
-                  src="/assets/contact-loupe.svg?v=20261010-01"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                />
-              </span>
-              ь.
+          Соберу бренд, <br className="contact-break-phone" />
+          <span className="contact-title-pair">
+            который <br className="contact-break-wide" />
+            хочется
+          </span>{" "}
+          <br className="contact-break-phone" />
+          <span className="contact-decorated-word">
+            ра
+            <span className="contact-letter-anchor contact-eyes-anchor">
+              сс
+              <img
+                className="contact-title-decor contact-eyes"
+                src="/assets/contact-eyes.svg"
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+              />
             </span>
+            матрив
+            <span className="contact-letter-anchor contact-loupe-anchor">
+              ат
+              <img
+                className="contact-title-decor contact-loupe"
+                src="/assets/contact-loupe.svg?v=20261010-01"
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+              />
+            </span>
+            ь.
           </span>
         </h2>
         <p className="contact-copy">
