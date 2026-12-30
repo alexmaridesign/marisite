@@ -117,6 +117,8 @@
 
 ### Размеры и отступы
 
+«Процесс» уже 900 px: первая карточка накрывает нижнюю четверть брелока. Место карточек считается от его ширины: `--keychain-width` и `--cards-top` в `home-process.css`. На экранах до 360 px звезда лежит на углу карточки.
+
 Знак в подвале ростом с две строки рядом: от верха «Мари» до низа букв подписи. Меняется размер этих строк — менять и ширину знака в `footer.css`.
 
 `--tap-target` (44px), `--section-gap`, `--brief-width`, `--brief-aside-width`, `--pricing-card-head`, `--pricing-price-size`, `--pricing-cta-h`, `--pricing-footer-gap`, `--accordion-gap`, `--accordion-row-h`, `--row-marker-inset`.

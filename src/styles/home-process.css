@@ -469,7 +469,10 @@
 }
 
 @media (max-width: 900px) {
+  /* The cards ride over the lower quarter of the keychain: it hangs behind the first one. */
   .panel.process {
+    --keychain-width: clamp(112px, 28vw, 168px);
+    --cards-top: calc(var(--keychain-width) * 2308 / 1377 * 0.75);
     aspect-ratio: auto;
     border-radius: 28px;
     padding: 32px 24px 24px;
@@ -477,9 +480,10 @@
 
   .process .panel-heading {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     margin: 0 auto;
-    min-height: 230px;
+    /* Less the padding above the heading and the gap below it. */
+    min-height: calc(var(--cards-top) - 32px - 16px);
     width: min(100%, 436px);
   }
 
@@ -490,12 +494,12 @@
 
   .process-keychain {
     right: 12%;
-    width: clamp(112px, 28vw, 168px);
+    width: var(--keychain-width);
   }
 
   .process-star {
     right: 2%;
-    top: 150px;
+    top: calc(var(--cards-top) - 68px);
     width: clamp(48px, 10vw, 68px);
   }
 
@@ -610,8 +614,6 @@
 
 @media (max-width: 430px) {
   .process .panel-heading {
-    align-items: flex-start;
-    min-height: 230px;
     padding-right: 0;
   }
 
@@ -623,8 +625,19 @@
 }
 
 @media (max-width: 360px) {
+  .panel.process {
+    --keychain-width: clamp(92px, 28vw, 104px);
+  }
+
   .process-keychain {
     right: 4%;
-    width: clamp(92px, 28vw, 104px);
+  }
+
+  /* No room beside the keychain: the star lies on the corner of the first card. */
+  .process-star {
+    right: 34px;
+    top: calc(var(--cards-top) + 10px);
+    width: 32px;
+    z-index: 4;
   }
 }
